@@ -196,3 +196,21 @@ References:
 ### Priority
 
 This API family is now a high-priority static-research target. The next evidence needed is a caller/call-site in dashboard or system XEX imports, a documented parameter/streaming model, and a known input source. Only after those are established should parser robustness be assessed using harmless malformed-but-bounded test data in an isolated emulator or controlled research environment. Do not redirect production Xbox service hostnames or test malformed responses against the user's retail console.
+
+
+## 9. Public code-search follow-up: no caller found yet
+
+A targeted GitHub code search for `NetDll_XmlDownloadStart`, `XmlDownloadStart`, and `XmlDownloadContinue` returned the XAM export tables, import-name databases, SDK declarations, and emulator/recompilation stubs. The results located so far do not show a real dashboard call-site or the implementation of the XML download/parser itself. In particular:
+
+- Xenia's `xam_table.inc` lists the five exports and ordinals.
+- emoose's `x360_imports.py` maps the ordinal values to function names.
+- The public `nxedk` header declares `NetDll_XmlDownloadStart` and `Continue` without useful parameter signatures.
+- Rexglue's XAM stub source marks the XML-download imports as stubs; it is not an implementation of the retail parser.
+
+References:
+- https://github.com/xenia-project/xenia/blob/master/src/xenia/kernel/xam/xam_table.inc
+- https://github.com/emoose/xbox-reversing/blob/master/x360_imports.py
+- https://github.com/paleauraaaa/nxedk/blob/master/include/xam.h
+- https://github.com/rexglue/rexglue-sdk/blob/master/src/kernel/xam/xam_stub.cpp
+
+This is a negative search result, not proof that no call-site exists in private or unindexed binaries. The API remains a priority for static analysis, but current public source searches have not identified its caller, argument contract, input service, or any vulnerability. Do not promote it to a confirmed dashboard parser or exploit path without those missing pieces.
