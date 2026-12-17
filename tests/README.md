@@ -10,13 +10,17 @@
 
 ## Phase 2 — DNS behavior
 
-- [ ] Confirm Xbox requests appear in the intended NextDNS profile query log.
-- [x] Add a harmless rewrite for `dns-test.example.com` to `192.0.2.123`.
-- [x] Query the hostname through the profile-specific NextDNS JSON endpoint and independently inspect the returned answer.
 - [ ] Confirm unrelated names continue to resolve normally.
-- [x] Record the result below.
+- [x] Add a harmless rewrite for `dns-test.example.com` to `192.0.2.123`.
+- [x] Query the hostname through the profile-specific NextDNS JSON endpoint and inspect the returned answer.
+- [x] Add a second harmless rewrite for `dns-check.example.com` to `192.0.2.200`.
+- [x] Query the second hostname through the same profile-specific endpoint and inspect the returned answer.
 
-**Verified rewrite result (2026-12-16):** the profile-specific lookup returned `Status: 0` and an A record for `dns-test.example.com` with data `192.0.2.123` (TTL 300). This confirms that the NextDNS profile rewrite works for the test hostname. It does not show that the Xbox 360 requested this hostname, that any Xbox service is redirected, or that an exploit trigger or code execution exists.
+**Verified rewrite results (2026-12-16):**
+- `dns-test.example.com` returned `Status: 0` and A record `192.0.2.123` (TTL 300).
+- `dns-check.example.com` returned `Status: 0` and A record `192.0.2.200` (TTL 300).
+
+These independently confirm that two distinct rewrites work in the configured NextDNS profile. They do not show that the Xbox 360 requested either test hostname, that any Xbox service is redirected, or that an exploit trigger or code execution exists.
 
 ## Phase 3 — Console network observations
 
@@ -24,10 +28,10 @@
 - [ ] Change only the DNS setting for a controlled observation.
 - [x] Run ordinary, user-initiated dashboard/network connection testing and capture a batch of DNS log entries (2026-12-16).
 - [ ] Confirm the logged requests are attributable to the Xbox 360 rather than another device sharing the public IP.
-- [ ] Record whether the console resolves the harmless test hostname.
+- [ ] Record whether the console resolves either harmless test hostname.
 - [ ] Restore the original DNS setting after testing if needed.
 
-**Observed log batch (2026-12-16, user-provided):** NextDNS showed requests for `notice.xbox.com`, `xetgs.xboxlive.com`, `xeas.xboxlive.com`, `xexds.xboxlive.com`, `www.msftncsi.com`, `settings.xboxlive.com`, `download-ssl.xbox.com`, `download-ssl.xboxlive.com`, `cms-assets.xboxservices.com`, `manifest.xboxlive.com`, `eplists.xboxlive.com`, `roamingprofile.xboxlive.com`, and `login.live.com`. Entries displayed public IP `47.25.153.221`. This is evidence that these names were queried through the linked public connection/profile at that time; a shared public IP alone does not identify the originating device. The test hostname was not among the supplied entries.
+**Observed log batch (2026-12-16, user-provided):** NextDNS showed requests for `notice.xbox.com`, `xetgs.xboxlive.com`, `xeas.xboxlive.com`, `xexds.xboxlive.com`, `www.msftncsi.com`, `settings.xboxlive.com`, `download-ssl.xbox.com`, `download-ssl.xboxlive.com`, `cms-assets.xboxservices.com`, `manifest.xboxlive.com`, `eplists.xboxlive.com`, `roamingprofile.xboxlive.com`, and `login.live.com`. Entries displayed public IP `47.25.153.221`. User reported the Xbox Series X was powered off during this observation, making the Xbox 360 the likely source, although a shared public IP alone cannot identify an individual device. The user also confirmed that `xetgs.xboxlive.com`, `xeas.xboxlive.com`, `xexds.xboxlive.com`, `settings.xboxlive.com`, and `manifest.xboxlive.com` appear in NextDNS Analytics. Neither test hostname appeared in the supplied log batch.
 
 ## Phase 4 — Candidate validation
 
