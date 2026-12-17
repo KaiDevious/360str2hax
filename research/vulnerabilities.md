@@ -108,3 +108,22 @@ The export names do not establish that dashboard 17559 calls these functions, wh
 5. Keep validation isolated and non-destructive; do not send malformed content to the user's retail console or redirect production Xbox Live/update services.
 
 Assessment: **high-priority research lead, not a confirmed vulnerability or exploit.**
+
+
+## Public code-search follow-up — 2026-12-16
+
+A targeted GitHub code search for `NetDll_XmlDownloadStart`, `XmlDownloadStart`, and `XmlDownloadContinue` located export tables, ordinal/name maps, SDK declarations, and emulator/recompilation stubs. The results reviewed so far did not reveal a real dashboard call-site or the retail XML-download implementation.
+
+Examples:
+- Xenia's XAM table lists the export names and ordinals.
+- emoose's import database maps the ordinal values to those names.
+- A public `nxedk` header declares the functions without a useful parameter contract.
+- Rexglue's XAM source contains export stubs for these imports, not the retail implementation.
+
+References:
+- https://github.com/xenia-project/xenia/blob/master/src/xenia/kernel/xam/xam_table.inc
+- https://github.com/emoose/xbox-reversing/blob/master/x360_imports.py
+- https://github.com/paleauraaaa/nxedk/blob/master/include/xam.h
+- https://github.com/rexglue/rexglue-sdk/blob/master/src/kernel/xam/xam_stub.cpp
+
+This is a bounded negative search result, not proof that no call-site exists in unindexed binaries or private source. The XML API remains a high-priority static-research lead, but its caller, argument contract, input service, parser implementation, and vulnerability status remain unknown. Do not treat it as a confirmed dashboard parser or exploit path.
