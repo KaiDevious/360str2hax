@@ -335,3 +335,58 @@ Therefore, Xenia cannot currently provide the missing implementation/call graph 
 The Avatar Editor's award-redownload path is a real network content path, but it is tied to an already-earned award and does not expose an arbitrary package import. Public archive workflows still require local file transfer and package manipulation. The independent homebrew implementation confirms that modified avatar package signatures require a modded kernel.
 
 No stock 17559 arbitrary avatar-package installation primitive, signature bypass, vulnerable parser, or DNS-triggered code path has been demonstrated. The DNS-only goal remains **NO-GO on current public evidence**.
+
+
+## 19. 17559 online system-extension loader: cache behavior and signature boundary
+
+### 19.1 Exact demand-update behavior found in a 17559 reverse-engineering project
+
+The public `lizardpeter/x360-decomp` project documents a trace of the original 17559 XAM demand-update path. Its `docs/live-service.md` records:
+
+- XAM checks `\\sap\\online\\20446700\\<name>` (reported call site 17559 `0x817F5518`) using `NtQueryFullAttributesFile`.
+- On a cache miss, it reports `80070490` and downloads the extension using the SHA-1 path named by the system online manifest.
+- The trace says the newly downloaded extension is **not loaded in that same session**.
+- A later cache-hit path reaches `XexLoadImage`.
+- The project separately records that the console downloads `luaext.xex`, `Dash.Search.lex`, and `Dash.Social.lex` by SHA-1 from `download.xbox.com`, and that the console verifies their signatures.
+
+Source:
+- https://github.com/lizardpeter/x360-decomp/blob/f6acaf6f17c9fc2fa4fb26d9a9298ef578e80d97/docs/live-service.md
+
+This is a reverse-engineering project's trace and implementation notes, not a physical test on the user's console. It is nevertheless specific to the 17559 XAM/dashboard code and materially narrows the suspected path.
+
+### 19.2 The manifest is itself authenticated
+
+The same trace documents that `XampDemandUpdateRefreshManifestDuringLogon` obtains the system online manifest through the downloader and validates it as a `CXamUpdateManifest`: an `xonm` body with an `XMNP` header and the system key-0 RSA signature, the same key used for `system.manifest`.
+
+The trace also records that a first-logon console downloads the revision named by `UpdateUriRoot1`, while a previously signed-in console can retain the manifest in its system auxiliary partition. Thus DNS redirection can influence the destination host, but it does not by itself make an arbitrary manifest pass the signature validation.
+
+### 19.3 The XEX has a separate executable trust check
+
+The XEX2 format contains a security block with a 0x100-byte RSA signature, image metadata, digests, and per-page SHA-1 descriptors. The public XEX format reference documents this structure:
+- https://reverseengineering.wiki/index.php/Format:XEX2_(Xbox_360_executable)
+
+A separate Xbox 360 architecture reference explains that when a XEX is loaded, the kernel asks the hypervisor to check its signature; the hypervisor only marks the code executable after that check succeeds:
+- https://github.com/flipacholas/Architecture-of-consoles/blob/master/articles/xbox-360.Rmd.md (sections around lines 684-686 and 1011-1014)
+
+The second source is a general architecture explanation rather than a disassembly of the exact 17559 demand-update caller. Combined with the 17559 trace's explicit note that the console verifies the downloaded extension signatures, it supports the conclusion that the cache path is not an unsigned-XEX loader.
+
+### 19.4 Two independent integrity boundaries
+
+The observed pipeline has at least two separate authenticated objects:
+
+1. **System online manifest:** signed with the system key, and supplies the expected content hashes/paths.
+2. **Downloaded executable:** selected by the signed manifest's SHA-1 and separately subject to XEX signature verification by the console's executable-loading trust chain.
+
+A DNS redirect alone changes name resolution; it does not create a valid Microsoft-signed system online manifest or Microsoft-signed XEX. Serving different bytes at the expected URL would fail the expected digest and/or executable signature checks.
+
+### 19.5 Important cache nuance
+
+A cache miss does not immediately load the newly downloaded extension in the same session, according to the 17559 trace. This corrects a simplistic interpretation of the earlier cache discussion: merely arranging for bytes to land in the online-extension cache does not demonstrate same-session execution. On a later cache hit, the dashboard reaches `XexLoadImage`, where the executable trust boundary still applies.
+
+### 19.6 Assessment and remaining gap
+
+This is the strongest direct evidence so far against the online-extension-loader theory. The extension cache is a real network-to-disk path, but the manifest is signed, the expected file digest is authenticated by that manifest, and the XEX is independently signature-checked before execution. No cache substitution, hash collision, signature bypass, or exploitable parser behavior has been demonstrated.
+
+Remaining research gap: obtain an exact 17559 disassembly/call trace of the XEX verification result from the specific demand-update cache-hit call site through the hypervisor verification interface. The current sources support the trust boundary but do not document every instruction in that call chain.
+
+**Assessment:** no DNS-only unsigned execution path is demonstrated here. The online-extension route is now **strongly disfavored** absent a specific defect in manifest validation, digest handling, or the XEX verification boundary. Overall status remains **NO-GO on current public evidence**.
