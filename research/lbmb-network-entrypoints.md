@@ -214,3 +214,18 @@ References:
 - https://github.com/rexglue/rexglue-sdk/blob/master/src/kernel/xam/xam_stub.cpp
 
 This is a negative search result, not proof that no call-site exists in private or unindexed binaries. The API remains a priority for static analysis, but current public source searches have not identified its caller, argument contract, input service, or any vulnerability. Do not promote it to a confirmed dashboard parser or exploit path without those missing pieces.
+
+
+## 10. Cross-check against a public retail 17559 dashboard analysis
+
+A newly located public project, `fabegalo/x360-native`, documents static analysis and recompilation of the original retail 2.0.17559 dashboard. Its dashboard report identifies the actual `dash.xex` as title ID `FFFE07D1`, version/base version `2.0.17559.0`, and records its SHA-256. It also reports the real XEX import table: two `xam.xex` records and one `xboxkrnl.exe` record, with 822 XAM imports when the two XAM records are combined.
+
+The published report includes selected XAM ordinal findings and dashboard function-level analysis, but a targeted search of the project's public source/docs for `XmlDownload`, `NetDll_XmlDownload`, and `XmlDownloadStart` returned no matching call-site or import reference. This does **not** prove the binary lacks the import: the complete import dump and binary evidence are not included in the public material inspected. It does mean this source has not yet supplied the missing caller evidence.
+
+References:
+- https://github.com/fabegalo/x360-native
+- https://github.com/fabegalo/x360-native/blob/main/docs/dashboard.md
+
+### Updated next step
+
+Obtain or inspect a legally held matching 17559 dashboard import report (or the relevant public analysis output, if the maintainers publish it) and check the XAM ordinal set for `0x97–0x9B`. If present, trace the import thunk into the dashboard's `.text` callers and identify the caller's feature and data source. If absent, deprioritize the XML API as a direct `dash.xex` import and check other stock system modules separately. Do not infer presence from the XAM export table alone.
