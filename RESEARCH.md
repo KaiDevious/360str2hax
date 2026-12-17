@@ -528,3 +528,20 @@ The auxiliary-partition staging script independently documents the intended pers
 - https://github.com/lizardpeter/x360-decomp/blob/f6acaf6f17c9fc2fa4fb26d9a9298ef578e80d97/tools/stage_system_aux_partition.py
 
 **Assessment:** this narrows the exact comparison and caller checkpoints but does not expose a trust-boundary defect. No cache-poisoning or DNS-only execution claim is justified by these observations.
+
+
+## 23. Distinguish host-side manifest tests from retail XAM verification
+
+A review of the 17559 reconstruction project's auxiliary-partition tooling found an important scope boundary:
+
+- `tools/stage_system_aux_partition.py` extracts the revision from the `XMNP` / `xonm` structure and stages a pinned manifest copied from a console cache. Its local `revision()` helper checks the magic values and reads the revision; it does not perform RSA verification.
+- `tests/test_system_aux_partition.py` builds a synthetic byte array containing only the `XMNP` header, `xonm` body marker and revision field. The tests verify revision parsing and server-side cache naming. They do not test the console's signature verifier or the retail XAM's download/cache ordering.
+- The test's dummy manifest is deliberately not a signed retail manifest. Its successful use in these host-side tests must not be interpreted as evidence that a stock Xbox accepts unsigned manifests.
+- The service test checks that the hosted server returns a configured byte string for a known update URL; it does not establish what the console does with those bytes after receipt.
+
+Sources:
+- https://github.com/lizardpeter/x360-decomp/blob/f6acaf6f17c9fc2fa4fb26d9a9298ef578e80d97/tools/stage_system_aux_partition.py
+- https://github.com/lizardpeter/x360-decomp/blob/f6acaf6f17c9fc2fa4fb26d9a9298ef578e80d97/tests/test_system_aux_partition.py
+- https://github.com/lizardpeter/x360-decomp/blob/f6acaf6f17c9fc2fa4fb26d9a9298ef578e80d97/services/live/server.py
+
+**Assessment:** this closes a possible false lead: permissive host-side parsing is not a console trust bypass. The open question remains the original 17559 XAM's internal download completion, signature-validation and persistence order. No retail signature bypass or DNS-only code execution has been demonstrated.
