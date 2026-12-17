@@ -367,3 +367,22 @@ Sources:
 - https://github.com/IcyModz420/X360GameHack2025/blob/984626032d860464d6d317af038bfabcdce343f5/X360GameHack/Core/Formats/XexImportNames.cs
 - https://github.com/davicarlos/kixenia/blob/20743b2bf58f62aeff68bdf628639384f32e1f97/docs/kixenia/xam/funcoes/XamQueryLiveHiveA-8169AD08.md
 - https://github.com/xenios-jp/XeniOS/blob/175ddc3eb6387bfcb49268cfca606d1fcbc86612/src/xenia/kernel/xam/xam_info.cc
+
+
+#### 7.3 Cross-project address collision / function identity warning
+
+A second XAM decompilation project (`davicarlos/kixenia`, pinned at `20743b2bf58f62aeff68bdf628639384f32e1f97`) documents a function named `XamQueryLiveHiveA` at `0x8169AD08`. Its call list includes `FUN_81699FD8` and `FUN_8169AA48`, and its description says the routine reads a named text configuration value.
+
+However, the same project's Kinect notes associate this query path with an internal configuration store (`0x1A)) and helper functions `XamCacheFetchFileByString` (`0x81679460`) / `XamCacheStoreFileByString` (`0x81679438`). The documented use case is lookup of `Nui...` identity parameters, with defaults when absent. This is a distinct store/use case; the call to `0x8169AA48` alone does not prove that it is the Live Hive table lookup or the GetLiveConfig writer.
+
+This cross-reference is useful as a warning: matching function addresses/names across decompilation datasets is not enough to establish identical semantics, especially when build identity and call context differ. Do not merge the Kinect config-cache behavior into the Live Hive model without confirming exact binary/build provenance and the actual call graph.
+
+The Xenia-derived `xam_info.cc` implementation in that project is also explicitly emulator stub behavior for Live Hive reads, not retail implementation.
+
+**Net result:** no new evidence of an externally reachable Live Hive write path. The target remains the actual 17559 GetLiveConfig completion/parser call graph.
+
+Sources:
+- https://github.com/davicarlos/kixenia/blob/20743b2bf58f62aeff68bdf628639384f32e1f97/docs/kixenia/xam/funcoes/XamQueryLiveHiveA-8169AD08.md
+- https://github.com/davicarlos/kixenia/blob/20743b2bf58f62aeff68bdf628639384f32e1f97/docs/kixenia/xam/funcoes/XamCacheFetchFileByString-81679460.md
+- https://github.com/davicarlos/kixenia/blob/20743b2bf58f62aeff68bdf628639384f32e1f97/docs/kixenia/xam/funcoes/XamCacheStoreFileByString-81679438.md
+- https://github.com/davicarlos/kixenia/blob/20743b2bf58f62aeff68bdf628639384f32e1f97/src/xenia/kernel/xam/xam_info.cc
