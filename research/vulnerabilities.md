@@ -77,3 +77,34 @@ Reference:
 The latest public work strengthens the case that 17559 contains exploitable local parser/syscall paths, but it does not close the central STR2HAX gap: no reviewed source demonstrates a stock retail dashboard network request delivering attacker-controlled bytes into one of those vulnerable paths. The HFS+ chain is explicitly USB-based; IPTVHaxx requires privileged IPTV state and a local invocation path; XeProxy requires an already modified console.
 
 For this project, continue with passive identification of stock dashboard network clients and their response parsers. Treat DNS observations only as evidence of name resolution. Do not redirect production Xbox Live, authentication, or update services, and do not infer that a DNS lookup proves content delivery or parser reachability.
+
+
+## New lead — XAM XML download/parser exports (2026-12-16)
+
+Public XAM export maps identify an XML download API family:
+- `NetDll_XmlDownloadStart` (ordinal `0x97`)
+- `NetDll_XmlDownloadContinue` (ordinal `0x98`)
+- `NetDll_XmlDownloadStop` (ordinal `0x99`)
+- `NetDll_XmlDownloadGetParseTime` (ordinal `0x9A`)
+- `NetDll_XmlDownloadGetReceivedDataSize` (ordinal `0x9B`)
+
+The names indicate a network-associated XML download and parse subsystem. The exports are listed in Xenia's XAM export table and emoose's Xbox 360 import-name database. This is a more specific research lead than the general XHttp client API.
+
+References:
+- https://github.com/xenia-project/xenia/blob/master/src/xenia/kernel/xam/xam_table.inc
+- https://github.com/emoose/xbox-reversing/blob/master/x360_imports.py
+- https://github.com/landaire/xenon-forge/blob/main/src/crates/xbox360-sys/src/xam.rs
+
+### Limits of current evidence
+
+The export names do not establish that dashboard 17559 calls these functions, what their arguments or XML grammar are, which service supplies their input, or whether a vulnerability exists. No evidence currently links them to inbox messages, photo attachments, system updates, or a remotely triggerable code path.
+
+### Next validation work
+
+1. Locate public call-sites or import references to the XML download exports in dashboard/system XEX files.
+2. Recover documented parameter types and lifecycle semantics from public headers, SDK-compatible definitions, or emulator implementations.
+3. Identify the feature/service that supplies XML input.
+4. Check for public vulnerability reports affecting that exact parser and dashboard build.
+5. Keep validation isolated and non-destructive; do not send malformed content to the user's retail console or redirect production Xbox Live/update services.
+
+Assessment: **high-priority research lead, not a confirmed vulnerability or exploit.**
