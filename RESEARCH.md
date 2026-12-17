@@ -145,3 +145,47 @@ No primary source found in this audit documents a stock dashboard feature that a
 
 **Updated conclusion:** the crafted profile's CON signature is portable between consoles in principle, but stock Xbox Live recovery only retrieves the authenticated account profile, while Marketplace avatar items are a separate signed package type. The required payload binaries still need a demonstrated delivery/write path as well. DNS-only unsigned execution on untouched retail Trinity 17559 remains **NO-GO on current public evidence**.
 
+
+
+## 15. Avatar Marketplace network-content path audit
+
+A distinct stock network content surface was identified: Xbox 360 avatar items have public item identifiers and raw asset endpoints, and community tools can retrieve those assets from Xbox Live content servers and compile them into STFS packages. This is a real network-delivered content family and should not be conflated with ABadAvatar's crafted profile.
+
+### 15.1 What the network path delivers
+
+Community reverse-engineering documentation describes avatar item raw assets (including mesh/metadata and textures) fetched by item ID from `download-ssl.xboxlive.com`. A separate downloader project documents retrieving avatar item content from Xbox Live servers and compiling it into packages. These tools run externally; they do not establish that the retail dashboard accepts arbitrary server responses or that DNS can redirect its HTTPS requests.
+
+Sources:
+- https://github.com/killaketa/X360-Avatar-Tools
+- https://github.com/killaketa/X360-Avatar-Tools/blob/main/README.md
+- https://archive.vg-resource.com/thread-36913-post-658967.html
+
+### 15.2 Retail trust boundary
+
+The avatar-thrift-store reverse-engineering project identifies avatar items as `LIVE` STFS packages. The package contains license entries associated with profile XUIDs. Its license-unlocking operation changes package metadata and recomputes the header hash, but the Microsoft package signature then no longer matches; the project explicitly relies on a modded kernel tolerating that altered signature.
+
+The STFS documentation independently identifies `LIVE` packages as Microsoft-signed Xbox Live content. Thus, changing DNS to serve a modified avatar item does not make that item acceptable to a stock retail kernel. A DNS redirect also does not by itself defeat HTTPS certificate validation for the documented `download-ssl` endpoint.
+
+Sources:
+- https://github.com/F4b1-/avatar-thrift-store
+- https://github.com/EthanMeep/xboxwiki/blob/master/STFS.md
+- https://archive.vg-resource.com/thread-36913-post-658967.html
+
+### 15.3 Parser-surface distinction
+
+Avatar item assets are consumed by the avatar rendering/editor pipeline, so this is a legitimate content-parser surface to understand. However, the available sources document asset retrieval and package construction, not a vulnerability in the stock 17559 avatar asset parser. A malformed or altered package would still face package-signature and transport trust checks before reaching that parser through the normal Marketplace path.
+
+No source found in this audit demonstrates that the retail dashboard accepts unsigned raw avatar assets from an arbitrary DNS-selected host, imports them as a profile's ABadAvatar payload, or loads native executable code from an avatar item.
+
+### 15.4 Result
+
+| Question | Finding |
+|---|---|
+| Does a remote avatar-item content family exist? | Yes; public item IDs and raw asset endpoints are documented. |
+| Does that prove stock dashboard accepts arbitrary remote assets? | No. External downloader tools are not proof of the console's request/validation path. |
+| Are installed avatar items ordinary unsigned files? | No; they are documented as Microsoft-signed LIVE packages. |
+| Can DNS alone forge the package signature or HTTPS identity? | No. |
+| Does this deliver the ABadAvatar crafted profile or stage payload? | No demonstrated path. |
+| Is there a demonstrated avatar-parser exploit from stock Marketplace content? | No. |
+
+**Updated assessment:** avatar Marketplace downloads are a real remote content path, but the documented trust chain is Microsoft-signed LIVE packages over an HTTPS content endpoint. It does not presently supply a DNS-only unsigned-code route. The remaining useful source target would be the exact 17559 stock avatar-item download/verification and asset parsing call chain; absent a concrete parser flaw or bypass in that path, no safe retail-console test is justified.
