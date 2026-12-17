@@ -229,3 +229,26 @@ References:
 ### Updated next step
 
 Obtain or inspect a legally held matching 17559 dashboard import report (or the relevant public analysis output, if the maintainers publish it) and check the XAM ordinal set for `0x97–0x9B`. If present, trace the import thunk into the dashboard's `.text` callers and identify the caller's feature and data source. If absent, deprioritize the XML API as a direct `dash.xex` import and check other stock system modules separately. Do not infer presence from the XAM export table alone.
+
+
+## 11. Direct inspection of archived retail 17559 dash.xex import header
+
+A public archive provides `Metro/V2/Retail/17559/dash.xex` (5,971,968 bytes). Its XEX2 header was inspected directly. The optional import-libraries header is at file offset `0x35F4`, has size `0x1A0C`, and contains a 24-byte string table naming `xam.xex` and `xboxkrnl.exe`. The three library records are:
+
+| Library record | Raw import records | Version field |
+|---|---:|---|
+| `xam.xex` record 1 | 623 | `0x20449700` |
+| `xam.xex` record 2 | 421 | `0x20449700` |
+| `xboxkrnl.exe` | 584 | `0x20449700` |
+
+The three record counts sum to 1,628 raw import records, matching the count reported by the independent 17559 dashboard analysis in `x360-native`. The two XAM records must be treated as parts of the same library; raw record counts are not the number of unique imported functions because XEX import records encode import slots/thunks. An independent analysis of the 17559 dashboard reports 522 XAM function imports and 284 kernel function imports plus 16 kernel variables.
+
+**Important limit:** the XEX import header contains descriptor addresses, but determining whether XAM ordinals `0x97–0x9B` are actually imported requires reading the referenced thunk data from the loaded/decompressed image. The archived XEX uses normal/LZX compression, and this pass did not decompress its image or enumerate the ordinals. Therefore the specific XML-download import question remains **unresolved**. A public search of the archive repository did not find a companion import listing or IDA/XexTool report.
+
+References:
+- https://github.com/thedev0ps/Xbox-360-Dashboard-Archive/blob/main/Metro/V2/Retail/17559/dash.xex
+- https://github.com/fabegalo/x360-native/blob/main/docs/dashboard.md
+- https://github.com/Ybucaille/waternoose/blob/750af5a98d16ad6f07a5f3dbf5fe3343419b9f76/docs/dashboard.md
+- XEX import format/parser reference: https://github.com/hedge-dev/XenonRecomp/blob/main/XenonUtils/xex.h and https://github.com/hedge-dev/XenonRecomp/blob/main/XenonUtils/xex.cpp
+
+Next required evidence: decompress the matching XEX image (or obtain its import dump), read the XAM import thunk records, and test exact membership of ordinals `0x97`, `0x98`, `0x99`, `0x9A`, and `0x9B`. If present, cross-reference their thunk VAs in `.text`; if absent, test other stock modules separately. Do not infer presence from XAM export availability.
