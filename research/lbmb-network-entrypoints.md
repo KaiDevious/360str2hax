@@ -167,3 +167,32 @@ The new sources establish three distinct facts:
 The remaining research question is not whether the console has network code; it plainly does. The question is whether a stock retail network client on 17559 accepts externally controlled content and passes it into a vulnerable parser with a path across the relevant security boundary.
 
 Do not treat the presence of `NetDll_*`, `XHttpConnect`, or an observed DNS query as proof of such a path. Keep tests passive and avoid production service redirects.
+
+
+## 8. Newly identified XAM XML-download API family
+
+A further pass through public XAM export maps identified a distinct XML download API family:
+
+- `NetDll_XmlDownloadStart` (ordinal `0x97`)
+- `NetDll_XmlDownloadContinue` (ordinal `0x98`)
+- `NetDll_XmlDownloadStop` (ordinal `0x99`)
+- `NetDll_XmlDownloadGetParseTime` (ordinal `0x9A`)
+- `NetDll_XmlDownloadGetReceivedDataSize` (ordinal `0x9B`)
+
+The names of the final two exports strongly suggest that the subsystem receives data and performs XML parsing. The exports appear in both Xenia's XAM export table and emoose's Xbox 360 import-name database. This is stronger than a generic HTTP-client lead because it points to a named XML download/parse subsystem.
+
+References:
+- https://github.com/xenia-project/xenia/blob/master/src/xenia/kernel/xam/xam_table.inc
+- https://github.com/emoose/xbox-reversing/blob/master/x360_imports.py
+- https://github.com/landaire/xenon-forge/blob/main/src/crates/xbox360-sys/src/xam.rs
+
+### What is not established
+
+- Public export maps establish that the functions are part of the XAM export surface; they do not prove that the retail 17559 dashboard itself calls them.
+- No public call-site, parameter contract, XML grammar, size limit, parser implementation, or vulnerability has yet been identified.
+- No evidence currently ties this API to inbox messages, photo attachments, update metadata, or any specific dashboard screen.
+- An XML parser existing in XAM does not make it remotely reachable through DNS.
+
+### Priority
+
+This API family is now a high-priority static-research target. The next evidence needed is a caller/call-site in dashboard or system XEX imports, a documented parameter/streaming model, and a known input source. Only after those are established should parser robustness be assessed using harmless malformed-but-bounded test data in an isolated emulator or controlled research environment. Do not redirect production Xbox service hostnames or test malformed responses against the user's retail console.
