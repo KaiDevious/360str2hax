@@ -140,3 +140,25 @@ References:
 - https://github.com/fabegalo/x360-native/blob/main/docs/dashboard.md
 
 Next check: inspect a matching retail 17559 XAM import report for ordinals `0x97–0x9B`; if present, trace the thunk's callers and their feature/data source. If absent, check other stock system modules before keeping the API high priority. Export presence alone is insufficient evidence of a dashboard call path.
+
+
+## Direct 17559 XEX import-header inspection (2026-12-16)
+
+Inspected the XEX2 import-libraries header of the public archived `Metro/V2/Retail/17559/dash.xex` (5,971,968 bytes). Header offset `0x35F4`, size `0x1A0C`; string table names `xam.xex` and `xboxkrnl.exe`. It contains three records:
+
+- `xam.xex`: 623 raw records, version field `0x20449700`
+- `xam.xex`: 421 raw records, version field `0x20449700`
+- `xboxkrnl.exe`: 584 raw records, version field `0x20449700`
+
+The total 1,628 raw records matches the published 17559 dashboard analysis. Raw record counts are not unique function counts because the XEX format represents function imports through slot/thunk records. An independent analysis reports 522 XAM function imports and 284 kernel function imports plus 16 kernel variables.
+
+This header inspection does **not** establish whether `dash.xex` imports XAM ordinals `0x97–0x9B`: the descriptor addresses point into the loaded/decompressed image, and the archived XEX uses normal/LZX compression. This pass did not decompress the image or enumerate the ordinals. Searches of the archive repository found no companion import dump. The XML API membership question therefore remains unresolved.
+
+References:
+- https://github.com/thedev0ps/Xbox-360-Dashboard-Archive/blob/main/Metro/V2/Retail/17559/dash.xex
+- https://github.com/fabegalo/x360-native/blob/main/docs/dashboard.md
+- https://github.com/Ybucaille/waternoose/blob/750af5a98d16ad6f07a5f3dbf5fe3343419b9f76/docs/dashboard.md
+- https://github.com/hedge-dev/XenonRecomp/blob/main/XenonUtils/xex.h
+- https://github.com/hedge-dev/XenonRecomp/blob/main/XenonUtils/xex.cpp
+
+Next step: decompress this exact XEX (or obtain an import dump), enumerate its XAM thunk ordinals `0x97–0x9B`, then cross-reference any matching thunk addresses in `.text`. Export availability alone is not proof of import or use.
