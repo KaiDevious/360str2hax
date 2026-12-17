@@ -176,6 +176,20 @@ Relevant sources:
 
 
 
+
+#### 7.1 Additional read-only export identified
+
+The XAM export table also names `XamGetLiveHiveValueDuringLogonAttemptA` at ordinal `0x70A`, alongside `XamGetLiveHiveValueA/W` (`0x708/0x709`) and `XamQueryLiveHiveA/W` (`0x70C/0x70D`). This adds a distinct logon-time read interface to the inventory; it is not a setter. The export list still contains no named Live Hive setter.
+
+The 17559 XAM function inventory places the shared lookup helper at `0x8169AA48` (456 bytes), `XamQueryLiveHiveA` at `0x8169AD08` (156 bytes), and `XamGetLiveHiveValueA` at `0x8169AF50` (128 bytes). These are function-boundary records only; the published repository does not provide the instruction-level function bodies needed to trace the table insertion/update routine.
+
+**Next evidence required:** obtain or inspect the actual 17559 XAM disassembly around the GetLiveConfig completion callback and identify the callee that inserts parsed name/value pairs into the table. Until then, the writer remains unresolved.
+
+Sources:
+- https://github.com/landaire/binja-xex2/blob/d8e02568029978560c7cf8c902a1a334fc07124d/xbox360_ordinal_exports.py
+- https://github.com/lizardpeter/x360-decomp/blob/f6acaf6f17c9fc2fa4fb26d9a9298ef578e80d97/analysis/xam_17559/functions.tsv
+- https://github.com/lizardpeter/x360-decomp/blob/f6acaf6f17c9fc2fa4fb26d9a9298ef578e80d97/tools/instrument_metro_profile.py
+
 ### 7. Live Hive read/write boundary follow-up
 
 The 17559 instrumentation notes identify the shared Live Hive lookup reached by `XamQueryLiveHiveA/W` at `0x8169AA48`; the instrumented trace records which keys the signed-in dashboard reads from the GetLiveConfig table. This is a read-side observation, not evidence of a write API.
