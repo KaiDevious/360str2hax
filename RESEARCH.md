@@ -429,3 +429,40 @@ This evidence substantially narrows the demand-update hypothesis, but it is not 
 No cache poisoning, hash bypass, signature bypass, or unsigned XEX execution route is demonstrated by this path.
 
 **Assessment:** the online-extension loader is a real DNS-reachable download path, but its content identity is anchored by a Microsoft-signed manifest and the executable loader's signature policy. No DNS-only unsigned-code route is demonstrated. This target is lower priority unless a specific flaw is found in the manifest/hash verification or cache integrity logic.
+
+
+## 20. System online manifest refresh: revision and cache decision points
+
+Further source cross-referencing in the 17559 decompilation project identifies separate decision points in the system-online-manifest refresh path:
+
+- `XamUpdate::CheckSOMRevision` at `0x8168C110` is instrumented as the revision comparison.
+- `XampDemandUpdateRefreshManifestDuringLogon` is instrumented around `0x8168BD60`.
+- The refresh task at `0x8168D070` loads a cached manifest through `0x8168C280` or downloads one through `0x8168CC38` (`CGenericDownloader`).
+- The resulting object is validated as a `CXamUpdateManifest`, with an `XMNP` header and `xonm` body, using the same system key 0 signature as the 17559 system manifest.
+
+Sources:
+- https://github.com/lizardpeter/x360-decomp/blob/f6acaf6f17c9fc2fa4fb26d9a9298ef578e80d97/tools/instrument_metro_profile.py
+- https://github.com/lizardpeter/x360-decomp/blob/f6acaf6f17c9fc2fa4fb26d9a9298ef578e80d97/docs/live-service.md
+- https://github.com/lizardpeter/x360-decomp/blob/f6acaf6f17c9fc2fa4fb26d9a9298ef578e80d97/services/live/server.py
+
+### 20.1 What the current evidence establishes
+
+The server implementation's comments describe the Live Hive `SOMRevision` as naming the system online manifest the console must have. XAM compares that revision with the last-applied revision and uses the cache path `\\sap\\online\\system.online.manifest.<revision>`; if it needs another revision, it requests the manifest under `<UpdateUriRoot1>/fffe07d1/manifests/<revision>/system.online.manifest`.
+
+The decompilation project's pinned revision `0D1C80138EC7534F` is a genuine cached manifest, 6,580 bytes, and is documented as verified with system key 0. The project explicitly notes that only Microsoft can sign a new manifest.
+
+### 20.2 Remaining audit gap
+
+The available source notes and instrumentation identify the important functions and branch points, but do not yet provide a complete instruction-by-instruction reconstruction of:
+- the exact comparison semantics for the Live Hive revision string versus the manifest's embedded revision;
+- every error and fallback branch for malformed, stale, or truncated cached/downloaded manifests;
+- whether the downloaded manifest is written to the cache before or after the signature check, and whether any temporary file can be consumed by another path;
+- all callers of the cached-manifest loader outside the normal logon refresh task.
+
+Those are the remaining questions worth answering from the exact 17559 binary. They are not evidence of a flaw. A DNS server can influence the response source and timing, but it cannot produce a new manifest that verifies under Microsoft's system key.
+
+### 20.3 Assessment
+
+This refresh path is a high-value trust boundary because the signed manifest defines the online system extension inventory. Current evidence shows both revision selection and Microsoft signature validation, with a genuine signed cached manifest as the baseline. No manifest forgery, cache-before-verification exploit, rollback flaw, or DNS-only unsigned execution path has been demonstrated.
+
+Next research should prioritize static call-site and branch tracing around `0x8168C110`, `0x8168C280`, `0x8168CC38`, and the `CXamUpdateManifest` verification routine, using only the exact 17559 build. Do not infer behavior from symbol names or hosted SDK shims.
