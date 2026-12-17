@@ -402,3 +402,54 @@ Sources:
 - https://github.com/openpak/x360-kdc/blob/875636556296bf71cdeed291d7ba79636b10cc71/docs/protocol.md
 - https://github.com/openpak/x360-kdc/blob/875636556296bf71cdeed291d7ba79636b10cc71/docs/deploy.md
 - https://github.com/openpak/x360-kdc/blob/875636556296bf71cdeed291d7ba79636b10cc71/example.env
+
+
+## 12. New 2026 software entry-point research: ABadAvatar
+
+A significant new lead changes the comparison of *known software entry points*, but does not satisfy the DNS-only constraint.
+
+### 12.1 BadUpdate remains the privileged exploit, not the entry point
+
+The upstream `grimdoomer/Xbox360BadUpdate` README confirms:
+- the published retail build targets dashboard 17559;
+- the current upstream trigger is Rock Band Blitz (Tony Hawk's American Wasteland is deprecated);
+- the normal release requires a FAT32 USB drive containing the exploit files and payload;
+- the exploit is non-persistent and its modified state ends at reboot or power-off.
+
+The upstream repository is archived/read-only. This is a real 17559 software exploit, but it is not a network-triggered exploit and does not meet the user's no-USB/no-game-trigger constraints.
+
+Source: https://github.com/grimdoomer/Xbox360BadUpdate
+
+### 12.2 ABadAvatar removes the game requirement, not the local-data requirement
+
+The original `shutterbug2000/ABadAvatar` README says the console must have the 17559 Avatar Update data and that the exploit payload is supplied separately in `BadUpdatePayload`. It uses dashboard avatar/profile handling as the entry point, rather than a game save. The README also warns to keep the console disconnected from Xbox Live while triggering it.
+
+A later fork, `bibarub/Xbox360BadUpdate`, published `ABadAvatar v1.3-beta` on 29 August 2026 (updated 4 October 2026). Its release notes say:
+- it ports the ABadAvatar entry point onto BadUpdate v1.3;
+- Stage 1 searches local storage devices in order: USB, MU, then HDD;
+- the release procedure initially unpacks the exploit to a FAT32 USB drive;
+- the avatar profile and payload can subsequently be moved to HDD or a supported memory unit;
+- the release remains beta, reports approximately 95% success in the author's testing, and warns that Kinect attachment at boot may reduce reliability;
+- the maintainer explicitly instructs users to disconnect the console from the Internet before running it.
+
+This is a meaningful advance for people who have local file-transfer/storage access: it removes the need to own a supported game and can eventually reside on HDD. But it does not show that an avatar exploit profile or its payload can be provisioned by DNS, Xbox messages, or ordinary network content. Its documented installation still begins with USB/local files. It is therefore **not currently testable under this project's constraints**.
+
+Sources:
+- https://github.com/shutterbug2000/ABadAvatar
+- https://github.com/bibarub/Xbox360BadUpdate/releases/tag/avatar-v1.3-beta
+
+### 12.3 Trinity compatibility and the misleading “softmod” impression
+
+A 2026 technical write-up by dromzeh documents BadUpdate on a Trinity Xbox 360 S, but the author's console was dashboard 17526 and was updated to 17559 before using the exploit. This is useful real-world corroboration that Trinity hardware can run the 17559 chain after the required update; it is not evidence of DNS-only execution.
+
+The write-up also explains why ABadAvatar can look like a boot-time softmod: the avatar/profile files persist on storage, but the patched kernel/hypervisor state is recreated at each boot. It remains a temporary runtime exploit, not a boot-chain replacement.
+
+Source: https://dromzeh.dev/posts/xb360-exploit-chain/
+
+### 12.4 What this means for the next DNS-only investigation
+
+The newly identified avatar route makes one narrow question worth keeping open: can any *stock, authenticated, network-delivered* Xbox 360 profile/avatar mechanism cause the dashboard to ingest attacker-controlled avatar metadata in a way that reaches the ABadAvatar parser? The public ABadAvatar release documents local avatar/profile data and local payload lookup; it does not document an Xbox Live message, image, catalog, or DNS delivery route. Xbox 360 messages carrying ordinary images are not evidence that the dashboard treats those images as avatar profile packages.
+
+Until a documented network-to-avatar-file import path is found, do not treat this as a viable DNS-only trigger. Do not test by sending malformed messages, changing DNS to arbitrary hosts, or connecting the console to Live with exploit files present. The release authors explicitly recommend disconnecting from the Internet during triggering.
+
+**Updated conclusion:** There is now a game-free software entry point for 17559 (ABadAvatar), and Trinity has credible BadUpdate compatibility evidence. However, every documented working path still depends on locally provisioned avatar/profile data and a local payload. No DNS-only route, no-USB route, or remote-message-to-avatar exploit has been demonstrated.
