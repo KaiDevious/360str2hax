@@ -390,3 +390,42 @@ This is the strongest direct evidence so far against the online-extension-loader
 Remaining research gap: obtain an exact 17559 disassembly/call trace of the XEX verification result from the specific demand-update cache-hit call site through the hypervisor verification interface. The current sources support the trust boundary but do not document every instruction in that call chain.
 
 **Assessment:** no DNS-only unsigned execution path is demonstrated here. The online-extension route is now **strongly disfavored** absent a specific defect in manifest validation, digest handling, or the XEX verification boundary. Overall status remains **NO-GO on current public evidence**.
+
+
+## 19. 17559 online system-extension demand-update trace
+
+A newly inspected reverse-engineering project, `lizardpeter/x360-decomp`, documents a trace of the original 17559 dashboard's online system-extension loader. Its source identifies the demand-update path as `XDemUpd` at 17559 address `0x817F5518`.
+
+Sources:
+- https://github.com/lizardpeter/x360-decomp/blob/f6acaf6f17c9fc2fa4fb26d9a9298ef578e80d97/docs/live-service.md
+- https://github.com/lizardpeter/x360-decomp/blob/f6acaf6f17c9fc2fa4fb26d9a9298ef578e80d97/tools/stage_system_aux_partition.py
+- https://github.com/lizardpeter/x360-decomp/blob/f6acaf6f17c9fc2fa4fb26d9a9298ef578e80d97/tools/stage_system_ext_modules.py
+- https://github.com/proferabg/ManifestParser/blob/4333b28383788edc304247e564c77c1d2e460f18/examples/17559/system.online.manifest.txt
+
+### 19.1 Observed cache/load sequence
+
+The project's run notes describe this sequence for the 17559 dashboard:
+
+1. The demand-update fetcher checks `\\sap\\online\\20446700\\<name>` using `NtQueryFullAttributesFile`.
+2. On a missing file, the request reports `0x80070490`.
+3. XAM downloads the named extension from `download.xbox.com` using the SHA-1 content path specified by the system online manifest.
+4. The downloaded file is placed in the cache.
+5. The missing-file request does not load it in that same session; a later request can find it in the cache and call `XexLoadImage`.
+
+The trace records this for `luaext.xex`, `Dash.Search.lex`, `Dash.Social.lex`, and `Dash.MP.ContentExplorer.lex`; `Dash.MP.Core.xex` is also staged as a system online extension.
+
+### 19.2 Why DNS substitution alone does not defeat this path
+
+The system online manifest is itself an `XMNP` manifest with an `xonm` body and is verified with the same Microsoft system key 0 used for `system.manifest`. The extension hashes are named by that authenticated manifest. The staging script independently checks each original extension against the SHA-1 digest named by the manifest before placing it in the expected cache path.
+
+The project’s trace notes that the console checks the extension's signature. The later cache-hit path reaches `XexLoadImage`, which is the native executable loader. The 17559 kernel configuration independently identifies the retail `XexLoadImage` entry at `0x8007D7C0`.
+
+Consequently, redirecting `download.xbox.com` through DNS can redirect the network destination but does not give the replacement server authority to change the Microsoft-signed manifest, its expected extension hash, or the XEX signature. Serving arbitrary bytes under the expected URL would not make them match those trust checks.
+
+### 19.3 Important limits
+
+This evidence substantially narrows the demand-update hypothesis, but it is not a complete instruction-level audit of every branch inside the 17559 XEX loader. The exact retail signature-validation call chain for each extension type remains a separate reverse-engineering task. The source project also uses a hosted/recompiled environment for some experiments; its run notes distinguish those experiments from observations of the original XAM behavior.
+
+No cache poisoning, hash bypass, signature bypass, or unsigned XEX execution route is demonstrated by this path.
+
+**Assessment:** the online-extension loader is a real DNS-reachable download path, but its content identity is anchored by a Microsoft-signed manifest and the executable loader's signature policy. No DNS-only unsigned-code route is demonstrated. This target is lower priority unless a specific flaw is found in the manifest/hash verification or cache integrity logic.
