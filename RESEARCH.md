@@ -466,3 +466,45 @@ Those are the remaining questions worth answering from the exact 17559 binary. T
 This refresh path is a high-value trust boundary because the signed manifest defines the online system extension inventory. Current evidence shows both revision selection and Microsoft signature validation, with a genuine signed cached manifest as the baseline. No manifest forgery, cache-before-verification exploit, rollback flaw, or DNS-only unsigned execution path has been demonstrated.
 
 Next research should prioritize static call-site and branch tracing around `0x8168C110`, `0x8168C280`, `0x8168CC38`, and the `CXamUpdateManifest` verification routine, using only the exact 17559 build. Do not infer behavior from symbol names or hosted SDK shims.
+
+
+## 21. System online manifest: revision field and verification evidence
+
+A further source pass narrowed the manifest parser and revision comparison.
+
+### 21.1 Manifest body layout
+
+The 17559 reverse-engineering project's staging code documents the signed manifest structure as:
+- `XMNP` at file offset `0x00`;
+- body begins at `0x138`;
+- body magic is `xsym` for the system manifest or `xonm` for the system online manifest;
+- the revision is a 64-bit value at body offset `+0x18`.
+
+The code attributes the body interpretation to `CXamUpdateManifest::ValidateAndAssignBody`. The system online manifest's signature is checked using the same system key 0 as the system manifest.
+
+Sources:
+- https://github.com/lizardpeter/x360-decomp/blob/f6acaf6f17c9fc2fa4fb26d9a9298ef578e80d97/tools/stage_system_ext_partition.py
+- https://github.com/lizardpeter/x360-decomp/blob/f6acaf6f17c9fc2fa4fb26d9a9298ef578e80d97/services/live/server.py
+- https://github.com/lizardpeter/x360-decomp/blob/f6acaf6f17c9fc2fa4fb26d9a9298ef578e80d97/docs/live-service.md
+
+### 21.2 Revision comparison call site
+
+The project's instrumentation maps the comparison inside `XamUpdate::CheckSOMRevision` to `0x8168BFE0`, with the routine result observed at `0x8168C110`. It also maps the logon refresh request at `0x8168BD60`, followed by the refresh task at `0x8168D070`.
+
+Source:
+- https://github.com/lizardpeter/x360-decomp/blob/f6acaf6f17c9fc2fa4fb26d9a9298ef578e80d97/tools/instrument_metro_profile.py
+
+This provides a more exact comparison site than the earlier high-level notes. It still does not reveal the full comparison semantics (for example, rollback policy, equality handling for malformed values, or whether any secondary state participates).
+
+### 21.3 What remains unproven
+
+The source set identifies the parser's expected header/body format, the revision field, the comparison site, the cache/download functions, and the signature policy. It does **not** yet show the complete instruction-level order of:
+1. receiving downloaded bytes;
+2. validating the XMNP header and body;
+3. verifying the RSA signature;
+4. persisting the manifest to the system auxiliary partition;
+5. making the object available to other callers.
+
+No evidence currently shows that unverified bytes are written to a cache location that a later trusted caller consumes. Do not describe cache-before-verification as a vulnerability unless the exact 17559 control flow proves it.
+
+**Assessment:** the manifest refresh path has a well-defined signed structure and an identified revision-comparison site. The remaining work is precise control-flow reconstruction, not speculative DNS testing. No signature bypass, rollback weakness, cache poisoning, or DNS-only unsigned-code execution has been demonstrated.
