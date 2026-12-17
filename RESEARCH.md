@@ -508,3 +508,23 @@ The source set identifies the parser's expected header/body format, the revision
 No evidence currently shows that unverified bytes are written to a cache location that a later trusted caller consumes. Do not describe cache-before-verification as a vulnerability unless the exact 17559 control flow proves it.
 
 **Assessment:** the manifest refresh path has a well-defined signed structure and an identified revision-comparison site. The remaining work is precise control-flow reconstruction, not speculative DNS testing. No signature bypass, rollback weakness, cache poisoning, or DNS-only unsigned-code execution has been demonstrated.
+
+
+## 22. RefreshOnlineManifest caller-level trace points
+
+A closer read of the 17559 instrumentation map adds two useful distinctions to section 21:
+
+- `XamUpdate::CheckSOMRevision` compares the Live Hive revision in `r3` against the console-side value in `r30` at `0x8168BFE0`.
+- The result is observed at `0x8168C110`, with `r29` holding the result and `r31` pointing to the update-needed word.
+- The refresh task is `0x8168D070`; the caller records the cached-load result at `0x8168D144` and the download result at `0x8168D158`.
+- The underlying cache loader is identified at `0x8168C280`; the downloader at `0x8168CC38`.
+
+Source:
+- https://github.com/lizardpeter/x360-decomp/blob/f6acaf6f17c9fc2fa4fb26d9a9298ef578e80d97/tools/instrument_metro_profile.py
+
+These are caller-level instrumentation points. They show where outcomes are observed, but they do not instrument the internal file-write or signature-verification instructions. In particular, the `cached` and `download` labels identify result checkpoints, not proof that the downloaded object is persisted before validation or vice versa.
+
+The auxiliary-partition staging script independently documents the intended persistent name as `\\sap\\online\\system.online.manifest.<revision>`, and describes it as a Microsoft-signed original copied from a console cache:
+- https://github.com/lizardpeter/x360-decomp/blob/f6acaf6f17c9fc2fa4fb26d9a9298ef578e80d97/tools/stage_system_aux_partition.py
+
+**Assessment:** this narrows the exact comparison and caller checkpoints but does not expose a trust-boundary defect. No cache-poisoning or DNS-only execution claim is justified by these observations.
