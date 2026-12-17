@@ -453,3 +453,33 @@ The newly identified avatar route makes one narrow question worth keeping open: 
 Until a documented network-to-avatar-file import path is found, do not treat this as a viable DNS-only trigger. Do not test by sending malformed messages, changing DNS to arbitrary hosts, or connecting the console to Live with exploit files present. The release authors explicitly recommend disconnecting from the Internet during triggering.
 
 **Updated conclusion:** There is now a game-free software entry point for 17559 (ABadAvatar), and Trinity has credible BadUpdate compatibility evidence. However, every documented working path still depends on locally provisioned avatar/profile data and a local payload. No DNS-only route, no-USB route, or remote-message-to-avatar exploit has been demonstrated.
+
+
+## 13. ABadAvatar network-delivery audit: avatar update is not the exploit payload
+
+This follow-up separates three different data classes that were easy to conflate:
+
+1. **Official avatar runtime/update data.** The ConsoleMods Bad Update guide says the 17559 system update can supply the extra avatar data needed for ABadAvatar. It also says a console already on 17559 with working (non-gray) avatars already has this component, and that connecting to Xbox Live can install the normal system update. This means the *generic avatar runtime data* is not necessarily a permanent USB blocker.
+2. **The exploit profile/avatar item.** The documented ABadAvatar setup separately installs a specially crafted profile under `Content/E0002FF78DFBDE7B/FFFE07D1/00010000/`. The 335,872-byte profile/avatar content is explicitly part of the prepared USB layout; the avatar item contains the injected Stage 0/1. The dashboard scans local profiles' avatars at the profile-selection screen. No source found documents Xbox Live, messages, Marketplace, or DNS as a way to deliver this crafted profile to the console.
+3. **The exploit payload files.** Separate files under `BadUpdatePayload` are required, including stage binaries, `update_data.bin`, `xke_update.bin`, and a user-supplied `default.xex` (commonly FreeMyXe or XeUnshackle). The exploit's stage code reads these from the local payload path. The avatar item alone is not a complete all-in-one network payload.
+
+The ConsoleMods filesystem documentation distinguishes the common public Marketplace download directory from per-profile directories. Public Marketplace downloads are normally Microsoft-signed LIVE/PIRS packages; per-profile files such as saves are commonly CON packages signed by the console. STFS documentation likewise describes LIVE/PIRS as Microsoft-signed and CON as console-signed. This creates a clear trust boundary: arbitrary DNS-hosted files cannot simply be substituted for the crafted profile or executable payload and accepted as trusted Marketplace content.
+
+A normal Xbox Live profile download is not evidence that the ABadAvatar exploit profile can be delivered. The public instructions do not identify a profile-download endpoint or message attachment path that imports this specially crafted profile and its avatar data. Xbox 360 message image attachments are a separate media feature; no evidence was found that an image attachment is stored as a profile avatar item or parsed by the avatar update loader.
+
+**New distinction for target testing:** if the user's existing 17559 dashboard already displays fully rendered avatars (not gray silhouettes), the generic avatar-update prerequisite is likely satisfied. That still does not install the crafted ABadAvatar profile or the separate stage/payload files. Thus it does not create a testable no-USB path.
+
+Sources:
+- https://consolemods.org/wiki/Xbox_360:Bad_Update
+- https://consolemods.org/wiki/Xbox_360:Files_and_Directories
+- https://github.com/EthanMeep/xboxwiki/blob/master/STFS.md
+- https://github.com/shutterbug2000/ABadAvatar
+- https://github.com/Yosyer21/USBadUpdate
+
+### 13.1 Updated go/no-go
+
+- Generic 17559 avatar data: may already be present or may be delivered by the official system update.
+- Crafted ABadAvatar profile: documented as locally installed; no network delivery path demonstrated.
+- Stage/payload binaries: documented as locally supplied; no stock dashboard network download path demonstrated.
+- DNS-only execution on untouched Trinity 17559: still **NO-GO** on current public evidence.
+- Safe, non-invasive check available on the console: inspect whether avatars render normally in the stock dashboard. This only establishes the generic avatar-data prerequisite; it does not test or activate the exploit.
