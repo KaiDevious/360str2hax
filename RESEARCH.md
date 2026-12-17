@@ -344,3 +344,26 @@ A promising result would need a concrete, reproducible trust-boundary flaw that 
 8. System Link research: https://github.com/InvoxiPlayGames/x360-research/blob/master/official-software/networking/system_link.md
 9. System update research: https://github.com/InvoxiPlayGames/x360-research/blob/master/official-software/system/software_update.md
 10. PeerPressure project: https://github.com/grimdoomer/Xbox360PeerPressure
+
+
+#### 7.2 Cross-reference check: Live Hive getter family
+
+A broader ordinal cross-reference confirms the read-side family includes:
+- `0x708` `XamGetLiveHiveValueA`
+- `0x709` `XamGetLiveHiveValueW`
+- `0x70A` `XamGetLiveHiveValueDuringLogonAttemptA`
+- `0x70C/0x70D` `XamQueryLiveHiveA/W`
+- `0x70E` `XamGetLiveHiveValueDuringLogonAttemptExA`
+
+The extra `0x70E` export is another lead to account for in the read API inventory, but its name alone does not establish behavior or write access. `0x70B` is `XamSetUserPresetWindowsLiveCreds`, a different user-credentials API; it must not be mistaken for a Live Hive setter.
+
+A separate community decompilation labels `XamQueryLiveHiveA` at `0x8169AD08` and records calls to `0x8169AA48`, with critical-region locking. However, that document's surrounding context identifies Kinect identity/configuration storage, and its notes describe a separate configuration store. It is therefore **not proof** that the Live Hive parser's table writer is at that location or that the store is writable from GetLiveConfig. The same numeric address/function names need build and semantic verification before merging such cross-project findings.
+
+Xenia's implementation of the Live Hive exports is explicitly emulator stub behavior (it reports values unset or supplies emulator-specific dashboard roots); it is not evidence of retail XAM's implementation.
+
+**Assessment unchanged:** no public Live Hive setter or demonstrated network-originated writer has been identified. The 17559 parser completion callback and private table update routine remain untraced.
+
+Sources:
+- https://github.com/IcyModz420/X360GameHack2025/blob/984626032d860464d6d317af038bfabcdce343f5/X360GameHack/Core/Formats/XexImportNames.cs
+- https://github.com/davicarlos/kixenia/blob/20743b2bf58f62aeff68bdf628639384f32e1f97/docs/kixenia/xam/funcoes/XamQueryLiveHiveA-8169AD08.md
+- https://github.com/xenios-jp/XeniOS/blob/175ddc3eb6387bfcb49268cfca606d1fcbc86612/src/xenia/kernel/xam/xam_info.cc
