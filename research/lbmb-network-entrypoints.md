@@ -112,3 +112,22 @@ Until all six are demonstrated, the concept remains a research hypothesis.
 No public evidence found in this initial pass demonstrates an Xbox 360 equivalent of Wii LetterBomb that can be triggered using DNS alone on retail dashboard 17559. Xbox Live messages, XAM notifications, XDBF profile data, STFS content handling, and update processing are research surfaces, not confirmed exploit vectors.
 
 The next milestone is to identify a specific remotely reachable parser and a published or independently reproducible vulnerability in the retail 17559 code path.
+
+
+## 6. Important distinction: inbox messages vs. XNotify toasts
+
+The public evidence supports XAM as a broad subsystem for gamer profiles and online interactivity, and supports the existence of XNotify APIs for displaying dashboard toasts. It does **not** show that the inbox message body or its image attachment bytes are passed directly into `XNotifyQueueUI` or `XNotifyQueueUIEx`.
+
+A third-party XNotify utility demonstrates that homebrew can request a system toast with text and a built-in icon. Its documentation describes the toast skin and position, not the Xbox Live inbox parser. The utility requires an RGH/JTAG console and DashLaunch, so it is not an option for this stock retail target; it is only evidence about the notification API's role.
+
+Therefore, the best-supported working model is:
+
+- Xbox Live inbox/message synchronization and message viewing are one path to investigate.
+- XAM notification APIs are a separate path for displaying event toasts.
+- The toast appearing when a message arrives does not prove that the message body or attachment is parsed by the toast renderer.
+- A Series X showing the 360's message in its own messaging experience is not, by itself, proof that the 360 received or parsed an image attachment.
+
+Research references:
+- https://free60.org/System-Software/360_System_Software/
+- https://github.com/emoose/xbox-reversing/blob/master/x360_imports.py
+- https://github.com/FreshLabs-Interactive/XNotify-Tweaks
