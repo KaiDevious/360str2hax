@@ -42,3 +42,38 @@ A candidate is relevant only if all of the following are supported:
 - A local USB or game-based exploit is not a DNS-only exploit.
 - A hypervisor syscall vulnerability is not automatically remotely reachable.
 - A service being reachable does not mean its parser is vulnerable.
+
+
+## Network-reachability review — 2026-12-16
+
+### IPTVHaxx and the newly published Xbox360FullChain
+
+The primary IPTVHaxx write-up reports that the vulnerable hypervisor syscall is affected on retail dashboards through 17559. The documented syscall is part of IPTV session-key handling; the write-up's described path depends on IPTV-specific privileged state and a caller able to invoke that syscall. Dashboard-version applicability is therefore established by the write-up, but remote reachability is not.
+
+A separate public project, Xbox360FullChain, documents a preceding kernel entry point in the HFS+ filesystem driver. Its README explicitly describes the input as a USB mass-storage image and says the device must be the first USB mass-storage device. It then chains into the IPTV hypervisor issue. This is a second local-storage route, not a network-delivered route.
+
+References:
+- https://github.com/InvoxiPlayGames/x360-research/blob/master/exploits/iptv_session_key_overflow.md
+- https://github.com/kmx360/Xbox360FullChain
+- https://github.com/grimdoomer/Xbox360BadUpdate
+
+### Network stack evidence: useful, but not an exploit
+
+Public research on XeProxy describes hooks in XAM's `NetDll_*` exports, the XNet/Winsock layer used by dashboard and title traffic, and mentions `XHttpConnect` as a connection path. However, XeProxy is a DashLaunch plugin tested on JTAG/RGH systems. It proves that these are meaningful network-routing observation points on a modified console; it does not provide a way to install hooks on this stock retail console, nor does it identify a vulnerable retail parser.
+
+References:
+- https://github.com/CuteTenshii/XeProxy
+- https://tenshii.moe/projects/xeproxy/
+
+### Update processing is not a demonstrated remote entry point
+
+Public reverse-engineering notes describe retail system updates as Microsoft PIRS-signed STFS packages and identify `$install_extender.xex` as a central update-processing component. The documented flow discusses update media mounted from USB/DVD. It does not establish a remotely controllable update parser or a signature bypass. Production update hostnames must remain untouched.
+
+Reference:
+- https://github.com/InvoxiPlayGames/x360-research/blob/master/official-software/system/software_update.md
+
+### Current conclusion
+
+The latest public work strengthens the case that 17559 contains exploitable local parser/syscall paths, but it does not close the central STR2HAX gap: no reviewed source demonstrates a stock retail dashboard network request delivering attacker-controlled bytes into one of those vulnerable paths. The HFS+ chain is explicitly USB-based; IPTVHaxx requires privileged IPTV state and a local invocation path; XeProxy requires an already modified console.
+
+For this project, continue with passive identification of stock dashboard network clients and their response parsers. Treat DNS observations only as evidence of name resolution. Do not redirect production Xbox Live, authentication, or update services, and do not infer that a DNS lookup proves content delivery or parser reachability.
