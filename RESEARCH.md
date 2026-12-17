@@ -285,3 +285,53 @@ To decide whether this path has any security relevance, obtain the exact 17559 X
 Until those facts are available, this is a research lead, not an exploit primitive.
 
 **Assessment:** owned avatar redownload remains a legitimate network content path after the store closure, but no arbitrary-content import or unsigned-code path is demonstrated. DNS-only unsigned execution on untouched retail Trinity 17559 remains **NO-GO on current evidence**.
+
+
+## 18. Avatar Editor redownload behavior and emulator-source check
+
+### 18.1 Dashboard-initiated redownload is a real path, but entitlement-scoped
+
+Historical Xbox 360 support guidance documents that a damaged/missing avatar award can be removed from storage and downloaded again by returning to the Avatar Editor's Awards section and selecting the relevant game/award. This establishes a genuine dashboard-initiated content-recovery workflow for awarded avatar items.
+
+Sources:
+- https://www.xboxachievements.com/forum/topic/245199-any-fix-for-missing-avatar-awards/
+- https://gaming.stackexchange.com/questions/258526/recovering-earned-avatar-items
+
+The evidence is historical community support guidance, not a current protocol trace. It describes recovery of an item already earned by a particular account/game, not arbitrary content acquisition. The item remains distinct from an ABadAvatar profile and from its separate exploit payload files.
+
+### 18.2 Large public avatar-item archive does not create a stock import route
+
+A 2025 archive video describes a collection of approximately 20,350 avatar items, with raw asset files and compiled STFS packages. Its described installation process requires external tooling to patch XUID/license data and then copy packages into the console's content directory (via USB/Horizon in the demonstrated workflow).
+
+Source:
+- https://www.youtube.com/watch?v=MsBmni2HoIQ
+
+This is useful evidence that the underlying avatar catalogue can be archived and that compiled packages exist. It is not evidence of a stock dashboard URL-import function or a DNS-controlled package installer. The workflow depends on external preparation and local file transfer, both outside the user's constraints.
+
+### 18.3 Independent homebrew implementation confirms the trust boundary
+
+The Avatar Thrift Store project documents its own package workflow in detail:
+- Avatar items are `LIVE` packages stored under the shared content tree in content type `00009000`.
+- Its app reads local package files, patches license/XUID information and package hashes, then writes the result to the content folder.
+- Its README explicitly says the Microsoft package signature no longer matches after this modification and that only modded kernels tolerate the changed signature.
+- The project describes itself as running on jailbroken consoles and requires the user to supply avatar item packages.
+
+Source:
+- https://github.com/F4b1-/avatar-thrift-store
+
+This is a particularly useful independent confirmation: changing an avatar item's license metadata is not a stock-console bypass. The project relies on a modded kernel for the modified package to be accepted.
+
+### 18.4 Xenia is not a substitute source for retail XAM implementation
+
+Xenia's current `xam_avatar.cc` source contains only stub implementations for `XamAvatarInitialize` and `XamAvatarShutdown`; it does not implement the retail avatar content pipeline or `XamAvatarReinstallAwardedAsset`.
+
+Source:
+- https://github.com/xenia-project/xenia/blob/master/src/xenia/kernel/xam/xam_avatar.cc
+
+Therefore, Xenia cannot currently provide the missing implementation/call graph for the 17559 reinstall function. Treat emulator stubs as compatibility scaffolding, not evidence of retail behavior.
+
+### 18.5 Updated assessment
+
+The Avatar Editor's award-redownload path is a real network content path, but it is tied to an already-earned award and does not expose an arbitrary package import. Public archive workflows still require local file transfer and package manipulation. The independent homebrew implementation confirms that modified avatar package signatures require a modded kernel.
+
+No stock 17559 arbitrary avatar-package installation primitive, signature bypass, vulnerable parser, or DNS-triggered code path has been demonstrated. The DNS-only goal remains **NO-GO on current public evidence**.
