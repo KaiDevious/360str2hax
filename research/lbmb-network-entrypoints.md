@@ -131,3 +131,39 @@ Research references:
 - https://free60.org/System-Software/360_System_Software/
 - https://github.com/emoose/xbox-reversing/blob/master/x360_imports.py
 - https://github.com/FreshLabs-Interactive/XNotify-Tweaks
+
+
+## 7. December 2026 network-reachability review
+
+### Newly published USB-to-hypervisor chain
+
+The public `kmx360/Xbox360FullChain` project describes a kernel entry point in the HFS+ filesystem driver and then chains into the IPTV session-key hypervisor vulnerability. Its README explicitly requires a prepared USB mass-storage image and says the target must be the first USB mass-storage device. This is useful evidence that the IPTV hypervisor bug can be reached through a separate local filesystem path, but it is not a DNS or network entry point.
+
+Reference:
+- https://github.com/kmx360/Xbox360FullChain
+
+### XAM network layer
+
+Public XeProxy documentation identifies XAM's `NetDll_*` exports as the XNet/Winsock layer used by titles and dashboard traffic, and calls out `XHttpConnect` as an HTTP connection path. XeProxy itself is a DashLaunch plugin for JTAG/RGH consoles, tested on 17559. It is therefore useful as a map of network observation points, not a tool or entry path for this stock retail console.
+
+References:
+- https://github.com/CuteTenshii/XeProxy
+- https://tenshii.moe/projects/xeproxy/
+
+### System update path
+
+Public update research describes retail system updates as PIRS-signed STFS packages and identifies `$install_extender.xex` as a core update-processing component. The described update-media flow is USB/DVD-based; no reviewed source demonstrates that a normal retail dashboard network download feeds untrusted bytes into this parser or bypasses signature validation.
+
+Reference:
+- https://github.com/InvoxiPlayGames/x360-research/blob/master/official-software/system/software_update.md
+
+### Updated assessment
+
+The new sources establish three distinct facts:
+1. The 17559 hypervisor has a documented IPTV session-key vulnerability.
+2. Published chains reach it through local entry points (game/save/USB or HFS+ USB filesystem handling).
+3. The dashboard has identifiable network APIs, but no evidence currently connects their stock retail response handling to the vulnerable IPTV syscall or another demonstrated code-execution flaw.
+
+The remaining research question is not whether the console has network code; it plainly does. The question is whether a stock retail network client on 17559 accepts externally controlled content and passes it into a vulnerable parser with a path across the relevant security boundary.
+
+Do not treat the presence of `NetDll_*`, `XHttpConnect`, or an observed DNS query as proof of such a path. Keep tests passive and avoid production service redirects.
