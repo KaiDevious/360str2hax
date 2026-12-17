@@ -114,6 +114,24 @@ Live Hive is a key-value configuration store returned by GetLiveConfig. Document
 
 These values can steer service traffic. XAM exposes query APIs such as `XamGetLiveHiveValueA/W` and `XamQueryLiveHiveA/W`. No ordinary retail API path allowing arbitrary network-originated Live Hive writes has been demonstrated.
 
+### 5.1 GetLiveConfig response path (new protocol-level check)
+
+The pinned decompilation's `services/live/liveinfo.py` documents the actual XON exchange:
+
+- XAM sends `POST /liveinfo/GetLiveConfig.ashx` using XON service 19; the request contains a length-prefixed platform name (normally `xenon`).
+- A successful response contains a total byte length, a block count, and length-prefixed data blocks.
+- `CLiveHiveTable::ContinueDownload` joins those blocks (documented maximum 0x7530 bytes), NUL-terminates the result, and parses `name=value;` pairs, with `^` escaping `=`, `;`, and `^`.
+- The parsed values become the console's Live Hive values read by `XamGetLiveHiveValue`.
+
+Important distinction: this is a configuration parser, not a demonstrated write API exposed to arbitrary Internet hosts. In the same repository's service implementation, GetLiveConfig is handled as a request arriving over the Xbox Live gateway association; the hosted service code is an emulator/test harness and does not show that an ordinary DNS redirect can impersonate the authenticated gateway. The fact that the inner XON body is not separately described as signed does **not** establish that an unauthenticated DNS-controlled server can deliver it to a retail console.
+
+The source search found the query exports and their use, but did not find a retail `XamSetLiveHiveValue` export or a network-triggered setter. This negative search is not proof that no internal writer exists; it narrows the next task to tracing the native Live Hive table's update/commit callers in the actual 17559 XAM binary.
+
+Sources:
+- https://github.com/lizardpeter/x360-decomp/blob/652d0b8416981f9e44f8f7d5d0b4ea7a216022d0/services/live/liveinfo.py
+- https://github.com/lizardpeter/x360-decomp/blob/652d0b8416981f9e44f8f7d5d0/services/live/server.py
+- https://github.com/lizardpeter/x360-decomp/blob/652d0b8416981f9e44f8f7d5d0/docs/live-service.md
+
 The system online manifest is a separate and important trust boundary:
 - XAM fetches `<UpdateUriRoot1>/fffe07d1/manifests/<revision>/system.online.manifest`;
 - the manifest must be Microsoft-signed;
