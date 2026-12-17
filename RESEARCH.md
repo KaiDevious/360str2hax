@@ -386,3 +386,19 @@ Sources:
 - https://github.com/davicarlos/kixenia/blob/20743b2bf58f62aeff68bdf628639384f32e1f97/docs/kixenia/xam/funcoes/XamCacheFetchFileByString-81679460.md
 - https://github.com/davicarlos/kixenia/blob/20743b2bf58f62aeff68bdf628639384f32e1f97/docs/kixenia/xam/funcoes/XamCacheStoreFileByString-81679438.md
 - https://github.com/davicarlos/kixenia/blob/20743b2bf58f62aeff68bdf628639384f32e1f97/src/xenia/kernel/xam/xam_info.cc
+
+
+#### 7.4 OpenPak replacement-Live path: important compatibility boundary
+
+Reviewed OpenPak's `x360-kdc` protocol and deployment documentation (pinned repository revision `875636556296bf71cdeed291d7ba79636b10cc71`). This is a substantial reverse-engineering implementation of the 17559 MACS → XEAS → XETGS flow and the security-gateway transport. It documents DNS redirection of `xemacs.xboxlive.com`, `xeas.xboxlive.com`, and `xetgs.xboxlive.com`, followed by XRL service 25 for `GetLiveConfig.ashx`.
+
+**Critical limitation for this project:** OpenPak's deployment guide explicitly says a real console must be provisioned with (1) a console certificate signed by the same CA trusted by that KDC and (2) firmware carrying the matching XMACS public key. It explicitly says the server does not accept Microsoft-signed certificates. Its development setup generates its own CA and console identity for Wharf; the Wharf test's `--console_ca_key` supplies the corresponding emulator identity. The guide's statement that a real 360 and Wharf hit the same endpoint is conditional on that matching provisioning, not evidence that an untouched retail console can authenticate to it.
+
+The same docs describe the actual service-25 GetLiveConfig request as XRL 0x1300 carried through the security gateway after Live logon. Thus this is a useful confirmation of the secure-gateway dependency and a plausible replacement-Live architecture for specially provisioned consoles, but **not a DNS-only route for the stock Trinity/17559 console**. DNS redirection alone cannot replace the Microsoft-signed console certificate or the XMACS trust key embedded in stock firmware.
+
+Additional protocol detail: a configured `SMRevision` must match the local 17559 revision (`126D69EB6CF3737C`) or XAM requests a system update; the OpenPak implementation therefore omits it unless deliberately configured. This is a configuration compatibility check, not a code-execution primitive.
+
+Sources:
+- https://github.com/openpak/x360-kdc/blob/875636556296bf71cdeed291d7ba79636b10cc71/docs/protocol.md
+- https://github.com/openpak/x360-kdc/blob/875636556296bf71cdeed291d7ba79636b10cc71/docs/deploy.md
+- https://github.com/openpak/x360-kdc/blob/875636556296bf71cdeed291d7ba79636b10cc71/example.env
