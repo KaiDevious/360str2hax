@@ -127,3 +127,16 @@ References:
 - https://github.com/rexglue/rexglue-sdk/blob/master/src/kernel/xam/xam_stub.cpp
 
 This is a bounded negative search result, not proof that no call-site exists in unindexed binaries or private source. The XML API remains a high-priority static-research lead, but its caller, argument contract, input service, parser implementation, and vulnerability status remain unknown. Do not treat it as a confirmed dashboard parser or exploit path.
+
+
+## Cross-check — retail dashboard 17559 analysis (2026-12-16)
+
+The public `fabegalo/x360-native` project documents static analysis of the actual retail 2.0.17559 dashboard `dash.xex`, including its identity/hash and XAM import table summary. The report states that the dashboard has two `xam.xex` import records (623 and 421 entries) and 822 combined XAM imports. It analyzes selected XAM ordinals and dashboard call paths.
+
+A targeted search of the project's public source/docs for `XmlDownload`, `NetDll_XmlDownload`, and `XmlDownloadStart` returned no matching caller or import reference. The full import dump/binary evidence is not included in the public material inspected, so this is not proof that the dashboard lacks ordinals `0x97–0x9B`.
+
+References:
+- https://github.com/fabegalo/x360-native
+- https://github.com/fabegalo/x360-native/blob/main/docs/dashboard.md
+
+Next check: inspect a matching retail 17559 XAM import report for ordinals `0x97–0x9B`; if present, trace the thunk's callers and their feature/data source. If absent, check other stock system modules before keeping the API high priority. Export presence alone is insufficient evidence of a dashboard call path.
