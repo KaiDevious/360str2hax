@@ -10,17 +10,16 @@
 
 ## Phase 2 — DNS behavior
 
-- [ ] Confirm unrelated names continue to resolve normally.
-- [x] Add a harmless rewrite for `dns-test.example.com` to `192.0.2.123`.
-- [x] Query the hostname through the profile-specific NextDNS JSON endpoint and inspect the returned answer.
-- [x] Add a second harmless rewrite for `dns-check.example.com` to `192.0.2.200`.
-- [x] Query the second hostname through the same profile-specific endpoint and inspect the returned answer.
+- [x] Add a harmless rewrite for `dns-test.example.com` to `192.0.2.123` and verify its answer.
+- [x] Add a second harmless rewrite for `dns-check.example.com` to `192.0.2.200` and verify its answer.
+- [x] Query an unrelated public hostname to check ordinary DNS resolution.
 
-**Verified rewrite results (2026-12-16):**
+**Verified results (2026-12-16):**
 - `dns-test.example.com` returned `Status: 0` and A record `192.0.2.123` (TTL 300).
 - `dns-check.example.com` returned `Status: 0` and A record `192.0.2.200` (TTL 300).
+- `example.com` returned `Status: 0` and two A records: `104.20.23.154` and `172.66.147.243` (TTL 149).
 
-These independently confirm that two distinct rewrites work in the configured NextDNS profile. They do not show that the Xbox 360 requested either test hostname, that any Xbox service is redirected, or that an exploit trigger or code execution exists.
+**Conclusion:** both configured rewrites return their expected answers, and an unrelated public name also resolves successfully through the profile-specific NextDNS JSON endpoint. This validates the profile's tested rewrite and ordinary lookup behavior. It does not prove the Xbox 360 requested either test hostname, that any Xbox service is redirected, or that an exploit trigger or code execution exists.
 
 ## Phase 3 — Console network observations
 
