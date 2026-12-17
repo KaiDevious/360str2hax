@@ -248,3 +248,40 @@ For a 17559 binary/decompilation, the useful next evidence is:
 No function body or retail 17559 call graph has yet been obtained in this audit. No remote-to-local avatar write primitive, parser vulnerability, or unsigned code path is demonstrated.
 
 **Assessment:** this is a concrete and substantially narrower reverse-engineering target. It does not change the overall conclusion: DNS-only unsigned execution on untouched retail Trinity 17559 remains **NO-GO on current public evidence** until a real trust-boundary flaw is identified.
+
+
+## 17. Marketplace shutdown and awarded-avatar reinstall path
+
+Microsoft's official Xbox Wire announcement states that, after the Xbox 360 Store closure on July 29, 2024, users can continue to play and re-download content they previously purchased. The closure stopped new purchases through the Xbox 360 Store and Marketplace; it did not announce a shutdown of all owned-content delivery.
+
+Source:
+- https://news.xbox.com/en-us/2023/08/17/xbox-360-store-will-close-july-2024/
+
+### 17.1 Relevance to avatar assets
+
+This means the existence of a post-shutdown download path for an already-owned avatar item is plausible and consistent with Microsoft's stated policy. The XAM export catalogue's `XamAvatarReinstallAwardedAsset` (ordinal `0x5F6`) is therefore a useful API to investigate in the context of legitimate awarded-content restoration.
+
+This does **not** establish that:
+- the function accepts arbitrary item IDs or URLs;
+- a user can cause it to fetch content not already awarded to their account;
+- the downloaded bytes bypass HTTPS, license, STFS, or package-signature checks;
+- avatar content can be converted into a profile manifest or ABadAvatar's crafted profile;
+- any avatar asset parsing flaw exists.
+
+### 17.2 What the store closure changes
+
+The old storefront is no longer a route for acquiring new avatar items. Existing owned-content redownload is a different operation from browsing/purchasing new items. A DNS-only theory based on redirecting a new Marketplace purchase or substituting an arbitrary catalog item is therefore weaker than a theory involving the narrowly scoped reinstall of content already associated with the signed-in account.
+
+### 17.3 Next evidence required
+
+To decide whether this path has any security relevance, obtain the exact 17559 XAM implementation or a reliable call trace for `XamAvatarReinstallAwardedAsset`, then establish:
+
+1. Whether it contacts a remote service or only invokes the content manager.
+2. How the awarded item identity and account entitlement are obtained.
+3. Which URL/host and transport security policy are used.
+4. Whether the downloaded STFS package is verified before it is installed.
+5. Whether the avatar renderer consumes only the verified installed package.
+
+Until those facts are available, this is a research lead, not an exploit primitive.
+
+**Assessment:** owned avatar redownload remains a legitimate network content path after the store closure, but no arbitrary-content import or unsigned-code path is demonstrated. DNS-only unsigned execution on untouched retail Trinity 17559 remains **NO-GO on current evidence**.
