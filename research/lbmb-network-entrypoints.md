@@ -21,19 +21,37 @@ This establishes that Xbox Live has structured message data, but it does **not**
 - that an attachment is parsed by a vulnerable native component;
 - or that any remotely reachable message parser vulnerability exists.
 
-Research reference:
+Research references:
 - https://github.com/MicrosoftDocs/xbox-live-docs/blob/docs/xbox-live-docs-pr/api-ref/xbox-live-rest/uri/users/uri-usersxuidinboxmessageidget.md
+- https://learn.microsoft.com/en-us/gaming/gdk/docs/reference/live/rest/uri/users/uri-usersxuidinboxget?view=gdk-2510
 
-### 2. Notifications
+### 2. XAM and notification APIs
 
-Xbox 360 reverse-engineering material identifies XAM/XNotify-driven notification UI for events such as achievements, messages, friend requests, game invites, download completion, and connection changes.
+The Xbox 360 boot-process documentation identifies `xam.xex` as a core executable loaded during dashboard startup. Public import mappings for Xbox 360 binaries identify notification-related exports including:
+- `XNotifyRegisterArea`
+- `XNotifyQueueUI`
+- `XamNotifyCreateListenerInternal`
+- `XNotifyUISetOptions`
+- `XNotifyUIGetOptions`
+- `XNotifyQueueUIEx`
 
-This makes notifications a reasonable surface to study, but the visible notification popup is not evidence that arbitrary notification contents can control execution. Need primary evidence about the data structures and parsing path before treating it as an exploit candidate.
+This gives the research a concrete component and API family to investigate. However, notification queue APIs describe dashboard notification behavior; their existence does not prove that arbitrary incoming Xbox Live message content is passed to them unchanged, nor that they parse image attachments or expose a memory-corruption vulnerability.
+
+A community XNotify utility also documents that the console renders notifications using its built-in system skin and that its notification call supplies text and an icon type rather than a custom image. This is useful context for distinguishing a toast notification from a message attachment viewer; it is not proof of the stock dashboard's entire message implementation.
+
+Research references:
+- https://free60.org/System-Software/Boot_Process/
+- https://github.com/emoose/xbox-reversing/blob/master/x360_imports.py
+- https://github.com/FreshLabs-Interactive/XNotify-Tweaks
+
+### 3. Xbox data and profile formats
+
+Free60's XDBF format documentation says XDBF databases are used for GPD profile data and SPA statistics/presence/achievement data, and notes that XAM's DataFile class handles operations on these files. This identifies a local data-format/parser surface, but it does not establish a remote message-to-XDBF path.
 
 Research reference:
-- https://github.com/Trinculo54/XB360_DASH
+- https://free60.org/System-Software/Formats/XDBF/
 
-### 3. STFS / XContent packages
+### 4. STFS / XContent packages
 
 Xbox 360 content packages use STFS/XContent. Common package types include:
 - `CON `: console-signed content, including many saves and profiles;
@@ -46,7 +64,7 @@ Research references:
 - https://github.com/Free60Project/wiki/blob/master/docs/System-Software/Formats/STFS.md
 - https://github.com/InvoxiPlayGames/x360-research/blob/master/official-software/system/software_update.md
 
-### 4. System update path
+### 5. System update path
 
 Public research describes retail system updates as PIRS-signed STFS packages and identifies the update installer as responsible for update processing and flashing. The available write-up explicitly focuses on the core update process and says it does not yet document NXE content update behavior.
 
@@ -59,8 +77,10 @@ Research reference:
 
 | Surface | Evidence | Current assessment |
 |---|---|---|
-| Xbox Live inbox/messages | Structured message fields and attachment flags are documented | Worth investigating; no parser vulnerability identified |
-| XAM notifications | Dashboard notification UI and event types are documented by reverse-engineering work | Worth investigating; no arbitrary content path established |
+| Xbox Live inbox/messages | Structured message fields and attachment flags are documented in Xbox Live REST docs | Worth investigating; not proof of the 17559 native message protocol or a parser vulnerability |
+| XAM notifications | Core dashboard component and notification exports are identified | Concrete API family; no arbitrary content path or vulnerability established |
+| Image attachments | API schema has photo-attachment metadata; notification APIs are not image viewers | Attachment reception/display remains unverified on this console |
+| XDBF profile data | XAM DataFile class handles XDBF operations | Local parser surface; remote reachability unproven |
 | STFS/XContent package handling | Package structure and signature model are documented | Strong local parser surface, but network delivery and a usable signature bypass are unproven |
 | System update handling | PIRS package and update installer are documented | High trust barrier; no safe remote trigger established |
 | Avatar/profile content | ABadAvatar demonstrates a local avatar parsing entry point | Known local-file path; not DNS-only as documented |
@@ -89,6 +109,6 @@ Until all six are demonstrated, the concept remains a research hypothesis.
 
 ## Current conclusion
 
-No public evidence found in this initial pass demonstrates an Xbox 360 equivalent of Wii LetterBomb that can be triggered using DNS alone on retail dashboard 17559. Xbox Live messages, notifications, STFS content handling, and update processing are research surfaces, not confirmed exploit vectors.
+No public evidence found in this initial pass demonstrates an Xbox 360 equivalent of Wii LetterBomb that can be triggered using DNS alone on retail dashboard 17559. Xbox Live messages, XAM notifications, XDBF profile data, STFS content handling, and update processing are research surfaces, not confirmed exploit vectors.
 
 The next milestone is to identify a specific remotely reachable parser and a published or independently reproducible vulnerability in the retail 17559 code path.
