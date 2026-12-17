@@ -22,9 +22,12 @@
 
 - [ ] Record the Xbox network configuration before further testing.
 - [ ] Change only the DNS setting for a controlled observation.
-- [ ] Use ordinary, user-initiated dashboard network behavior.
-- [ ] Record whether the console resolves the test hostname.
+- [x] Run ordinary, user-initiated dashboard/network connection testing and capture a batch of DNS log entries (2026-12-16).
+- [ ] Confirm the logged requests are attributable to the Xbox 360 rather than another device sharing the public IP.
+- [ ] Record whether the console resolves the harmless test hostname.
 - [ ] Restore the original DNS setting after testing if needed.
+
+**Observed log batch (2026-12-16, user-provided):** NextDNS showed requests for `notice.xbox.com`, `xetgs.xboxlive.com`, `xeas.xboxlive.com`, `xexds.xboxlive.com`, `www.msftncsi.com`, `settings.xboxlive.com`, `download-ssl.xbox.com`, `download-ssl.xboxlive.com`, `cms-assets.xboxservices.com`, `manifest.xboxlive.com`, `eplists.xboxlive.com`, `roamingprofile.xboxlive.com`, and `login.live.com`. Entries displayed public IP `47.25.153.221`. This is evidence that these names were queried through the linked public connection/profile at that time; a shared public IP alone does not identify the originating device. The test hostname was not among the supplied entries.
 
 ## Phase 4 — Candidate validation
 
