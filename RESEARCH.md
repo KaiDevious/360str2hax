@@ -545,3 +545,40 @@ Sources:
 - https://github.com/lizardpeter/x360-decomp/blob/f6acaf6f17c9fc2fa4fb26d9a9298ef578e80d97/services/live/server.py
 
 **Assessment:** this closes a possible false lead: permissive host-side parsing is not a console trust bypass. The open question remains the original 17559 XAM's internal download completion, signature-validation and persistence order. No retail signature bypass or DNS-only code execution has been demonstrated.
+
+
+## 24. Manifest downloader trace scope and comparison with the EPIX signature path
+
+A further source pass checked whether the public 17559 reconstruction project actually contains the internal implementation of the system-online-manifest downloader or parser, rather than only naming their call sites.
+
+### 24.1 What the source actually exposes
+
+At the pinned lizardpeter/x360-decomp revision f6acaf6f17c9fc2fa4fb26d9a9298ef578e80d97:
+
+- docs/live-service.md records the observed refresh behavior: the logon refresh task loads a cached online manifest or calls the downloader at 0x8168CC38, identified as CGenericDownloader, and then validates a CXamUpdateManifest with an XMNP header, xonm body and system key-0 signature.
+- tools/instrument_metro_profile.py adds observations at caller checkpoints: refresh request 0x8168BD60, revision comparison 0x8168BFE0, cached-load result 0x8168D144, and download result 0x8168D158.
+- tools/stage_system_aux_partition.py parses the manifest magic/revision and stages a genuine cached manifest. It is a host-side preparation tool, not the retail XAM validator.
+- The public search of that repository for CGenericDownloader, ValidateAndAssignBody, and the relevant addresses surfaced the documentation, instrumentation and host-side staging helpers, but not an instruction-level body for the downloader or the retail signature-validation routine.
+
+Therefore the current public evidence identifies the trust policy and caller-level control points, but it does not establish the exact instruction order of download completion, signature verification, file creation/write, and cache publication. The cache-before-verification hypothesis remains unproven; so does any claim that the download path skips verification.
+
+Sources:
+- https://github.com/lizardpeter/x360-decomp/blob/f6acaf6f17c9fc2fa4fb26d9a9298ef578e80d97/docs/live-service.md
+- https://github.com/lizardpeter/x360-decomp/blob/f6acaf6f17c9fc2fa4fb26d9a9298ef578e80d97/tools/instrument_metro_profile.py
+- https://github.com/lizardpeter/x360-decomp/blob/f6acaf6f17c9fc2fa4fb26d9a9298ef578e80d97/tools/stage_system_aux_partition.py
+
+### 24.2 EPIX is not a transferable manifest bypass
+
+The same reconstruction project documents a separate retail EPIX path. The dashboard requests its homepage with flags 0x723; bit 0x100 causes the reader to verify the XSigner signature through XamVerifyXSignerSignature. The unsigned-content acceptance flag 0x2000 is recognized by the reader, but the retail homepage request does not set it. The project's enhanced-build experiment explicitly adds that flag only under an opt-in environment setting; the faithful/retail path remains unchanged.
+
+This demonstrates that an unsigned-content mode exists for a particular dashboard download API, not that it is globally enabled or that it applies to CXamUpdateManifest, XEX loading, STFS packages, or other download consumers. The system-online-manifest path is separately documented as using the system key-0 signature.
+
+Source:
+- https://github.com/lizardpeter/x360-decomp/blob/f6acaf6f17c9fc2fa4fb26d9a9298ef578e80d97/enhanced/metro_unsigned_epix.hpp
+- https://github.com/lizardpeter/x360-decomp/blob/f6acaf6f17c9fc2fa4fb26d9a9298ef578e80d97/docs/live-service.md
+
+### 24.3 Assessment and next evidence threshold
+
+No new DNS-only execution path has been found. The manifest downloader remains a real network input and a legitimate static-analysis target, but a credible lead now requires one of the following from the exact 17559 retail binary: a demonstrable parser flaw reachable before authentication, a signature-verification error path that accepts invalid data, a cache-publication ordering defect with a later trusted consumer, or a separate caller that intentionally uses weaker validation. Merely controlling DNS, serving a synthetic manifest, or observing permissive host-side tests does not meet that threshold.
+
+Assessment: no safe or evidence-based console experiment is justified at this point. Overall DNS-only unsigned execution remains NO-GO on current public evidence.
