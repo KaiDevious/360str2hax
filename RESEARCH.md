@@ -617,3 +617,41 @@ The historical MITM work relied on controlling a network path and mirroring genu
 For this project, the distinction is decisive: EPIX is a proven network-reachable script consumer, but the documented retail 17559 path enforces signature validation. No DNS-only method has been found to set staging mode, supply the missing untrusted-content flag, or bypass XSigner verification on an untouched Trinity console. A signed Lua script is also not equivalent to native unsigned XEX execution.
 
 **Assessment:** EPIX/LUAXZP is now independently corroborated as a real dashboard script-delivery path, but its retail trust boundary remains intact. It is a closed lead for DNS-only unsigned execution unless new evidence identifies a stock-reachable signature-policy defect or a separate weakly validated script consumer. Overall status remains **NO-GO on current public evidence**.
+
+
+## 26. Audit of network-delivered system-online executable extensions
+
+A separate 17559 network-to-code path exists outside EPIX: XAM's system-online demand-update mechanism downloads dashboard extensions named by the system-online manifest.
+
+### 26.1 Confirmed extension path
+
+The pinned reconstruction documents these system-online extensions:
+
+- `luaext.xex`
+- `Dash.Search.lex`
+- `Dash.Social.lex`
+- `Dash.MP.ContentExplorer.lex`
+- `Dash.MP.Core.xex`
+
+The dashboard's demand-update fetcher checks the cache under `\\sap\\online\\20446700\\<name>`. On a cache miss it downloads the extension from `download.xbox.com` using the SHA-1 path named by the system-online manifest, stores it, and does not load it in that same request. A later request hits the cache and reaches `XexLoadImage`. The documented 17559 observation records the initial missing-file status, downloads, and absence of a same-request load.
+
+Sources:
+- https://github.com/lizardpeter/x360-decomp/blob/f6acaf6f17c9fc2fa4fb26d9a9298ef578e80d97/docs/live-service.md
+- https://github.com/lizardpeter/x360-decomp/blob/f6acaf6f17c9fc2fa4fb26d9a9298ef578e80d97/tools/stage_system_aux_partition.py
+- https://github.com/lizardpeter/x360-decomp/blob/f6acaf6f17c9fc2fa4fb26d9a9298ef578e80d97/tools/stage_system_ext_modules.py
+
+### 26.2 Integrity and signature boundary
+
+The system-online manifest is itself a Microsoft system-key-0-signed `XMNP` manifest. It names the expected SHA-1 for each online extension. The reconstruction's Live service checks that a served extension's bytes match the SHA-1 in its URL; its documentation separately states that the retail console checks the downloaded extension's signature. The manifest therefore supplies an authenticated expected digest, while the native module loader retains its own signature policy.
+
+The service's SHA-1 check is only a host-side consistency check; it is not evidence of retail acceptance. Likewise, the project's use of recompiled modules in its hosted reconstruction is a compatibility technique and not proof that retail accepts unsigned modules. The public evidence does not show a hash mismatch accepted by XAM, a signature bypass, or a cache entry loaded before its validation.
+
+Sources:
+- https://github.com/lizardpeter/x360-decomp/blob/f6acaf6f17c9fc2fa4fb26d9a9298ef578e80d97/docs/live-service.md
+- https://github.com/lizardpeter/x360-decomp/blob/f6acaf6f17c9fc2fa4fb26d9a9298ef578e80d97/services/live/server.py
+
+### 26.3 Assessment
+
+This is a stronger-confirmed network-to-code-loading path than a generic search for remote scripts: the retail dashboard requests named executable modules and later passes cached files to `XexLoadImage`. However, both the expected digest and the code-signing policy are authenticated independently of DNS. DNS redirection can change the network destination, but the evidence does not show it can change the manifest's expected digest or make an unsigned XEX/LEX pass the retail loader.
+
+**Assessment:** confirmed network delivery and subsequent module loading; no demonstrated DNS-only integrity or signature bypass. This path remains closed as an unsigned-code route on current public evidence, though the exact retail instruction-level sequence of download, cache write, digest comparison and loader invocation is still a distinct trace gap.
