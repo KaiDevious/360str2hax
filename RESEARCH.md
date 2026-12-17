@@ -174,6 +174,24 @@ Relevant sources:
 - https://github.com/lizardpeter/x360-decomp/blob/652d0b8416981f9e44f8f7d5d0/services/live/server.py
 - https://github.com/lizardpeter/x360-decomp/blob/652d0b8416981f9e44f8f7d5d0/docs/live-service.md
 
+
+### 6.1 Cache-hit versus download-path check (follow-up)
+
+A closer read of the current pinned 17559 research snapshot narrows the cache question:
+
+- The demand-update entry identified at XAM address `0x817F5518` checks the expected cache path with `NtQueryFullAttributesFile`, then calls `XexLoadImage`. The observed cache path is `\\sap\\online\\20446700\\<name>`.
+- On a cache miss, the console requests the extension from `download.xbox.com` using the SHA-1 named by the system online manifest. The reconstructed service's `system_online_file()` independently checks that the bytes served actually hash to the SHA-1 embedded in the URL. That server-side check is useful integrity hygiene, but it is not proof of the retail client's cache validation.
+- The kernel's 2015 reference function map identifies `XexLoadImage`'s header-loading path (`XexLoadImageHeaders` / `XexpVerifyXexHeaders`) and separately identifies RSA/PIRS verification routines. This supports that a cache hit is not simply executed as raw bytes: it is passed into the native XEX loader. However, the available source notes do not yet trace the exact 17559 call/flag path proving which signature checks are applied to every online extension type, including the `.lex` files.
+- The staged-cache tool verifies each pinned extension against the manifest's SHA-1 before placing it in the emulated partition. That is a property of the research harness, not evidence that retail XAM rehashes an existing cache file.
+
+**Updated assessment:** no cache substitution flaw is demonstrated. A cache hit reaches the native XEX image loader, which has a header-verification stage; the exact retail 17559 signature-policy path for these online modules remains to be traced. Do not state that cache hits are unchecked, and do not state that this investigation has proved complete cache integrity. A useful next source target is the 17559 XAM body around `0x817F5518` and the exact `XexLoadImage` flags/loader path for the online modules.
+
+Sources:
+- https://github.com/lizardpeter/x360-decomp/blob/73f66eef79a343271323c8861920cff05268f142/tools/stage_system_aux_partition.py
+- https://github.com/lizardpeter/x360-decomp/blob/73f66eef79a343271323c8861920cff05268f142/services/live/server.py
+- https://github.com/lizardpeter/x360-decomp/blob/73f66eef79a343271323c8861920cff05268f142/docs/live-service.md
+- https://github.com/lizardpeter/x360-decomp/blob/73f66eef79a343271323c8861920cff05268f142/analysis/references/ref_xboxkrnlc_20150422/functions.tsv
+
 No cache-path mismatch or DNS-controlled cache write has been demonstrated.
 
 ## 7. Startup networking and pre-sign-in traffic
