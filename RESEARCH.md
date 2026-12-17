@@ -189,3 +189,62 @@ No source found in this audit demonstrates that the retail dashboard accepts uns
 | Is there a demonstrated avatar-parser exploit from stock Marketplace content? | No. |
 
 **Updated assessment:** avatar Marketplace downloads are a real remote content path, but the documented trust chain is Microsoft-signed LIVE packages over an HTTPS content endpoint. It does not presently supply a DNS-only unsigned-code route. The remaining useful source target would be the exact 17559 stock avatar-item download/verification and asset parsing call chain; absent a concrete parser flaw or bypass in that path, no safe retail-console test is justified.
+
+
+## 16. XAM avatar API family: next reverse-engineering target
+
+A cross-reference of the Xbox 360 XAM ordinal catalogue identifies a dedicated avatar API family. The listed exports include:
+
+- `0x5DE` `XamAvatarGetManifestLocalUser`
+- `0x5DF` `XamAvatarGetManifestsByXuid`
+- `0x5E0` `XamAvatarGetAssetsResultSize`
+- `0x5E1` `XamAvatarGetAssets`
+- `0x5E3` `XamAvatarSetCustomAsset`
+- `0x5E4` `XamAvatarSetManifest`
+- `0x5E8-0x5EA` avatar asset enumeration functions
+- `0x5F3` `XamAvatarGetAssetIcon`
+- `0x5F5` `XamAvatarGetAssetBinary`
+- `0x5F6` `XamAvatarReinstallAwardedAsset`
+- `0x5F7` `XamAvatarGetInstalledAssetPackageDescription`
+
+The same export catalogue lists `XamUserValidateAvatarManifest` at ordinal `0x207`, `XamLaunchAvatarEditor` at `0x7DB`, and `XamUserCreateAvatarAssetEnumerator` at `0x802`.
+
+Source:
+- https://github.com/emoose/xbox-reversing/blob/master/x360_imports.py
+
+### 16.1 What can and cannot be inferred
+
+The export names show that XAM separates avatar manifest operations, asset enumeration, asset retrieval, and an awarded-asset reinstall operation. This is a much more useful tracing target than treating all avatar activity as one Marketplace download function.
+
+However, the export list is an ordinal/name catalogue. It does **not** provide function bodies, parameter contracts, call graphs, or proof that any of these routines accepts arbitrary network-originated data. In particular:
+
+- `GetManifestLocalUser` sounds like a local profile lookup, but its exact implementation still needs tracing.
+- `GetManifestsByXuid` may look up manifests by account identity; the name alone does not prove it contacts a server.
+- `GetAssets` and `GetAssetBinary` may return assets already installed or cached locally; no remote-fetch behavior is established by the names.
+- `SetManifest` and `SetCustomAsset` are potentially important write-side interfaces, but their caller authorization, input validation, and persistence behavior are unknown.
+- `ReinstallAwardedAsset` is a promising network/content boundary to inspect, but the name does not establish whether it downloads a package, requests a license-bound reinstall, or only coordinates an existing content-store operation.
+
+### 16.2 Independent manifest-format cross-check
+
+The 360sona documentation describes an avatar manifest as a 1,000-byte description of the avatar's body, shape, colours, face, and worn item slots. It also documents that a gamertag lookup can return this manifest for rendering by an external SDK. This is a useful format-level distinction: a manifest describes an avatar's appearance and references items; it is not itself the full 3D asset package or the ABadAvatar executable payload.
+
+The same 360sona developer guide says its local-console path reads a profile manifest through `XamAvatarGetManifestLocalUser`, while its separate online gamertag lookup is its own service. That guide is a third-party SDK's description, not proof of the native XAM implementation's internal call graph.
+
+Sources:
+- https://360sona.com/devs/docs/concepts/manifests
+- https://360sona.com/devs/docs/guides/xbox360
+- https://360sona.com/devs/docs/web-api
+
+### 16.3 Priority trace plan
+
+For a 17559 binary/decompilation, the useful next evidence is:
+
+1. Resolve the actual function addresses for the avatar ordinals in the exact 17559 XAM build.
+2. Trace callers of `XamAvatarSetManifest` and `XamAvatarSetCustomAsset`; identify whether they are reachable from dashboard UI, profile sync, or authenticated service responses.
+3. Trace `XamAvatarReinstallAwardedAsset` into the content manager and determine whether the resulting package is verified as a Microsoft-signed LIVE package before installation.
+4. Trace `XamAvatarGetAssetBinary` backwards to determine whether it reads only installed/cache content or can initiate a remote request.
+5. Keep the profile manifest (small avatar description), avatar item package (signed Marketplace content), ABadAvatar crafted profile, and BadUpdate stage payload as four distinct data types.
+
+No function body or retail 17559 call graph has yet been obtained in this audit. No remote-to-local avatar write primitive, parser vulnerability, or unsigned code path is demonstrated.
+
+**Assessment:** this is a concrete and substantially narrower reverse-engineering target. It does not change the overall conclusion: DNS-only unsigned execution on untouched retail Trinity 17559 remains **NO-GO on current public evidence** until a real trust-boundary flaw is identified.
