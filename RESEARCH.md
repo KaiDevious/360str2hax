@@ -582,3 +582,38 @@ Source:
 No new DNS-only execution path has been found. The manifest downloader remains a real network input and a legitimate static-analysis target, but a credible lead now requires one of the following from the exact 17559 retail binary: a demonstrable parser flaw reachable before authentication, a signature-verification error path that accepts invalid data, a cache-publication ordering defect with a later trusted consumer, or a separate caller that intentionally uses weaker validation. Merely controlling DNS, serving a synthetic manifest, or observing permissive host-side tests does not meet that threshold.
 
 Assessment: no safe or evidence-based console experiment is justified at this point. Overall DNS-only unsigned execution remains NO-GO on current public evidence.
+
+
+## 25. Independent confirmation of EPIX Lua-script signatures and the retail staging-mode limit
+
+A primary technical write-up by Landairé (30 July 2024), describing earlier Xbox 360 retail-console research, independently documents the EPIX/XUI Lua delivery chain and its signature boundary.
+
+### 25.1 What EPIX delivers
+
+The write-up shows that dashboard EPIX manifests describe dynamic marketplace slots and channels. A slot can reference an EPIX item with format LUAXZP and a remote .lzp path; the example references a Beta Announcements Lua script. The article explicitly states that both the EPIX manifest files and the referenced XUI Lua scripts were RSA-signed and could not be modified in their normal retail flow.
+
+This is important because it confirms that EPIX is more than static artwork: it can deliver dashboard Lua scripts. It also confirms that the script delivery is not an unsigned-code route by default. The 17559 reconstruction project's service code separately recognizes .lzp as an EPIX asset type, while its source notes identify .lzp items as Lua tile packages.
+
+Sources:
+- https://landaire.net/mitming-the-xbox-360-dashboard-for-rce-and-fun/
+- https://github.com/lizardpeter/x360-decomp/blob/f6acaf6f17c9fc2fa4fb26d9a9298ef578e80d97/services/live/epix.py
+- https://github.com/lizardpeter/x360-decomp/blob/f6acaf6f17c9fc2fa4fb26d9a9298ef578e80d97/docs/live-service.md
+
+### 25.2 Staging mode is not a DNS-controlled switch
+
+The same article explains that XamSetStagingMode changes a global used by XamVerifyXSignerSignature. It corrects an earlier interpretation: staging mode does not universally disable every signature check. The caller must also supply a flag allowing an untrusted signature in devkit/staging mode. The author notes that the retail dashboard's relevant caller no longer appeared to supply that flag.
+
+This aligns with the pinned 17559 reconstruction evidence: the retail EPIX homepage request uses flags 0x723, requests XSigner verification, and does not set the dashboard's 0x2000 unsigned-content acceptance flag. The enhanced reconstruction adds that flag only as an explicit opt-in modification; it is not stock retail behavior.
+
+Sources:
+- https://landaire.net/mitming-the-xbox-360-dashboard-for-rce-and-fun/
+- https://github.com/lizardpeter/x360-decomp/blob/f6acaf6f17c9fc2fa4fb26d9a9298ef578e80d97/enhanced/metro_unsigned_epix.hpp
+- https://github.com/lizardpeter/x360-decomp/blob/f6acaf6f17c9fc2fa4fb26d9a9298ef578e80d97/docs/live-service.md
+
+### 25.3 DNS implications and assessment
+
+The historical MITM work relied on controlling a network path and mirroring genuine signed manifests and scripts. That can redirect which authentic content a retail dashboard sees, but it does not let a DNS operator forge the RSA/XSigner signature. The article's arbitrary Lua execution result depended on Preview Tool/staging-mode conditions and the appropriate caller flag; it was not achieved by DNS redirection alone on an ordinary retail dashboard.
+
+For this project, the distinction is decisive: EPIX is a proven network-reachable script consumer, but the documented retail 17559 path enforces signature validation. No DNS-only method has been found to set staging mode, supply the missing untrusted-content flag, or bypass XSigner verification on an untouched Trinity console. A signed Lua script is also not equivalent to native unsigned XEX execution.
+
+**Assessment:** EPIX/LUAXZP is now independently corroborated as a real dashboard script-delivery path, but its retail trust boundary remains intact. It is a closed lead for DNS-only unsigned execution unless new evidence identifies a stock-reachable signature-policy defect or a separate weakly validated script consumer. Overall status remains **NO-GO on current public evidence**.
