@@ -175,6 +175,23 @@ Relevant sources:
 - https://github.com/lizardpeter/x360-decomp/blob/652d0b8416981f9e44f8f7d5d0/docs/live-service.md
 
 
+
+### 7. Live Hive read/write boundary follow-up
+
+The 17559 instrumentation notes identify the shared Live Hive lookup reached by `XamQueryLiveHiveA/W` at `0x8169AA48`; the instrumented trace records which keys the signed-in dashboard reads from the GetLiveConfig table. This is a read-side observation, not evidence of a write API.
+
+The XON response path is now documented more precisely: `_XLiveHiveGetConfig` (schema ordinal `0x1300`) is POSTed as `xon/19` to `/liveinfo/GetLiveConfig.ashx` over TCP established through the secure gateway association. The gateway is established with the console's Kerberos/service-ticket and key-exchange flow. A DNS answer can steer ordinary hostname resolution, but does not itself create this authenticated gateway association or let a DNS server inject a valid XON response into it.
+
+The 17559 XAM export inventory and the public 17559 ordinal export catalogue expose Live Hive read/query functions (`XamGetLiveHiveValueA/W`, `XamQueryLiveHiveA/W`); no public `XamSetLiveHiveValue` export was found. The XAM imports table also shows kernel `ExSetXConfigSetting` and `ExGetXConfigSetting`, but these operate on XConfig settings and are not evidence of a Live Hive setter. Do not conflate the two stores.
+
+**Updated assessment:** current public evidence supports a secure-gateway-delivered configuration response followed by in-memory Live Hive lookup. It does not demonstrate that a normal DNS-controlled response can mutate the Live Hive, nor does the absence of a named setter export prove that no private/internal table-update routine exists. The remaining proof gap is the instruction-level 17559 XAM path inside `CLiveHiveTable::ContinueDownload` and the internal table insertion/update routine it calls.
+
+Sources:
+- https://github.com/lizardpeter/x360-decomp/blob/f6acaf6f17c9fc2fa4fb26d9a9298ef578e80d97/docs/live-service.md
+- https://github.com/lizardpeter/x360-decomp/blob/f6acaf6f17c9fc2fa4fb26d9a9298ef578e80d97/services/live/liveinfo.py
+- https://github.com/lizardpeter/x360-decomp/blob/f6acaf6f17c9fc2fa4fb26d9a9298ef578e80d97/tools/instrument_metro_profile.py
+- https://github.com/landaire/binja-xex2/blob/d8e02568029978560c7cf8c902a1a334fc07124d/xbox360_ordinal_exports.py
+
 ### 6.1 Cache-hit versus download-path check (follow-up)
 
 A closer read of the current pinned 17559 research snapshot narrows the cache question:
