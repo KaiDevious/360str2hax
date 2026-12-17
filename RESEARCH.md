@@ -78,9 +78,21 @@ Sources:
 
 Historical research explicitly says the EPIX Lua scripts were RSA-signed. The 17559 documentation also records `.lzp` assets in older EPIX layouts and a separate system online extension, `luaext.xex`, that provides the native Lua runtime and is authenticated through the system-online manifest/hash/signature chain.
 
-However, the exact 17559 per-package `.lzp` loader call chain — including the exact signature-check function and its ordering relative to parsing/decompression — has not yet been independently traced in the decompilation.
+A further source check sharpened (but did not close) this question:
 
-Do not overstate this: homepage manifest verification does not, by itself, prove every individual `.lzp` package uses the identical call path. The strongest current statement is that historical evidence reports signed Lua scripts, while the exact 17559 loader implementation remains an open research item.
+- The pinned 17559 research service classifies `.lzp` as an opaque `application/octet-stream` asset and returns the staged bytes directly. It does not verify or transform the package. This is server-side behavior, not the console's loader.
+- The 17559 dashboard captures show `luaext.xex` downloaded separately as a system online extension. The repository describes it as the Lua runtime; it is not the remote script package itself.
+- The instrumentation notes identify dashboard content-package enumeration and `XamContentOpenPackageFile` paths, but do not establish a complete `.lzp` verification-to-execution call chain.
+
+Historical research remains the strongest direct statement about the script packages: the author explicitly says the XUI Lua scripts referenced by EPIX manifests were RSA-signed. The same article explains that `XamVerifyXSignerSignature` governs dashboard manifests and Lua scripts, and that staging mode alone is insufficient unless the caller passes the flag allowing untrusted signatures in the devkit/staging case. The retail dashboard did not appear to pass that flag.
+
+**Current conclusion:** there is no evidence that a stock 17559 retail dashboard accepts unsigned `.lzp` scripts. But we still cannot name the exact 17559 per-package loader function or prove whether its signature check precedes parsing/decompression. Homepage XML verification must not be used as a substitute for that missing trace.
+
+Sources:
+- https://github.com/lizardpeter/x360-decomp/blob/652d0b8416981f9e44f8f7d5d0b4ea7a216022d0/services/live/epix.py
+- https://github.com/lizardpeter/x360-decomp/blob/652d0b8416981f9e44f8f7d5d0/tools/instrument_metro_profile.py
+- https://github.com/lizardpeter/x360-decomp/blob/652d0b8416981f9e44f8f7d5d0/docs/live-service.md
+- https://landaire.net/mitming-the-xbox-360-dashboard-for-rce-and-fun/
 
 ### 3.5 Advertising and recommendation slots
 
