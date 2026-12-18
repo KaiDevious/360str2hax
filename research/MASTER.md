@@ -888,3 +888,8 @@ Historical EPIX manifests explicitly tag `.lzp` resources as `LUAXZP` Lua/XUI ti
 ## 48. Unsigned EPIX override is a local patch, not a DNS bypass
 
 Pinned `lizardpeter/x360-decomp` source `enhanced/metro_unsigned_epix.hpp` documents an opt-in build-time patch for the research dashboard. Stock 17559 requests EPIX home with flags `0x723`; the `0x100` bit invokes XSigner verification. The patch adds `0x2000` (unsigned-content mode) and separately calculates a SHA-1 digest for accepted unsigned content so the manifest reader can detect changes. This explains both the stock trust gate and an implementation detail of controlled modified-environment testing. It does not provide a remote trigger: DNS cannot change the dashboard's request flags or patch its digest buffer. No change to the stock retail DNS-only verdict. Full report: `research/48-unsigned-epix-override-is-local.md`.
+
+
+## 49. Concrete LUAXZP child-package URLs in archived manifests
+
+Archived EPIX manifests provide concrete `LUAXZP` child-package URL examples. `konroi/XboxArchive`'s archived `exl-HELP-on-360.xml` declares `luaext.xex` with the `LUAXZP` tag and includes an `EcNavToDashApp` action pointing to a historical plain-HTTP `compass.xboxlive.com/assets/...lzp` package, with `param2=LUAXZP`. A community content repository also contains an advertising `deepasset` tagged `LUAXZP`, but its package URL uses HTTPS on `compass-ssl.xbox.com`. These examples establish that manifests can reference Lua/XUI packages as child resources and that at least one historical package URL was plain HTTP. They do not establish a current stock 17559 request, the liveness of the historical URL, or the absence of package-level signature/hash checks. See `research/49-luaxzp-child-package-url-evidence.md`.
