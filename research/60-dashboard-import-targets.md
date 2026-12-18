@@ -162,6 +162,112 @@ Decoder: Capstone PowerPC 32-bit big-endian. Windows are context only; they do n
 0x9290D484  38800104  li         r4, 0x104
 ```
 
+## ordinal_0x2CAE_tail_target — 0x929084E8
+
+```asm
+0x929084B8  3880FFFD  li         r4, -3
+0x929084BC  4BFD7D75  bl         0x928e0230
+0x929084C0  3880FFFE  li         r4, -2
+0x929084C4  7FE3FB78  mr         r3, r31
+0x929084C8  4BFD6E89  bl         0x928df350
+0x929084CC  38600000  li         r3, 0
+0x929084D0  38210070  addi       r1, r1, 0x70
+0x929084D4  8181FFF8  lwz        r12, -8(r1)
+0x929084D8  7D8803A6  mtlr       r12
+0x929084DC  EBC1FFE8  ld         r30, -0x18(r1)
+0x929084E0  EBE1FFF0  ld         r31, -0x10(r1)
+0x929084E4  4E800020  blr        
+0x929084E8  7D8802A6  mflr       r12  ; <— import target
+0x929084EC  4B890729  bl         0x92198c14
+0x929084F0  9421FB20  stwu       r1, -0x4e0(r1)
+0x929084F4  3AE00000  li         r23, 0
+0x929084F8  7C791B78  mr         r25, r3
+0x929084FC  92E10050  stw        r23, 0x50(r1)
+0x92908500  7C832378  mr         r3, r4
+0x92908504  7CBA2B78  mr         r26, r5
+0x92908508  38A00000  li         r5, 0
+0x9290850C  38810050  addi       r4, r1, 0x50
+0x92908510  7CD83378  mr         r24, r6
+0x92908514  4B8F931D  bl         0x92201830
+0x92908518  2C030000  cmpwi      r3, 0
+0x9290851C  4180011C  blt        0x92908638
+0x92908520  80610050  lwz        r3, 0x50(r1)
+0x92908524  4B8F8525  bl         0x92200a48
+0x92908528  7C7B1B79  or.        r27, r3, r3
+0x9290852C  7EFCBB78  mr         r28, r23
+0x92908530  41820104  beq        0x92908634
+0x92908534  3D209214  lis        r9, -0x6dec
+0x92908538  3D409200  lis        r10, -0x6e00
+0x9290853C  3D609201  lis        r11, -0x6dff
+0x92908540  3BC9C950  addi       r30, r9, -0x36b0
+0x92908544  3BEA41D0  addi       r31, r10, 0x41d0
+0x92908548  3BAB8170  addi       r29, r11, -0x7e90
+0x9290854C  39600104  li         r11, 0x104
+0x92908550  80610050  lwz        r3, 0x50(r1)
+0x92908554  39200000  li         r9, 0
+0x92908558  91610054  stw        r11, 0x54(r1)
+0x9290855C  39000000  li         r8, 0
+0x92908560  38E00000  li         r7, 0
+0x92908564  38C10054  addi       r6, r1, 0x54
+0x92908568  38A10280  addi       r5, r1, 0x280
+0x9290856C  7F84E378  mr         r4, r28
+0x92908570  4B8F84F9  bl         0x92200a68
+0x92908574  2C030000  cmpwi      r3, 0
+```
+
+## ordinal_0x2C84_log_helper — 0x9293A5FC
+
+```asm
+0x9293A5CC  01010016  .byte      0x01, 0x01, 0x00, 0x16
+0x9293A5D0  02010016  .byte      0x02, 0x01, 0x00, 0x16
+0x9293A5D4  7D6903A6  mtctr      r11
+0x9293A5D8  4E800420  bctr       
+0x9293A5DC  01010028  .byte      0x01, 0x01, 0x00, 0x28
+0x9293A5E0  02010028  .byte      0x02, 0x01, 0x00, 0x28
+0x9293A5E4  7D6903A6  mtctr      r11
+0x9293A5E8  4E800420  bctr       
+0x9293A5EC  010100C6  .byte      0x01, 0x01, 0x00, 0xc6
+0x9293A5F0  020100C6  .byte      0x02, 0x01, 0x00, 0xc6
+0x9293A5F4  7D6903A6  mtctr      r11
+0x9293A5F8  4E800420  bctr       
+0x9293A5FC  0101013A  .byte      0x01, 0x01, 0x01, 0x3a  ; <— import target
+0x9293A600  0201013A  .byte      0x02, 0x01, 0x01, 0x3a
+0x9293A604  7D6903A6  mtctr      r11
+0x9293A608  4E800420  bctr       
+0x9293A60C  010100CF  .byte      0x01, 0x01, 0x00, 0xcf
+0x9293A610  020100CF  .byte      0x02, 0x01, 0x00, 0xcf
+0x9293A614  7D6903A6  mtctr      r11
+0x9293A618  4E800420  bctr       
+0x9293A61C  010100C4  .byte      0x01, 0x01, 0x00, 0xc4
+0x9293A620  020100C4  .byte      0x02, 0x01, 0x00, 0xc4
+0x9293A624  7D6903A6  mtctr      r11
+0x9293A628  4E800420  bctr       
+0x9293A62C  01010083  .byte      0x01, 0x01, 0x00, 0x83
+0x9293A630  02010083  .byte      0x02, 0x01, 0x00, 0x83
+0x9293A634  7D6903A6  mtctr      r11
+0x9293A638  4E800420  bctr       
+0x9293A63C  01010197  .byte      0x01, 0x01, 0x01, 0x97
+0x9293A640  02010197  .byte      0x02, 0x01, 0x01, 0x97
+0x9293A644  7D6903A6  mtctr      r11
+0x9293A648  4E800420  bctr       
+0x9293A64C  01010195  .byte      0x01, 0x01, 0x01, 0x95
+0x9293A650  02010195  .byte      0x02, 0x01, 0x01, 0x95
+0x9293A654  7D6903A6  mtctr      r11
+0x9293A658  4E800420  bctr       
+0x9293A65C  010100FD  .byte      0x01, 0x01, 0x00, 0xfd
+0x9293A660  020100FD  .byte      0x02, 0x01, 0x00, 0xfd
+0x9293A664  7D6903A6  mtctr      r11
+0x9293A668  4E800420  bctr       
+0x9293A66C  010100F7  .byte      0x01, 0x01, 0x00, 0xf7
+0x9293A670  020100F7  .byte      0x02, 0x01, 0x00, 0xf7
+0x9293A674  7D6903A6  mtctr      r11
+0x9293A678  4E800420  bctr       
+0x9293A67C  010100DF  .byte      0x01, 0x01, 0x00, 0xdf
+0x9293A680  020100DF  .byte      0x02, 0x01, 0x00, 0xdf
+0x9293A684  7D6903A6  mtctr      r11
+0x9293A688  4E800420  bctr       
+```
+
 ## ContentExplorer caller
 
 The three imports are called from one ContentExplorer function at `0x9B102050`. This is its local startup-path disassembly; exact function boundaries are not inferred here.

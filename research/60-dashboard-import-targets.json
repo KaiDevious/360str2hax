@@ -1033,6 +1033,692 @@
           "at_target": false
         }
       ]
+    },
+    {
+      "label": "ordinal_0x2CAE_tail_target",
+      "target": "0x929084E8",
+      "window_start": "0x929084B8",
+      "instructions": [
+        {
+          "address": "0x929084B8",
+          "bytes": "3880FFFD",
+          "mnemonic": "li",
+          "operands": "r4, -3",
+          "at_target": false
+        },
+        {
+          "address": "0x929084BC",
+          "bytes": "4BFD7D75",
+          "mnemonic": "bl",
+          "operands": "0x928e0230",
+          "at_target": false
+        },
+        {
+          "address": "0x929084C0",
+          "bytes": "3880FFFE",
+          "mnemonic": "li",
+          "operands": "r4, -2",
+          "at_target": false
+        },
+        {
+          "address": "0x929084C4",
+          "bytes": "7FE3FB78",
+          "mnemonic": "mr",
+          "operands": "r3, r31",
+          "at_target": false
+        },
+        {
+          "address": "0x929084C8",
+          "bytes": "4BFD6E89",
+          "mnemonic": "bl",
+          "operands": "0x928df350",
+          "at_target": false
+        },
+        {
+          "address": "0x929084CC",
+          "bytes": "38600000",
+          "mnemonic": "li",
+          "operands": "r3, 0",
+          "at_target": false
+        },
+        {
+          "address": "0x929084D0",
+          "bytes": "38210070",
+          "mnemonic": "addi",
+          "operands": "r1, r1, 0x70",
+          "at_target": false
+        },
+        {
+          "address": "0x929084D4",
+          "bytes": "8181FFF8",
+          "mnemonic": "lwz",
+          "operands": "r12, -8(r1)",
+          "at_target": false
+        },
+        {
+          "address": "0x929084D8",
+          "bytes": "7D8803A6",
+          "mnemonic": "mtlr",
+          "operands": "r12",
+          "at_target": false
+        },
+        {
+          "address": "0x929084DC",
+          "bytes": "EBC1FFE8",
+          "mnemonic": "ld",
+          "operands": "r30, -0x18(r1)",
+          "at_target": false
+        },
+        {
+          "address": "0x929084E0",
+          "bytes": "EBE1FFF0",
+          "mnemonic": "ld",
+          "operands": "r31, -0x10(r1)",
+          "at_target": false
+        },
+        {
+          "address": "0x929084E4",
+          "bytes": "4E800020",
+          "mnemonic": "blr",
+          "operands": "",
+          "at_target": false
+        },
+        {
+          "address": "0x929084E8",
+          "bytes": "7D8802A6",
+          "mnemonic": "mflr",
+          "operands": "r12",
+          "at_target": true
+        },
+        {
+          "address": "0x929084EC",
+          "bytes": "4B890729",
+          "mnemonic": "bl",
+          "operands": "0x92198c14",
+          "at_target": false
+        },
+        {
+          "address": "0x929084F0",
+          "bytes": "9421FB20",
+          "mnemonic": "stwu",
+          "operands": "r1, -0x4e0(r1)",
+          "at_target": false
+        },
+        {
+          "address": "0x929084F4",
+          "bytes": "3AE00000",
+          "mnemonic": "li",
+          "operands": "r23, 0",
+          "at_target": false
+        },
+        {
+          "address": "0x929084F8",
+          "bytes": "7C791B78",
+          "mnemonic": "mr",
+          "operands": "r25, r3",
+          "at_target": false
+        },
+        {
+          "address": "0x929084FC",
+          "bytes": "92E10050",
+          "mnemonic": "stw",
+          "operands": "r23, 0x50(r1)",
+          "at_target": false
+        },
+        {
+          "address": "0x92908500",
+          "bytes": "7C832378",
+          "mnemonic": "mr",
+          "operands": "r3, r4",
+          "at_target": false
+        },
+        {
+          "address": "0x92908504",
+          "bytes": "7CBA2B78",
+          "mnemonic": "mr",
+          "operands": "r26, r5",
+          "at_target": false
+        },
+        {
+          "address": "0x92908508",
+          "bytes": "38A00000",
+          "mnemonic": "li",
+          "operands": "r5, 0",
+          "at_target": false
+        },
+        {
+          "address": "0x9290850C",
+          "bytes": "38810050",
+          "mnemonic": "addi",
+          "operands": "r4, r1, 0x50",
+          "at_target": false
+        },
+        {
+          "address": "0x92908510",
+          "bytes": "7CD83378",
+          "mnemonic": "mr",
+          "operands": "r24, r6",
+          "at_target": false
+        },
+        {
+          "address": "0x92908514",
+          "bytes": "4B8F931D",
+          "mnemonic": "bl",
+          "operands": "0x92201830",
+          "at_target": false
+        },
+        {
+          "address": "0x92908518",
+          "bytes": "2C030000",
+          "mnemonic": "cmpwi",
+          "operands": "r3, 0",
+          "at_target": false
+        },
+        {
+          "address": "0x9290851C",
+          "bytes": "4180011C",
+          "mnemonic": "blt",
+          "operands": "0x92908638",
+          "at_target": false
+        },
+        {
+          "address": "0x92908520",
+          "bytes": "80610050",
+          "mnemonic": "lwz",
+          "operands": "r3, 0x50(r1)",
+          "at_target": false
+        },
+        {
+          "address": "0x92908524",
+          "bytes": "4B8F8525",
+          "mnemonic": "bl",
+          "operands": "0x92200a48",
+          "at_target": false
+        },
+        {
+          "address": "0x92908528",
+          "bytes": "7C7B1B79",
+          "mnemonic": "or.",
+          "operands": "r27, r3, r3",
+          "at_target": false
+        },
+        {
+          "address": "0x9290852C",
+          "bytes": "7EFCBB78",
+          "mnemonic": "mr",
+          "operands": "r28, r23",
+          "at_target": false
+        },
+        {
+          "address": "0x92908530",
+          "bytes": "41820104",
+          "mnemonic": "beq",
+          "operands": "0x92908634",
+          "at_target": false
+        },
+        {
+          "address": "0x92908534",
+          "bytes": "3D209214",
+          "mnemonic": "lis",
+          "operands": "r9, -0x6dec",
+          "at_target": false
+        },
+        {
+          "address": "0x92908538",
+          "bytes": "3D409200",
+          "mnemonic": "lis",
+          "operands": "r10, -0x6e00",
+          "at_target": false
+        },
+        {
+          "address": "0x9290853C",
+          "bytes": "3D609201",
+          "mnemonic": "lis",
+          "operands": "r11, -0x6dff",
+          "at_target": false
+        },
+        {
+          "address": "0x92908540",
+          "bytes": "3BC9C950",
+          "mnemonic": "addi",
+          "operands": "r30, r9, -0x36b0",
+          "at_target": false
+        },
+        {
+          "address": "0x92908544",
+          "bytes": "3BEA41D0",
+          "mnemonic": "addi",
+          "operands": "r31, r10, 0x41d0",
+          "at_target": false
+        },
+        {
+          "address": "0x92908548",
+          "bytes": "3BAB8170",
+          "mnemonic": "addi",
+          "operands": "r29, r11, -0x7e90",
+          "at_target": false
+        },
+        {
+          "address": "0x9290854C",
+          "bytes": "39600104",
+          "mnemonic": "li",
+          "operands": "r11, 0x104",
+          "at_target": false
+        },
+        {
+          "address": "0x92908550",
+          "bytes": "80610050",
+          "mnemonic": "lwz",
+          "operands": "r3, 0x50(r1)",
+          "at_target": false
+        },
+        {
+          "address": "0x92908554",
+          "bytes": "39200000",
+          "mnemonic": "li",
+          "operands": "r9, 0",
+          "at_target": false
+        },
+        {
+          "address": "0x92908558",
+          "bytes": "91610054",
+          "mnemonic": "stw",
+          "operands": "r11, 0x54(r1)",
+          "at_target": false
+        },
+        {
+          "address": "0x9290855C",
+          "bytes": "39000000",
+          "mnemonic": "li",
+          "operands": "r8, 0",
+          "at_target": false
+        },
+        {
+          "address": "0x92908560",
+          "bytes": "38E00000",
+          "mnemonic": "li",
+          "operands": "r7, 0",
+          "at_target": false
+        },
+        {
+          "address": "0x92908564",
+          "bytes": "38C10054",
+          "mnemonic": "addi",
+          "operands": "r6, r1, 0x54",
+          "at_target": false
+        },
+        {
+          "address": "0x92908568",
+          "bytes": "38A10280",
+          "mnemonic": "addi",
+          "operands": "r5, r1, 0x280",
+          "at_target": false
+        },
+        {
+          "address": "0x9290856C",
+          "bytes": "7F84E378",
+          "mnemonic": "mr",
+          "operands": "r4, r28",
+          "at_target": false
+        },
+        {
+          "address": "0x92908570",
+          "bytes": "4B8F84F9",
+          "mnemonic": "bl",
+          "operands": "0x92200a68",
+          "at_target": false
+        },
+        {
+          "address": "0x92908574",
+          "bytes": "2C030000",
+          "mnemonic": "cmpwi",
+          "operands": "r3, 0",
+          "at_target": false
+        }
+      ]
+    },
+    {
+      "label": "ordinal_0x2C84_log_helper",
+      "target": "0x9293A5FC",
+      "window_start": "0x9293A5CC",
+      "instructions": [
+        {
+          "address": "0x9293A5CC",
+          "bytes": "01010016",
+          "mnemonic": ".byte",
+          "operands": "0x01, 0x01, 0x00, 0x16",
+          "at_target": false
+        },
+        {
+          "address": "0x9293A5D0",
+          "bytes": "02010016",
+          "mnemonic": ".byte",
+          "operands": "0x02, 0x01, 0x00, 0x16",
+          "at_target": false
+        },
+        {
+          "address": "0x9293A5D4",
+          "bytes": "7D6903A6",
+          "mnemonic": "mtctr",
+          "operands": "r11",
+          "at_target": false
+        },
+        {
+          "address": "0x9293A5D8",
+          "bytes": "4E800420",
+          "mnemonic": "bctr",
+          "operands": "",
+          "at_target": false
+        },
+        {
+          "address": "0x9293A5DC",
+          "bytes": "01010028",
+          "mnemonic": ".byte",
+          "operands": "0x01, 0x01, 0x00, 0x28",
+          "at_target": false
+        },
+        {
+          "address": "0x9293A5E0",
+          "bytes": "02010028",
+          "mnemonic": ".byte",
+          "operands": "0x02, 0x01, 0x00, 0x28",
+          "at_target": false
+        },
+        {
+          "address": "0x9293A5E4",
+          "bytes": "7D6903A6",
+          "mnemonic": "mtctr",
+          "operands": "r11",
+          "at_target": false
+        },
+        {
+          "address": "0x9293A5E8",
+          "bytes": "4E800420",
+          "mnemonic": "bctr",
+          "operands": "",
+          "at_target": false
+        },
+        {
+          "address": "0x9293A5EC",
+          "bytes": "010100C6",
+          "mnemonic": ".byte",
+          "operands": "0x01, 0x01, 0x00, 0xc6",
+          "at_target": false
+        },
+        {
+          "address": "0x9293A5F0",
+          "bytes": "020100C6",
+          "mnemonic": ".byte",
+          "operands": "0x02, 0x01, 0x00, 0xc6",
+          "at_target": false
+        },
+        {
+          "address": "0x9293A5F4",
+          "bytes": "7D6903A6",
+          "mnemonic": "mtctr",
+          "operands": "r11",
+          "at_target": false
+        },
+        {
+          "address": "0x9293A5F8",
+          "bytes": "4E800420",
+          "mnemonic": "bctr",
+          "operands": "",
+          "at_target": false
+        },
+        {
+          "address": "0x9293A5FC",
+          "bytes": "0101013A",
+          "mnemonic": ".byte",
+          "operands": "0x01, 0x01, 0x01, 0x3a",
+          "at_target": true
+        },
+        {
+          "address": "0x9293A600",
+          "bytes": "0201013A",
+          "mnemonic": ".byte",
+          "operands": "0x02, 0x01, 0x01, 0x3a",
+          "at_target": false
+        },
+        {
+          "address": "0x9293A604",
+          "bytes": "7D6903A6",
+          "mnemonic": "mtctr",
+          "operands": "r11",
+          "at_target": false
+        },
+        {
+          "address": "0x9293A608",
+          "bytes": "4E800420",
+          "mnemonic": "bctr",
+          "operands": "",
+          "at_target": false
+        },
+        {
+          "address": "0x9293A60C",
+          "bytes": "010100CF",
+          "mnemonic": ".byte",
+          "operands": "0x01, 0x01, 0x00, 0xcf",
+          "at_target": false
+        },
+        {
+          "address": "0x9293A610",
+          "bytes": "020100CF",
+          "mnemonic": ".byte",
+          "operands": "0x02, 0x01, 0x00, 0xcf",
+          "at_target": false
+        },
+        {
+          "address": "0x9293A614",
+          "bytes": "7D6903A6",
+          "mnemonic": "mtctr",
+          "operands": "r11",
+          "at_target": false
+        },
+        {
+          "address": "0x9293A618",
+          "bytes": "4E800420",
+          "mnemonic": "bctr",
+          "operands": "",
+          "at_target": false
+        },
+        {
+          "address": "0x9293A61C",
+          "bytes": "010100C4",
+          "mnemonic": ".byte",
+          "operands": "0x01, 0x01, 0x00, 0xc4",
+          "at_target": false
+        },
+        {
+          "address": "0x9293A620",
+          "bytes": "020100C4",
+          "mnemonic": ".byte",
+          "operands": "0x02, 0x01, 0x00, 0xc4",
+          "at_target": false
+        },
+        {
+          "address": "0x9293A624",
+          "bytes": "7D6903A6",
+          "mnemonic": "mtctr",
+          "operands": "r11",
+          "at_target": false
+        },
+        {
+          "address": "0x9293A628",
+          "bytes": "4E800420",
+          "mnemonic": "bctr",
+          "operands": "",
+          "at_target": false
+        },
+        {
+          "address": "0x9293A62C",
+          "bytes": "01010083",
+          "mnemonic": ".byte",
+          "operands": "0x01, 0x01, 0x00, 0x83",
+          "at_target": false
+        },
+        {
+          "address": "0x9293A630",
+          "bytes": "02010083",
+          "mnemonic": ".byte",
+          "operands": "0x02, 0x01, 0x00, 0x83",
+          "at_target": false
+        },
+        {
+          "address": "0x9293A634",
+          "bytes": "7D6903A6",
+          "mnemonic": "mtctr",
+          "operands": "r11",
+          "at_target": false
+        },
+        {
+          "address": "0x9293A638",
+          "bytes": "4E800420",
+          "mnemonic": "bctr",
+          "operands": "",
+          "at_target": false
+        },
+        {
+          "address": "0x9293A63C",
+          "bytes": "01010197",
+          "mnemonic": ".byte",
+          "operands": "0x01, 0x01, 0x01, 0x97",
+          "at_target": false
+        },
+        {
+          "address": "0x9293A640",
+          "bytes": "02010197",
+          "mnemonic": ".byte",
+          "operands": "0x02, 0x01, 0x01, 0x97",
+          "at_target": false
+        },
+        {
+          "address": "0x9293A644",
+          "bytes": "7D6903A6",
+          "mnemonic": "mtctr",
+          "operands": "r11",
+          "at_target": false
+        },
+        {
+          "address": "0x9293A648",
+          "bytes": "4E800420",
+          "mnemonic": "bctr",
+          "operands": "",
+          "at_target": false
+        },
+        {
+          "address": "0x9293A64C",
+          "bytes": "01010195",
+          "mnemonic": ".byte",
+          "operands": "0x01, 0x01, 0x01, 0x95",
+          "at_target": false
+        },
+        {
+          "address": "0x9293A650",
+          "bytes": "02010195",
+          "mnemonic": ".byte",
+          "operands": "0x02, 0x01, 0x01, 0x95",
+          "at_target": false
+        },
+        {
+          "address": "0x9293A654",
+          "bytes": "7D6903A6",
+          "mnemonic": "mtctr",
+          "operands": "r11",
+          "at_target": false
+        },
+        {
+          "address": "0x9293A658",
+          "bytes": "4E800420",
+          "mnemonic": "bctr",
+          "operands": "",
+          "at_target": false
+        },
+        {
+          "address": "0x9293A65C",
+          "bytes": "010100FD",
+          "mnemonic": ".byte",
+          "operands": "0x01, 0x01, 0x00, 0xfd",
+          "at_target": false
+        },
+        {
+          "address": "0x9293A660",
+          "bytes": "020100FD",
+          "mnemonic": ".byte",
+          "operands": "0x02, 0x01, 0x00, 0xfd",
+          "at_target": false
+        },
+        {
+          "address": "0x9293A664",
+          "bytes": "7D6903A6",
+          "mnemonic": "mtctr",
+          "operands": "r11",
+          "at_target": false
+        },
+        {
+          "address": "0x9293A668",
+          "bytes": "4E800420",
+          "mnemonic": "bctr",
+          "operands": "",
+          "at_target": false
+        },
+        {
+          "address": "0x9293A66C",
+          "bytes": "010100F7",
+          "mnemonic": ".byte",
+          "operands": "0x01, 0x01, 0x00, 0xf7",
+          "at_target": false
+        },
+        {
+          "address": "0x9293A670",
+          "bytes": "020100F7",
+          "mnemonic": ".byte",
+          "operands": "0x02, 0x01, 0x00, 0xf7",
+          "at_target": false
+        },
+        {
+          "address": "0x9293A674",
+          "bytes": "7D6903A6",
+          "mnemonic": "mtctr",
+          "operands": "r11",
+          "at_target": false
+        },
+        {
+          "address": "0x9293A678",
+          "bytes": "4E800420",
+          "mnemonic": "bctr",
+          "operands": "",
+          "at_target": false
+        },
+        {
+          "address": "0x9293A67C",
+          "bytes": "010100DF",
+          "mnemonic": ".byte",
+          "operands": "0x01, 0x01, 0x00, 0xdf",
+          "at_target": false
+        },
+        {
+          "address": "0x9293A680",
+          "bytes": "020100DF",
+          "mnemonic": ".byte",
+          "operands": "0x02, 0x01, 0x00, 0xdf",
+          "at_target": false
+        },
+        {
+          "address": "0x9293A684",
+          "bytes": "7D6903A6",
+          "mnemonic": "mtctr",
+          "operands": "r11",
+          "at_target": false
+        },
+        {
+          "address": "0x9293A688",
+          "bytes": "4E800420",
+          "mnemonic": "bctr",
+          "operands": "",
+          "at_target": false
+        }
+      ]
     }
   ],
   "limitations": [
