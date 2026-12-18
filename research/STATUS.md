@@ -96,3 +96,8 @@ Retail 17559 trace landmarks cover the manifest reader and some slot/config hand
 ## EPIX child-resource inventory (2026-12-18)
 
 The reconstructed service models image, WMV, LZP/opaque package, and XML resources. Retail use, integrity checks, and consumer semantics remain unknown. The `.lzp` extension is a classification lead, not evidence of executable content. See `research/44-epix-child-resource-types.md`.
+
+
+## LZP finding (2026-12-18)
+
+Historical 2011/2012 EPIX layouts identify `.lzp` assets as Lua tile packages. Those layouts are preview/test content, not confirmed current retail 17559 resources. The separate `luaext.xex` runtime is delivered via the protected system-online module pipeline. LZP integrity/loader behavior and retail use remain unknown. See `research/45-lzp-lua-tile-package-lead.md`.
