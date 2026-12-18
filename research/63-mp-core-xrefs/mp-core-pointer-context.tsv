@@ -1,0 +1,170 @@
+word_address	offset_from_string_pointer	value	classification	string
+0x9EC4A6A8	-16	0x00000000	scalar_or_external	
+0x9EC4A6AC	-12	0x00000000	scalar_or_external	
+0x9EC4A6B0	-8	0x00000000	scalar_or_external	
+0x9EC4A6B4	-4	0x00000000	scalar_or_external	
+0x9EC4A6B8	+0	0x9EBF16A4	string_start	QueryResult
+0x9EC4A6BC	+4	0x9EC02200	pdata_function_start	
+0x9EC4A6C0	+8	0x9EBF1694	image_address	
+0x9EC4A6C4	+12	0x9EC02310	pdata_function_start	
+0x9EC4A6C8	+16	0x9EBF167C	image_address	
+0x9EC4A700	-16	0x9EBF15B8	image_address	
+0x9EC4A704	-12	0x9EC02C78	pdata_function_start	
+0x9EC4A708	-8	0x9EBF1590	image_address	
+0x9EC4A70C	-4	0x9EC02D30	pdata_function_start	
+0x9EC4A710	+0	0x9EBF1570	string_start	ModernMarketplacePurchaseResult
+0x9EC4A714	+4	0x9EC02E78	pdata_function_start	
+0x9EC4A718	+8	0x9EBF155C	image_address	
+0x9EC4A71C	+12	0x9EC02FF0	pdata_function_start	
+0x9EC4A720	+16	0x00000000	scalar_or_external	
+0x9EC4AC60	-16	0x80153022	scalar_or_external	
+0x9EC4AC64	-12	0x00000051	scalar_or_external	
+0x9EC4AC68	-8	0x8016A04B	scalar_or_external	
+0x9EC4AC6C	-4	0x00000040	scalar_or_external	
+0x9EC4AC70	+0	0x9EBF27F8	string_start	FindGames
+0x9EC4AC74	+4	0x00000000	scalar_or_external	
+0x9EC4AC78	+8	0x9EBF27E8	string_start	FindGameOffers
+0x9EC4AC7C	+12	0x00000000	scalar_or_external	
+0x9EC4AC80	+16	0x9EBF27DC	image_address	
+0x9EC4AC84	+12	0x00000002	scalar_or_external	
+0x9EC4AC88	+16	0x9EBF27CC	image_address	
+0x9EC4ACE0	-16	0x9EBF2718	image_address	
+0x9EC4ACE4	-12	0x00000004	scalar_or_external	
+0x9EC4ACE8	-8	0x9EBF2708	image_address	
+0x9EC4ACEC	-4	0x00000005	scalar_or_external	
+0x9EC4ACF0	+0	0x9EBF27F8	string_start	FindGames
+0x9EC4ACF4	+4	0x00000001	scalar_or_external	
+0x9EC4ACF8	+8	0x9EBF27E8	string_start	FindGameOffers
+0x9EC4ACFC	+12	0x00000001	scalar_or_external	
+0x9EC4AD00	+16	0x9EBF27DC	image_address	
+0x9EC4AD04	+12	0x00000002	scalar_or_external	
+0x9EC4AD08	+16	0x9EBF27CC	image_address	
+0x9EC4AD64	-16	0x0000000B	scalar_or_external	
+0x9EC4AD68	-12	0x9EBF2708	image_address	
+0x9EC4AD6C	-8	0x0000000C	scalar_or_external	
+0x9EC4AD70	-4	0x00000001	scalar_or_external	
+0x9EC4AD74	+0	0x9EBF26EC	string_start	/Catalog/Catalog.asmx/Query
+0x9EC4AD78	+4	0x00000002	scalar_or_external	
+0x9EC4AD7C	+8	0x9EBF26CC	string_start	/marketplacecatalog/v1/product
+0x9EC4AD80	+12	0x00000007	scalar_or_external	
+0x9EC4AD84	+16	0x9EBF2694	image_address	
+0x9EC4AD88	+12	0x00000003	scalar_or_external	
+0x9EC4AD8C	+16	0x9EBF2678	image_address	
+0x9EC4BB74	-16	0x9EBF1E4C	image_address	
+0x9EC4BB78	-12	0x0000000C	scalar_or_external	
+0x9EC4BB7C	-8	0x9EBF1DFC	image_address	
+0x9EC4BB80	-4	0x00000005	scalar_or_external	
+0x9EC4BB84	+0	0x9EBF1DF0	string_start	https://{2}
+0x9EC4BB88	+4	0x00000006	scalar_or_external	
+0x9EC4BB8C	+8	0x9EBF1DF0	string_start	https://{2}
+0x9EC4BB90	+12	0x00000007	scalar_or_external	
+0x9EC4BB94	+16	0x9EBF1DF0	string_start	https://{2}
+0x9EC4BB98	+12	0x00000008	scalar_or_external	
+0x9EC4BB9C	+16	0x9EBF1DE0	image_address	
+0x9EC4BBA0	+12	0x00000009	scalar_or_external	
+0x9EC4BBA4	+16	0x9EBF1E38	image_address	
+0x9EC4BBA8	-12	0x0000000A	scalar_or_external	
+0x9EC4BBAC	-8	0x9EBF1E0C	image_address	
+0x9EC4BBB0	-4	0x0000000B	scalar_or_external	
+0x9EC4BBB4	+0	0x9EBF1DF0	string_start	https://{2}
+0x9EC4BBB8	+4	0x0000000D	scalar_or_external	
+0x9EC4BBBC	+8	0x9EBF1DF0	string_start	https://{2}
+0x9EC4BBC0	+12	0x0000000E	scalar_or_external	
+0x9EC4BBC4	+16	0x9EBF1DC0	image_address	
+0x9EC4BBC8	+12	0x0000000F	scalar_or_external	
+0x9EC4BBCC	+16	0x9EBF1DAC	image_address	
+0x9EC4BC34	-16	0x9EBF1C40	image_address	
+0x9EC4BC38	-12	0x00000014	scalar_or_external	
+0x9EC4BC3C	-8	0x9EBF1C18	image_address	
+0x9EC4BC40	-4	0x00000000	scalar_or_external	
+0x9EC4BC44	+0	0x9EBF1C10	string_start	HttpPut
+0x9EC4BC48	+4	0x00000001	scalar_or_external	
+0x9EC4BC4C	+8	0x9EBF1C04	string_start	HttpPost
+0x9EC4BC50	+12	0x00000002	scalar_or_external	
+0x9EC4BC54	+16	0x9EBF1C04	string_start	HttpPost
+0x9EC4BC58	+12	0x00000003	scalar_or_external	
+0x9EC4BC5C	+16	0x9EBF1C04	string_start	HttpPost
+0x9EC4BC60	+12	0x00000004	scalar_or_external	
+0x9EC4BC64	+16	0x9EBF1BF8	string_start	HttpDelete
+0x9EC4BC68	+12	0x00000005	scalar_or_external	
+0x9EC4BC6C	+16	0x9EBF1BF8	string_start	HttpDelete
+0x9EC4BC70	+12	0x00000006	scalar_or_external	
+0x9EC4BC74	+16	0x9EBF1BF8	string_start	HttpDelete
+0x9EC4BC78	+12	0x00000007	scalar_or_external	
+0x9EC4BC7C	+16	0x9EBF1BF8	string_start	HttpDelete
+0x9EC4BC80	+12	0x00000008	scalar_or_external	
+0x9EC4BC84	+16	0x9EBF1BF0	string_start	HttpGet
+0x9EC4BC88	+12	0x00000009	scalar_or_external	
+0x9EC4BC8C	+16	0x9EBF1BF0	string_start	HttpGet
+0x9EC4BC90	+12	0x0000000A	scalar_or_external	
+0x9EC4BC94	+16	0x9EBF1BF0	string_start	HttpGet
+0x9EC4BC98	+12	0x0000000B	scalar_or_external	
+0x9EC4BC9C	+16	0x9EBF1BF0	string_start	HttpGet
+0x9EC4BCA0	+12	0x0000000C	scalar_or_external	
+0x9EC4BCA4	+16	0x9EBF1C10	string_start	HttpPut
+0x9EC4BCA8	+12	0x0000000D	scalar_or_external	
+0x9EC4BCAC	+16	0x9EBF1BF0	string_start	HttpGet
+0x9EC4BCB0	+12	0x0000000F	scalar_or_external	
+0x9EC4BCB4	+16	0x9EBF1C04	string_start	HttpPost
+0x9EC4BCB8	+12	0x00000010	scalar_or_external	
+0x9EC4BCBC	+16	0x9EBF1C04	string_start	HttpPost
+0x9EC4BCC0	+12	0x00000011	scalar_or_external	
+0x9EC4BCC4	+16	0x9EBF1C04	string_start	HttpPost
+0x9EC4BCC8	+12	0x00000012	scalar_or_external	
+0x9EC4BCCC	+16	0x9EBF1BF0	string_start	HttpGet
+0x9EC4BCD0	+12	0x00000013	scalar_or_external	
+0x9EC4BCD4	+16	0x9EBF1BF0	string_start	HttpGet
+0x9EC4BCD8	+12	0x00000014	scalar_or_external	
+0x9EC4BCDC	+16	0x9EBF1C04	string_start	HttpPost
+0x9EC4BCE0	+12	0x00000008	scalar_or_external	
+0x9EC4BCE4	+16	0x9EBF1BE4	image_address	
+0x9EC4BCE8	+12	0x00000009	scalar_or_external	
+0x9EC4BCEC	+16	0x9EBF1BD4	image_address	
+0x9EC4C9A0	-16	0xFFFFFFFF	scalar_or_external	
+0x9EC4C9A4	-12	0x9EBF481C	image_address	
+0x9EC4C9A8	-8	0x9EC14DE8	pdata_function_start	
+0x9EC4C9AC	-4	0xFFFFFFFF	scalar_or_external	
+0x9EC4C9B0	+0	0x9EBF4804	string_start	CatalogPriceToNumber
+0x9EC4C9B4	+4	0x9EC0CEB8	pdata_function_start	
+0x9EC4C9B8	+8	0xFFFFFFFF	scalar_or_external	
+0x9EC4C9BC	+12	0x9EBF47F4	image_address	
+0x9EC4C9C0	+16	0x9EC0D0C8	pdata_function_start	
+0x9EC4CADC	-16	0xFFFFFFFF	scalar_or_external	
+0x9EC4CAE0	-12	0x9EBF4D40	image_address	
+0x9EC4CAE4	-8	0x9EC0DF68	pdata_function_start	
+0x9EC4CAE8	-4	0xFFFFFFFF	scalar_or_external	
+0x9EC4CAEC	+0	0x9EBF4D18	string_start	GetMarketplaceRequestFlagsStringArray
+0x9EC4CAF0	+4	0x9EC0DFD0	pdata_function_start	
+0x9EC4CAF4	+8	0xFFFFFFFF	scalar_or_external	
+0x9EC4CAF8	+12	0x9EBF4D08	image_address	
+0x9EC4CAFC	+16	0x9EC0E030	pdata_function_start	
+0x9EC4CBA8	-16	0xFFFFFFFF	scalar_or_external	
+0x9EC4CBAC	-12	0x9EBF4BD4	image_address	
+0x9EC4CBB0	-8	0x9EC0EF40	pdata_function_start	
+0x9EC4CBB4	-4	0xFFFFFFFF	scalar_or_external	
+0x9EC4CBB8	+0	0x9EBF4BBC	string_start	GetMarketplaceCounts
+0x9EC4CBBC	+4	0x9EC0EE08	pdata_function_start	
+0x9EC4CBC0	+8	0xFFFFFFFF	scalar_or_external	
+0x9EC4CBC4	+12	0x9EBF4BA8	image_address	
+0x9EC4CBC8	+16	0x9EC0EFA0	pdata_function_start	
+0x9EC4CED4	-16	0x9EBF5C50	image_address	
+0x9EC4CED8	-12	0x00000005	scalar_or_external	
+0x9EC4CEDC	-8	0x9EBF8498	image_address	
+0x9EC4CEE0	-4	0x9EBF8A50	image_address	
+0x9EC4CEE4	+0	0x9EBF8DAC	image_address	
+0x9EC4CEE8	+4	0x9EC19DC0	pdata_function_start	
+0x9EC4CEEC	+8	0xFFFFFFFF	scalar_or_external	
+0x9EC4CEF0	+12	0x00000000	scalar_or_external	
+0x9EC4CEF4	+16	0x00000000	scalar_or_external	
+0x9EC55B38	-16	0x9EBF98D8	image_address	
+0x9EC55B3C	-12	0x9EBF9888	image_address	
+0x9EC55B40	-8	0x9EBF9830	image_address	
+0x9EC55B44	-4	0x9EBF97D8	image_address	
+0x9EC55B48	+0	0x9EBF9B14	string_start	http://
+0x9EC55B4C	+4	0x00000001	scalar_or_external	
+0x9EC55B50	+8	0x00500000	scalar_or_external	
+0x9EC55B54	+12	0x9EBF9B08	string_start	https://
+0x9EC55B58	+16	0x00000002	scalar_or_external	
+0x9EC55B5C	+8	0x01BB0000	scalar_or_external	
+0x9EC55B60	+12	0xFFFFFFFF	scalar_or_external	
+0x9EC55B64	+16	0x00000000	scalar_or_external	
