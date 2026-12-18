@@ -853,3 +853,8 @@ Archived classic/2012 hub layouts show a BING channel dispatched to `channel://d
 ## 41. EPIX manifest signature gate
 
 The documented retail 17559 dashboard requests `http://manifest.xboxlive.com/epix/en-US/dashhome.xml` roughly once per minute. Its Epix reader opens the file with signature-verification flags and calls `XamVerifyXSignerSignature` (XAM ordinal `0xB4A`); unsigned manifests are rejected and the dashboard falls back to `dashhome-offline.xml`. DNS redirection cannot forge the required Microsoft XSigner signature. Child assets may have separate validation paths, but their consumers and protections must be established individually. Full report: `research/41-epix-manifest-signature-gate.md`.
+
+
+## 42. EPIX child-resource boundaries
+
+EPIX layouts reference more than home XML: additional XML, images, video, and packages are fetched as separate child resources. The reconstruction identifies paths on `compass.xboxlive.com` and older `epix.xbox.com/shaXam`; its service maps these by asset ID and content type. The home `dashhome.xml` is signature-checked, but public evidence reviewed so far does not establish whether every child type is signed, hashed, or how each retail parser consumes it. No child-resource exploit is demonstrated. Full report: `research/42-epix-child-resource-boundaries.md`.
