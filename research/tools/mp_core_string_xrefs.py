@@ -62,13 +62,13 @@ def main():
         disasm_cache[start]=ins
         for k,insn in enumerate(ins):
             if insn.mnemonic not in ("lis","addis"): continue
-            m=re.match(r"r(\d+),\s*(?:r\d+,\s*)?(0x[0-9a-fA-F]+|-?\d+)",insn.op_str)
+            m=re.match(r"r(\\d+),\\s*(?:r\\d+,\\s*)?(-?0x[0-9a-fA-F]+|-?\\d+)",insn.op_str)
             if not m: continue
             reg=int(m.group(1)); hi=int(m.group(2),0)&0xffff
             # lis/addis immediate is shifted by 16. Search nearby addi/ori using same register.
             for nxt in ins[k+1:k+5]:
                 if nxt.mnemonic not in ("addi","addis","ori"): continue
-                nums=re.findall(r"(?:r\d+|0x[0-9a-fA-F]+|-?\d+)",nxt.op_str)
+                nums=re.findall(r"(?:r\\d+|-?0x[0-9a-fA-F]+|-?\\d+)",nxt.op_str)
                 if len(nums)<3 or nums[0]!=f"r{reg}" or nums[1]!=f"r{reg}": continue
                 try: lo=int(nums[2],0)&0xffff
                 except ValueError: continue
