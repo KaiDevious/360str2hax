@@ -61,7 +61,7 @@ Marketplace catalog FindGames is documented as a direct plain-HTTP request to `c
 ## EPIX findings
 
 - [41 — EPIX manifest signature gate](41-epix-manifest-signature-gate.md)
-- [42 — EPIX child-resource boundaries](42-marketplace-module-boundary.md)
+- [42 — EPIX child-resource boundaries](42-epix-child-resource-boundaries.md)
 - [43 — Retail EPIX parser trace gap](43-epix-retail-parser-trace-gap.md)
 - [44 — EPIX child-resource type inventory](44-epix-child-resource-types.md)
 - [45 — LZP Lua tile package lead](45-lzp-lua-tile-package-lead.md)
