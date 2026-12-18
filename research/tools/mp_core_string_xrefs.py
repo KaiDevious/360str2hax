@@ -120,7 +120,9 @@ def main():
         0x9EC1A510,0x9EC19ED8,0x9EC1A1F0,0x9EC1A648,
         0x9EC1C938,0x9EC1D310,0x9EC1A450,0x9EC1A9D8,
         0x9EC1AA80,0x9EC1C858,0x9EC1D1F0,0x9EC1C528,
-        0x9EC44538,0x9EC48848,0x9EC489E8
+        0x9EC44538,0x9EC48848,0x9EC489E8,
+        0x9EC0A6F0,0x9EC0A880,0x9EC48938,0x9EC48688,
+        0x9EC48678,0x9EC48978
     }
     candidate_starts.update(fn for fn,size,packed in funcs if fn in followup_targets)
     callers={fn:[] for fn in candidate_starts}
