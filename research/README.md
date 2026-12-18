@@ -10,6 +10,8 @@ This folder is the consolidated research archive for the **360str2hax** project.
 
 ## Latest focused reports
 
+- [56 — ContentExplorer import thunks](56-contentexplorer-import-thunks.md)
+
 - [55 — ContentExplorer 17559 binary boundary](55-contentexplorer-17559-binary-boundary.md)
 
 - [54 — Marketplace ContentExplorer route](54-marketplace-contentexplorer-route.md)
