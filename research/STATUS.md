@@ -1,6 +1,6 @@
 # Current research status
 
-**Last consolidated:** 2026-12-17
+**Last consolidated:** 2026-12-18
 
 ## Target and constraints
 
@@ -16,13 +16,15 @@
 - The reconstruction documents Atom/XML catalog feeds and a shared catalog/purchase-history query engine.
 - The available Python Marketplace implementation is server-side emulation, not the retail parser.
 - Individual listing descriptions/artwork have not yet been confirmed in the user's observation.
-- Next investigation: determine whether retail parser/decompilation artifacts expose the XML/Atom parsing implementation and exact transport/security behavior.
+- No public function-level retail parser map or parser-specific memory-safety analysis was found in targeted searches.
+- Next useful evidence: exact stock-console request/response observation or a retail MP.Core function map. Do not inject malformed XML or redirect production endpoints.
 
 ## Confirmed network paths with trust boundaries
 
-- EPIX/LUAXZP can deliver dashboard Lua/XUI content, but retail signature checks are documented.
+- EPIX/LUAXZP can historically deliver dashboard Lua/XUI content, but retail signature checks are documented.
 - XAM can download system-online extensions, but the system-online manifest and module trust checks are documented.
 - DNS redirection alone does not defeat HTTPS validation, XSigner/RSA signatures, or Microsoft system-manifest signatures.
+- A new local research patch documents how an opt-in modified dashboard can set EPIX unsigned-content flags and compute a replacement digest. This is a local code patch in the research environment, not a DNS-triggerable switch on stock retail hardware.
 
 ## Other known exploit families
 
@@ -45,69 +47,30 @@ Do not call a lead an exploit until evidence shows:
 3. a concrete trust-boundary failure is reachable; and
 4. the result is more than a UI change or server-side emulator behavior.
 
+## Marketplace and dashboard content findings
 
-## New Marketplace transport finding (2026-12-17)
+- [35 — Marketplace HTTP transport](35-marketplace-http-transport.md)
+- [36 — Marketplace module boundary](36-marketplace-module-boundary.md)
+- [37 — Marketplace two network paths](37-marketplace-two-network-paths.md)
+- [38 — Retail Marketplace parser research gap](38-retail-marketplace-parser-research-gap.md)
+- [39 — Marketplace module artifact check](39-marketplace-module-artifact-check.md)
+- [40 — Bing/Search channel path](40-bing-search-channel-path.md)
 
-Independent Xbox 360 clients document `catalog.xboxlive.com/Catalog/Catalog.asmx/Query` and Marketplace artwork on `download.xbox.com` as plain HTTP. Xenia's Live Hive defaults independently configure the catalog roots as HTTP on port 80. This makes Marketplace a stronger candidate for controlled content-path research than HTTPS/signed EPIX or system modules.
+Marketplace catalog FindGames is documented as a direct plain-HTTP request to `catalog.xboxlive.com` returning Atom XML. Purchase history is a separate POST through secure gateway service port 9. This remains the strongest DNS-relevant data-parser lead, but the retail parser's full call graph and memory safety are unknown.
 
-Caveat: independent client code is not the retail `Dash.MP.Core.xex` parser. No parser flaw or code execution is demonstrated. Next safe observation: open an individual game listing and check whether its details and artwork load.
+## EPIX findings
 
+- [41 — EPIX manifest signature gate](41-epix-manifest-signature-gate.md)
+- [42 — EPIX child-resource boundaries](42-marketplace-module-boundary.md)
+- [43 — Retail EPIX parser trace gap](43-epix-retail-parser-trace-gap.md)
+- [44 — EPIX child-resource type inventory](44-epix-child-resource-types.md)
+- [45 — LZP Lua tile package lead](45-lzp-lua-tile-package-lead.md)
+- [46 — Current EPIX LZP presence check](46-current-epix-lzp-presence-check.md)
+- [47 — LUAXZP signature and staging gate](47-luaxzp-signature-and-staging-gate.md)
+- [48 — Unsigned EPIX override is a local patch](48-unsigned-epix-override-is-local.md)
 
-## Marketplace module-boundary finding (2026-12-17)
+The 17559 EPIX home manifest reader checks XSigner signatures. Historical LUAXZP packages existed in preview/test layouts, but current retail use and child-package validation remain untraced. The new source file `enhanced/metro_unsigned_epix.hpp` adds an opt-in local patch that enables unsigned EPIX home acceptance and calculates a digest for modified content. This is useful for controlled research in a modified environment only; it does not change the stock retail verdict.
 
-The 17559 Marketplace core is identified as `Dash.MP.Core.xex`; recommendation slots use `Dash.MP.ContentExplorer.lex`. Available reconstruction artifacts include import tables and function counts, not a confirmed complete decompilation of the retail catalog parser. Missing system-online modules are fetched by SHA-1 according to a signed system-online manifest (`XMNP`/`xonm`, system key 0). Thus DNS redirection alone cannot substitute arbitrary executable module bytes. Keep the plain-HTTP catalog feed as the data-parser lead; do not conflate it with signed module delivery. Full report: `research/36-marketplace-module-boundary.md`.
+## Current verdict
 
-
-## Marketplace transport split (2026-12-17)
-
-Catalog FindGames is documented as a direct plain-HTTP request to `catalog.xboxlive.com` returning Atom XML. Purchase history is a separate `POST /xbos/history.asmx/Query` through secure gateway service port 9, so DNS does not expose its application payload in the same way. The reconstruction says both responses use the same feed/query engine, but the retail parser's full call graph remains unknown. Best DNS-relevant lead remains direct catalog browsing. Report: `research/37-marketplace-two-network-paths.md`.
-
-
-## Retail Marketplace parser status (2026-12-17)
-
-No public function-level decompilation or memory-safety analysis of the retail `Dash.MP.Core.xex` feed parser was found in the targeted searches. Available Python code is a server-side emulator; Omni360 is an independent client. Neither establishes retail parser behavior. Catalog HTTP remains a lead, not an exploit. Report: `research/38-retail-marketplace-parser-research-gap.md`.
-
-
-## Marketplace binary analysis update (2026-12-18)
-
-The pinned MP.Core binary is identified, but targeted searches and candidate artifact-path checks found no public function-level parser map. Aggregate XHTTP imports cannot be attributed to MP.Core. Parser vulnerability remains unproven. See `research/39-marketplace-module-artifact-check.md`.
-
-
-## Bing/Search path update (2026-12-18)
-
-A second candidate remote-data surface is the BING dashboard channel, dispatched to `Dash.Search.lex`; archived manifests pass an HTTPS `ImageURL` at `compass-ssl.xboxlive.com`. The Search module itself is delivered as a signed/hash-validated online extension. This is a data-path lead, not an exploit, and the exact retail 17559 request/parser behavior is unconfirmed. See `research/40-bing-search-channel-path.md`.
-
-
-## EPIX manifest finding (2026-12-18)
-
-The retail 17559 dashboard's HTTP EPIX home-manifest request is documented, but the Epix reader enforces XSigner verification and rejects unsigned replacement XML. This closes the simple DNS-to-manifest-substitution hypothesis. Separately fetched child resources remain unclassified; no exploit is demonstrated. See `research/41-epix-manifest-signature-gate.md`.
-
-
-## EPIX child-resource update (2026-12-18)
-
-EPIX child resources include additional XML, images, video, and packages. Their authentication and retail parser paths are not yet classified; do not infer they bypass the signed home-manifest check or imply code execution. See `research/42-epix-child-resource-boundaries.md`.
-
-
-## EPIX parser trace status (2026-12-18)
-
-Retail 17559 trace landmarks cover the manifest reader and some slot/config handling, but not the child-resource fetch/validation/consumer pipeline. Treat child resources as unclassified—not unsigned or executable. See `research/43-epix-retail-parser-trace-gap.md`.
-
-
-## EPIX child-resource inventory (2026-12-18)
-
-The reconstructed service models image, WMV, LZP/opaque package, and XML resources. Retail use, integrity checks, and consumer semantics remain unknown. The `.lzp` extension is a classification lead, not evidence of executable content. See `research/44-epix-child-resource-types.md`.
-
-
-## LZP finding (2026-12-18)
-
-Historical 2011/2012 EPIX layouts identify `.lzp` assets as Lua tile packages. Those layouts are preview/test content, not confirmed current retail 17559 resources. The separate `luaext.xex` runtime is delivered via the protected system-online module pipeline. LZP integrity/loader behavior and retail use remain unknown. See `research/45-lzp-lua-tile-package-lead.md`.
-
-
-## Current EPIX LZP status (2026-12-18)
-
-Historical 2011/2012 LZP use is confirmed; current post-2024 EPIX layout is described as a home plus two images, with no LZP identified. The 2013 retail archive's asset extensions remain unverified. Current retail LZP delivery is not demonstrated. See `research/46-current-epix-lzp-presence-check.md`.
-
-
-## LUAXZP trust boundary (2026-12-18)
-
-Historical `.lzp` resources are explicitly `LUAXZP` Lua/XUI packages. Historical Preview Tool research shows unsigned manifest/Lua acceptance depended on staging mode; the retail caller no longer appeared to request the untrusted-signature allowance. Retail 17559 home manifest verification is confirmed. Exact child-package retail validation call site remains unknown; no DNS-only package injection path is demonstrated. See `research/47-luaxzp-signature-and-staging-gate.md`.
+**No DNS-only code-execution path has been demonstrated.** Marketplace plain-HTTP catalog parsing remains an open lead. EPIX home-manifest substitution is blocked by the documented stock signature check; child-resource handling remains unknown. Signed system-online module delivery remains protected. Keep the investigation evidence-led and separate network redirection from code execution.
