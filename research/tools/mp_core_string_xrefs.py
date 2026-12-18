@@ -108,6 +108,27 @@ def main():
             else: kind="scalar_or_external"
             pointer_context.append((f"0x{addr:08X}",f"{delta:+d}",f"0x{val:08X}",kind,by_addr.get(val,"")))
     pointer_context.sort(key=lambda x:int(x[0],16))
+    # Treat function pointers adjacent to candidate string pointers as leads;
+    # export their full disassembly and direct callers without inferring semantics.
+    candidate_starts=set()
+    for row in pointer_context:
+        if row[3]=="pdata_function_start": candidate_starts.add(int(row[2],16))
+    callers={fn:[] for fn in candidate_starts}
+    for caller,insns in disasm_cache.items():
+        for insn in insns:
+            if insn.mnemonic in ("bl","b"):
+                m=re.match(r"0x([0-9a-fA-F]+)",insn.op_str)
+                if m:
+                    target=int(m.group(1),16)
+                    if target in callers:
+                        callers[target].append({"caller":f"0x{caller:08X}","instruction":f"0x{insn.address:08X}","mnemonic":insn.mnemonic})
+    candidate_functions=[]
+    for fn in sorted(candidate_starts):
+        candidate_functions.append({"function":f"0x{fn:08X}",
+          "size":next(z for s,z,p in funcs if s==fn),
+          "pointer_contexts":[{"word_address":r[0],"offset":r[1],"value":r[2],"classification":r[3],"string":r[4]} for r in pointer_context if r[3]=="pdata_function_start" and int(r[2],16)==fn],
+          "direct_callers":callers[fn],
+          "disassembly":[{"address":f"0x{i.address:08X}","bytes":i.bytes.hex().upper(),"mnemonic":i.mnemonic,"operands":i.op_str} for i in disasm_cache[fn]]})
     # Deduplicate xrefs and make function disassembly excerpts for matched functions.
     uniq={}
     for x in xrefs: uniq[(x["function"],x["instruction"],x["string_address"])]=x
@@ -139,6 +160,7 @@ def main():
        "Aligned pointer scan finds data words that numerically point into string bytes; it does not prove the pointer is read as a string.",
        "A static code reference does not prove the function executes in Marketplace browsing or identifies a live network endpoint.",
        "No HTTP response buffers, parser calls, or vulnerability are established by this pass."]}
+    (a.output/"mp-core-pointer-functions.json").write_text(json.dumps(candidate_functions,indent=2)+"\\n",encoding="utf-8")
     (a.output/"mp-core-xref-summary.json").write_text(json.dumps(summary,indent=2)+"\n",encoding="utf-8")
     md=["# 63 — MP.Core Marketplace string cross-references","",
       f"- Verified source SHA-256: `{summary['source_sha256']}`",
