@@ -106,3 +106,8 @@ Historical 2011/2012 EPIX layouts identify `.lzp` assets as Lua tile packages. T
 ## Current EPIX LZP status (2026-12-18)
 
 Historical 2011/2012 LZP use is confirmed; current post-2024 EPIX layout is described as a home plus two images, with no LZP identified. The 2013 retail archive's asset extensions remain unverified. Current retail LZP delivery is not demonstrated. See `research/46-current-epix-lzp-presence-check.md`.
+
+
+## LUAXZP trust boundary (2026-12-18)
+
+Historical `.lzp` resources are explicitly `LUAXZP` Lua/XUI packages. Historical Preview Tool research shows unsigned manifest/Lua acceptance depended on staging mode; the retail caller no longer appeared to request the untrusted-signature allowance. Retail 17559 home manifest verification is confirmed. Exact child-package retail validation call site remains unknown; no DNS-only package injection path is demonstrated. See `research/47-luaxzp-signature-and-staging-gate.md`.
