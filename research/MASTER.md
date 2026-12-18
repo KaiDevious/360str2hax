@@ -858,3 +858,8 @@ The documented retail 17559 dashboard requests `http://manifest.xboxlive.com/epi
 ## 42. EPIX child-resource boundaries
 
 EPIX layouts reference more than home XML: additional XML, images, video, and packages are fetched as separate child resources. The reconstruction identifies paths on `compass.xboxlive.com` and older `epix.xbox.com/shaXam`; its service maps these by asset ID and content type. The home `dashhome.xml` is signature-checked, but public evidence reviewed so far does not establish whether every child type is signed, hashed, or how each retail parser consumes it. No child-resource exploit is demonstrated. Full report: `research/42-epix-child-resource-boundaries.md`.
+
+
+## 43. EPIX retail parser trace gap
+
+Pinned 17559 instrumentation identifies the manifest reader (`9232F518`), status return, homepage fallback, slot-condition dispatch, and config-option parser. It does not trace child-resource URL resolution, validation, type dispatch, or consumers. Public `XmlDefReadManifest`/`deepasset` hits are in the server-side reconstruction, not a retail parser decompilation. Child-resource trust remains unknown; no exploit is demonstrated. See `research/43-epix-retail-parser-trace-gap.md`.
