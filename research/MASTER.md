@@ -833,3 +833,8 @@ The retail reconstruction documents two different transports. Catalog browsing /
 Implication: the plain-HTTP catalog request is the DNS-relevant data path; purchase-history traffic is not equivalently controllable by DNS. A changed UI/catalog response is not code execution. Full report: `research/37-marketplace-two-network-paths.md`.
 
 Sources: https://github.com/lizardpeter/x360-decomp/blob/3951c8aba14899d648ce2f7a9c10e864d4d31ab3/services/live/marketplace.py ; https://github.com/lizardpeter/x360-decomp/blob/3951c8aba14899d648ce2f7a9c10e864d4d31ab3/docs/live-service.md ; https://github.com/JustGillin/omni360/blob/1bbed9eeb6f4e2b46c86b17a06f14ea697d9706a/tools/make_catalog_titles.py
+
+
+## 38. Retail Marketplace parser remains unanalyzed
+
+Targeted public-repository searches found the Marketplace wire format and server-side history emulator, but no published function-level decompilation or memory-safety analysis of the retail `Dash.MP.Core.xex` XML/feed parser. The Python service emulator is server-side and must not be mistaken for the console's client parser; Omni360 is an independent catalog client, not the stock dashboard. Thus the HTTP catalog is still a DNS-influenceable data-path lead, but parser vulnerability and code execution remain unproven. Full report: `research/38-retail-marketplace-parser-research-gap.md`.
