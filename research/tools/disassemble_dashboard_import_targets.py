@@ -15,6 +15,8 @@ TARGETS = {
     0x928F1F40: "ordinal_0x2C84",
     0x92908658: "ordinal_0x2CAE",
     0x9290D3F8: "ordinal_0x2CCF",
+    0x929084E8: "ordinal_0x2CAE_tail_target",
+    0x9293A5FC: "ordinal_0x2C84_log_helper",
 }
 
 def sha(data):
