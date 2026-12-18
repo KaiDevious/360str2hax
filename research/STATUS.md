@@ -1,0 +1,46 @@
+# Current research status
+
+**Last consolidated:** 2026-12-17
+
+## Target and constraints
+
+- Xbox 360 Slim Model 1439, Trinity.
+- Dashboard 17559.
+- DNS-only; no USB, game/save trigger, soldering, modchip, or local file-loading.
+- No confirmed DNS-only arbitrary code execution.
+
+## Best current lead: Marketplace client parser
+
+- Marketplace opens normally on the target console (user report).
+- 17559 uses `Dash.MP.Core.xex` for Marketplace and `Dash.MP.ContentExplorer.lex` for recommendation slots.
+- The reconstruction documents Atom/XML catalog feeds and a shared catalog/purchase-history query engine.
+- The available Python Marketplace implementation is server-side emulation, not the retail parser.
+- Individual listing descriptions/artwork have not yet been confirmed in the user's observation.
+- Next investigation: determine whether retail parser/decompilation artifacts expose the XML/Atom parsing implementation and exact transport/security behavior.
+
+## Confirmed network paths with trust boundaries
+
+- EPIX/LUAXZP can deliver dashboard Lua/XUI content, but retail signature checks are documented.
+- XAM can download system-online extensions, but the system-online manifest and module trust checks are documented.
+- DNS redirection alone does not defeat HTTPS validation, XSigner/RSA signatures, or Microsoft system-manifest signatures.
+
+## Other known exploit families
+
+- BadUpdate/ABadAvatar: real software entry paths, but documented chains require local files/storage and/or a game/save route.
+- IPTVHaxx: published 17559-relevant hypervisor exploit family, but demonstrated chain requires game/save and USB.
+- These are useful comparisons, not solutions under this project's constraints.
+
+## DNS test status
+
+- Harmless NextDNS rewrite responses have been verified for two test hostnames.
+- Ordinary public DNS resolution also worked.
+- The supplied console log batch did not show either test hostname.
+- Series X BedrockConnect DNS behavior is a separate-generation observation and does not establish Xbox 360 code execution.
+
+## Evidence threshold
+
+Do not call a lead an exploit until evidence shows:
+1. the stock 17559 console makes the relevant request;
+2. attacker-controlled response bytes reach the specific retail parser/loader;
+3. a concrete trust-boundary failure is reachable; and
+4. the result is more than a UI change or server-side emulator behavior.
