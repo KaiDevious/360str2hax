@@ -848,3 +848,8 @@ A second search confirmed the pinned retail MP.Core binary identity and the sepa
 ## 40. Bing/Search channel path
 
 Archived classic/2012 hub layouts show a BING channel dispatched to `channel://dash.search.lex/ShowIOTD`, with an `ImageURL` parameter pointing to `https://compass-ssl.xboxlive.com/...`. The 17559 `Dash.Search.lex` module is a separately delivered, manifest/hash-validated online extension (266,240-byte source; 290 PDATA functions; imports from dash, XAM, and kernel). DNS alone cannot replace that signed module or bypass TLS for the HTTPS image host. The exact retail request and parser behavior remain unconfirmed. Full report: `research/40-bing-search-channel-path.md`.
+
+
+## 41. EPIX manifest signature gate
+
+The documented retail 17559 dashboard requests `http://manifest.xboxlive.com/epix/en-US/dashhome.xml` roughly once per minute. Its Epix reader opens the file with signature-verification flags and calls `XamVerifyXSignerSignature` (XAM ordinal `0xB4A`); unsigned manifests are rejected and the dashboard falls back to `dashhome-offline.xml`. DNS redirection cannot forge the required Microsoft XSigner signature. Child assets may have separate validation paths, but their consumers and protections must be established individually. Full report: `research/41-epix-manifest-signature-gate.md`.
