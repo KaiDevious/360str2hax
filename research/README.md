@@ -10,6 +10,7 @@ This folder is the consolidated research archive for the **360str2hax** project.
 
 ## Latest focused reports
 
+- [59 — Dashboard export-table generation and ContentExplorer lookup gap](59-dashboard-export-and-contentexplorer-analysis-gap.md)
 - [58 — ContentExplorer dashboard-import resolution boundary](58-contentexplorer-dashboard-import-resolution-boundary.md)
 - [57 — Live Marketplace host dependency and XML API](57-marketplace-xb-live-host-and-xml-api.md)
 
