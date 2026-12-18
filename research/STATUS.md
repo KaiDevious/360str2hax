@@ -17,7 +17,8 @@
 
 - Corrected import-table location: `analysis/sop_dash_mp_contentexplorer_lex_17559/imports.tsv` in the pinned 17559 source.
 - ContentExplorer's three dashboard imports are ordinals `0x2C84`, `0x2CAE`, `0x2CCF`, with thunks `0x9B106300`, `0x9B1062E0`, `0x9B1062F0` respectively. It has 36 kernel imports and no direct XAM imports in the recorded table.
-- The three dashboard ordinals have not yet been resolved to export target names/addresses; the call sites using these thunks remain untraced.
+- ContentExplorer's three dashboard imports remain unresolved by name/address. The pinned analysis script shows how to map dashboard export ordinals, but the exact decoded dashboard image and a published dashboard export table are absent at the checked paths. The three target functions and ContentExplorer call sites remain untraced.
+- See [58 — ContentExplorer dashboard-import resolution boundary](58-contentexplorer-dashboard-import-resolution-boundary.md).
 - See [56 — ContentExplorer import thunks](56-contentexplorer-import-thunks.md).
 
 
