@@ -56,3 +56,8 @@ Caveat: independent client code is not the retail `Dash.MP.Core.xex` parser. No 
 ## Marketplace module-boundary finding (2026-12-17)
 
 The 17559 Marketplace core is identified as `Dash.MP.Core.xex`; recommendation slots use `Dash.MP.ContentExplorer.lex`. Available reconstruction artifacts include import tables and function counts, not a confirmed complete decompilation of the retail catalog parser. Missing system-online modules are fetched by SHA-1 according to a signed system-online manifest (`XMNP`/`xonm`, system key 0). Thus DNS redirection alone cannot substitute arbitrary executable module bytes. Keep the plain-HTTP catalog feed as the data-parser lead; do not conflate it with signed module delivery. Full report: `research/36-marketplace-module-boundary.md`.
+
+
+## Marketplace transport split (2026-12-17)
+
+Catalog FindGames is documented as a direct plain-HTTP request to `catalog.xboxlive.com` returning Atom XML. Purchase history is a separate `POST /xbos/history.asmx/Query` through secure gateway service port 9, so DNS does not expose its application payload in the same way. The reconstruction says both responses use the same feed/query engine, but the retail parser's full call graph remains unknown. Best DNS-relevant lead remains direct catalog browsing. Report: `research/37-marketplace-two-network-paths.md`.
