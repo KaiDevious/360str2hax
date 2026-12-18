@@ -878,3 +878,8 @@ The x360-decomp docs explicitly call `.lzp` resources Lua tile packages in histo
 ## 46. Current EPIX LZP presence check
 
 The pinned source describes the post-2024/current EPIX layout as the home plus two images, with no LZP mentioned. Explicit LZP tile-package references are attached to historical 2011/2012 preview/test layouts. The 2013 retail 2013 archive has 100 assets, but their extensions were not enumerated in the metadata checked, so LZP presence there remains unknown. No evidence yet that current retail 17559 downloads LZP. See `research/46-current-epix-lzp-presence-check.md`.
+
+
+## 47. LUAXZP signature and staging-mode gate
+
+Historical EPIX manifests explicitly tag `.lzp` resources as `LUAXZP` Lua/XUI tile packages. The 2024 reverse-engineering write-up says `XamVerifyXSignerSignature` verifies dashboard manifests and Lua scripts; Preview Tool's `XamSetStagingMode` enabled a staging/dev signature exception, but the author notes the dashboard no longer appeared to request that exception. This was a Preview Tool/staging-mode route, not a DNS-only retail route. Retail 17559's home manifest is independently confirmed to use XSigner verification. Exact child-LUAXZP retail call site remains untraced. See `research/47-luaxzp-signature-and-staging-gate.md`.
