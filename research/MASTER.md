@@ -843,3 +843,8 @@ Targeted public-repository searches found the Marketplace wire format and server
 ## 39. Marketplace module artifact check
 
 A second search confirmed the pinned retail MP.Core binary identity and the separate ContentExplorer role, but did not find the obvious MP.Core/ContentExplorer import-table files or a function-level parser analysis at the candidate paths. The aggregate XHTTP import census does not identify calls made by MP.Core. The available `FindGames` references remain server-side reconstruction or independent client code. The retail parser is still untraced. Full report: `research/39-marketplace-module-artifact-check.md`.
+
+
+## 40. Bing/Search channel path
+
+Archived classic/2012 hub layouts show a BING channel dispatched to `channel://dash.search.lex/ShowIOTD`, with an `ImageURL` parameter pointing to `https://compass-ssl.xboxlive.com/...`. The 17559 `Dash.Search.lex` module is a separately delivered, manifest/hash-validated online extension (266,240-byte source; 290 PDATA functions; imports from dash, XAM, and kernel). DNS alone cannot replace that signed module or bypass TLS for the HTTPS image host. The exact retail request and parser behavior remain unconfirmed. Full report: `research/40-bing-search-channel-path.md`.
