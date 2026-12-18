@@ -10,6 +10,8 @@ This folder is the consolidated research archive for the **360str2hax** project.
 
 ## Latest focused reports
 
+- [62 — Retail 17559 MP.Core import and string census](62-mp-core/mp-core-analysis.md)
+
 - [61 — ContentExplorer startup UI/resource imports](61-contentexplorer-startup-ui-imports.md)
 - [60 — Disassembly of the three resolved dashboard imports](60-dashboard-import-targets.md)
 - [59 — Dashboard export-table generation and ContentExplorer lookup gap](59-dashboard-export-and-contentexplorer-analysis-gap.md)
