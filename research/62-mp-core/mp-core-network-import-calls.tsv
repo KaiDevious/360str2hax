@@ -1,0 +1,12 @@
+library	ordinal	name	caller	call_site	thunk	dashboard_target
+xam.xex	09CE	XamBackgroundDownloadItemToContentData	9EC0BFF8	9EC0C05C	9EC482F8	
+xam.xex	09CE	XamBackgroundDownloadItemToContentData	9EC0C0C0	9EC0C108	9EC482F8	
+xam.xex	09CE	XamBackgroundDownloadItemToContentData	9EC0C790	9EC0C814	9EC482F8	
+xam.xex	0271	XamContentCreateInternal	9EC0C790	9EC0C854	9EC48378	
+xam.xex	025A	XamContentClose	9EC0C790	9EC0C86C	9EC48368	
+xam.xex	09CE	XamBackgroundDownloadItemToContentData	9EC14328	9EC14A44	9EC482F8	
+xam.xex	0276	XamContentResolveInternal	9EC14328	9EC14A88	9EC48538	
+xam.xex	0001	NetDll_WSAStartup	9EC24F60	9EC25000	9EC48C78	
+xam.xex	025A	XamContentClose	9EC2F9E8	9EC2FA24	9EC48368	
+xam.xex	0271	XamContentCreateInternal	9EC2FBB0	9EC2FC98	9EC48378	
+xam.xex	0272	XamContentSetThumbnailInternal	9EC2FBB0	9EC2FCE4	9EC49118	

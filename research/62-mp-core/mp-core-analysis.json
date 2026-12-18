@@ -1,0 +1,727 @@
+{
+  "target": "retail Xbox 360 dashboard 17559 Dash.MP.Core.xex",
+  "source_sha256": "b47f40d0e53fdb887b8a289c95e955fd81e2165354453a1becb129ec75829631",
+  "decoded_sha256": "3d94b453651177ed66a7e3a1dc9df1cffb7716c327333552f4583ba6566c4257",
+  "image_base": "0x9EBF0000",
+  "image_size": 716800,
+  "entry_point": "0x9EC00000",
+  "pdata_functions": 1174,
+  "imports_by_library": {
+    "dash.xex": 132,
+    "xam.xex": 100,
+    "xboxkrnl.exe": 80
+  },
+  "resolved_import_names": 100,
+  "direct_import_call_sites": 2549,
+  "network_named_import_call_sites": 11,
+  "matched_strings": 395,
+  "network_imports": [
+    {
+      "library": "xam.xex",
+      "ordinal": "09CE",
+      "name": "XamBackgroundDownloadItemToContentData",
+      "caller": "9EC0BFF8",
+      "call_site": "9EC0C05C",
+      "thunk": "9EC482F8",
+      "dashboard_target": ""
+    },
+    {
+      "library": "xam.xex",
+      "ordinal": "09CE",
+      "name": "XamBackgroundDownloadItemToContentData",
+      "caller": "9EC0C0C0",
+      "call_site": "9EC0C108",
+      "thunk": "9EC482F8",
+      "dashboard_target": ""
+    },
+    {
+      "library": "xam.xex",
+      "ordinal": "09CE",
+      "name": "XamBackgroundDownloadItemToContentData",
+      "caller": "9EC0C790",
+      "call_site": "9EC0C814",
+      "thunk": "9EC482F8",
+      "dashboard_target": ""
+    },
+    {
+      "library": "xam.xex",
+      "ordinal": "0271",
+      "name": "XamContentCreateInternal",
+      "caller": "9EC0C790",
+      "call_site": "9EC0C854",
+      "thunk": "9EC48378",
+      "dashboard_target": ""
+    },
+    {
+      "library": "xam.xex",
+      "ordinal": "025A",
+      "name": "XamContentClose",
+      "caller": "9EC0C790",
+      "call_site": "9EC0C86C",
+      "thunk": "9EC48368",
+      "dashboard_target": ""
+    },
+    {
+      "library": "xam.xex",
+      "ordinal": "09CE",
+      "name": "XamBackgroundDownloadItemToContentData",
+      "caller": "9EC14328",
+      "call_site": "9EC14A44",
+      "thunk": "9EC482F8",
+      "dashboard_target": ""
+    },
+    {
+      "library": "xam.xex",
+      "ordinal": "0276",
+      "name": "XamContentResolveInternal",
+      "caller": "9EC14328",
+      "call_site": "9EC14A88",
+      "thunk": "9EC48538",
+      "dashboard_target": ""
+    },
+    {
+      "library": "xam.xex",
+      "ordinal": "0001",
+      "name": "NetDll_WSAStartup",
+      "caller": "9EC24F60",
+      "call_site": "9EC25000",
+      "thunk": "9EC48C78",
+      "dashboard_target": ""
+    },
+    {
+      "library": "xam.xex",
+      "ordinal": "025A",
+      "name": "XamContentClose",
+      "caller": "9EC2F9E8",
+      "call_site": "9EC2FA24",
+      "thunk": "9EC48368",
+      "dashboard_target": ""
+    },
+    {
+      "library": "xam.xex",
+      "ordinal": "0271",
+      "name": "XamContentCreateInternal",
+      "caller": "9EC2FBB0",
+      "call_site": "9EC2FC98",
+      "thunk": "9EC48378",
+      "dashboard_target": ""
+    },
+    {
+      "library": "xam.xex",
+      "ordinal": "0272",
+      "name": "XamContentSetThumbnailInternal",
+      "caller": "9EC2FBB0",
+      "call_site": "9EC2FCE4",
+      "thunk": "9EC49118",
+      "dashboard_target": ""
+    }
+  ],
+  "matched_strings_preview": [
+    {
+      "address": "0x9EBF0B20",
+      "encoding": "ascii",
+      "string": "e:\\bt\\16d5f6\\core\\private\\flash\\marketplace\\dash\\src\\main\\main.cpp"
+    },
+    {
+      "address": "0x9EBF0B84",
+      "encoding": "ascii",
+      "string": "Xbox.Marketplace.Cache"
+    },
+    {
+      "address": "0x9EBF0B9C",
+      "encoding": "ascii",
+      "string": "Xbox.Marketplace"
+    },
+    {
+      "address": "0x9EBF1570",
+      "encoding": "ascii",
+      "string": "ModernMarketplacePurchaseResult"
+    },
+    {
+      "address": "0x9EBF15B8",
+      "encoding": "ascii",
+      "string": "MissingCreditCardOffer"
+    },
+    {
+      "address": "0x9EBF15F8",
+      "encoding": "ascii",
+      "string": "RecordGoldUpsellOffersExperimentResults"
+    },
+    {
+      "address": "0x9EBF1650",
+      "encoding": "ascii",
+      "string": "RecordPageView"
+    },
+    {
+      "address": "0x9EBF16A4",
+      "encoding": "ascii",
+      "string": "QueryResult"
+    },
+    {
+      "address": "0x9EBF1740",
+      "encoding": "ascii",
+      "string": "MPQUERY"
+    },
+    {
+      "address": "0x9EBF1754",
+      "encoding": "ascii",
+      "string": "MPPAGEVIEW"
+    },
+    {
+      "address": "0x9EBF1980",
+      "encoding": "ascii",
+      "string": "Marketplace"
+    },
+    {
+      "address": "0x9EBF19D8",
+      "encoding": "ascii",
+      "string": "e:\\bt\\16d5f6\\core\\private\\flash\\marketplace\\shared\\src\\lib\\mpetx.cpp"
+    },
+    {
+      "address": "0x9EBF1A34",
+      "encoding": "ascii",
+      "string": "EffectiveTitleId"
+    },
+    {
+      "address": "0x9EBF1A48",
+      "encoding": "ascii",
+      "string": "LegacyOfferId"
+    },
+    {
+      "address": "0x9EBF1A90",
+      "encoding": "ascii",
+      "string": "OfferGuid"
+    },
+    {
+      "address": "0x9EBF1A9C",
+      "encoding": "ascii",
+      "string": "OfferId"
+    },
+    {
+      "address": "0x9EBF1AC8",
+      "encoding": "ascii",
+      "string": "PageName"
+    },
+    {
+      "address": "0x9EBF1BF0",
+      "encoding": "ascii",
+      "string": "HttpGet"
+    },
+    {
+      "address": "0x9EBF1BF8",
+      "encoding": "ascii",
+      "string": "HttpDelete"
+    },
+    {
+      "address": "0x9EBF1C04",
+      "encoding": "ascii",
+      "string": "HttpPost"
+    },
+    {
+      "address": "0x9EBF1C10",
+      "encoding": "ascii",
+      "string": "HttpPut"
+    },
+    {
+      "address": "0x9EBF1C88",
+      "encoding": "ascii",
+      "string": "{\"sessionRef\": null,\"feedbackType\":\"UserContentActivityFeed\",\"textReason\": \"{1}\",\"voiceReasonId\": null,\"evidenceId\": \"{2}\"}"
+    },
+    {
+      "address": "0x9EBF1DC0",
+      "encoding": "ascii",
+      "string": "{1}/users/xuid({2})/feedback"
+    },
+    {
+      "address": "0x9EBF1DF0",
+      "encoding": "ascii",
+      "string": "https://{2}"
+    },
+    {
+      "address": "0x9EBF25D0",
+      "encoding": "ascii",
+      "string": "/activity/people/people/feed"
+    },
+    {
+      "address": "0x9EBF2648",
+      "encoding": "ascii",
+      "string": "/xbos/SubscriptionOfferEnumerate.asmx/Enumerate"
+    },
+    {
+      "address": "0x9EBF2678",
+      "encoding": "ascii",
+      "string": "/xbos/history.asmx/Query"
+    },
+    {
+      "address": "0x9EBF26CC",
+      "encoding": "ascii",
+      "string": "/marketplacecatalog/v1/product"
+    },
+    {
+      "address": "0x9EBF26EC",
+      "encoding": "ascii",
+      "string": "/Catalog/Catalog.asmx/Query"
+    },
+    {
+      "address": "0x9EBF2718",
+      "encoding": "ascii",
+      "string": "ActivityFeed"
+    },
+    {
+      "address": "0x9EBF2784",
+      "encoding": "ascii",
+      "string": "SubscriptionOfferEnumerate"
+    },
+    {
+      "address": "0x9EBF27E8",
+      "encoding": "ascii",
+      "string": "FindGameOffers"
+    },
+    {
+      "address": "0x9EBF27F8",
+      "encoding": "ascii",
+      "string": "FindGames"
+    },
+    {
+      "address": "0x9EBF2824",
+      "encoding": "ascii",
+      "string": "QueryTargetPaths"
+    },
+    {
+      "address": "0x9EBF2838",
+      "encoding": "ascii",
+      "string": "QueryTargets"
+    },
+    {
+      "address": "0x9EBF28C0",
+      "encoding": "ascii",
+      "string": "ActivityActionToQueryType"
+    },
+    {
+      "address": "0x9EBF291C",
+      "encoding": "ascii",
+      "string": "ActivityActionHttpVerb"
+    },
+    {
+      "address": "0x9EBF2A10",
+      "encoding": "ascii",
+      "string": "e:\\bt\\16d5f6\\core\\private\\flash\\marketplace\\shared\\src\\lib\\luauser.cpp"
+    },
+    {
+      "address": "0x9EBF31F8",
+      "encoding": "ascii",
+      "string": "PreviewProductPurchase"
+    },
+    {
+      "address": "0x9EBF328C",
+      "encoding": "ascii",
+      "string": "OfferPrice"
+    },
+    {
+      "address": "0x9EBF3298",
+      "encoding": "ascii",
+      "string": "PreviewProductPurchase failed"
+    },
+    {
+      "address": "0x9EBF32F0",
+      "encoding": "ascii",
+      "string": "e:\\bt\\16d5f6\\core\\private\\flash\\marketplace\\shared\\src\\lib\\luapreviewpurchase.cpp"
+    },
+    {
+      "address": "0x9EBF3344",
+      "encoding": "ascii",
+      "string": "_XOfferingPreviewProductPurchase error"
+    },
+    {
+      "address": "0x9EBF339C",
+      "encoding": "ascii",
+      "string": "OfferMediaType"
+    },
+    {
+      "address": "0x9EBF340C",
+      "encoding": "ascii",
+      "string": "IsUnratedContentAllowed"
+    },
+    {
+      "address": "0x9EBF3498",
+      "encoding": "ascii",
+      "string": "e:\\bt\\16d5f6\\core\\private\\flash\\marketplace\\shared\\src\\lib\\luaparentalcontrols.cpp"
+    },
+    {
+      "address": "0x9EBF3554",
+      "encoding": "ascii",
+      "string": "GetGamertagChangeOffer"
+    },
+    {
+      "address": "0x9EBF356C",
+      "encoding": "ascii",
+      "string": "Xbox.Marketplace.Legacy"
+    },
+    {
+      "address": "0x9EBF3588",
+      "encoding": "ascii",
+      "string": "e:\\bt\\16d5f6\\core\\private\\flash\\marketplace\\shared\\src\\lib\\luagamertag.cpp"
+    },
+    {
+      "address": "0x9EBF35D4",
+      "encoding": "ascii",
+      "string": "GetGamertagChangeOffer Failed!"
+    },
+    {
+      "address": "0x9EBF3650",
+      "encoding": "ascii",
+      "string": "_XOfferingContentEnumerate error"
+    },
+    {
+      "address": "0x9EBF3674",
+      "encoding": "ascii",
+      "string": "_XOfferingPurchaseGamertagEx_Schema_7_5 error"
+    },
+    {
+      "address": "0x9EBF3778",
+      "encoding": "ascii",
+      "string": "e:\\bt\\16d5f6\\core\\private\\flash\\marketplace\\shared\\src\\lib\\termsofuse.cpp"
+    },
+    {
+      "address": "0x9EBF381C",
+      "encoding": "ascii",
+      "string": "GetContentCategories"
+    },
+    {
+      "address": "0x9EBF3854",
+      "encoding": "ascii",
+      "string": "Content"
+    },
+    {
+      "address": "0x9EBF3874",
+      "encoding": "ascii",
+      "string": "PurchaseOffer"
+    },
+    {
+      "address": "0x9EBF3884",
+      "encoding": "ascii",
+      "string": "GetPointsOffer"
+    },
+    {
+      "address": "0x9EBF3894",
+      "encoding": "ascii",
+      "string": "GetPointsOffers"
+    },
+    {
+      "address": "0x9EBF38CC",
+      "encoding": "ascii",
+      "string": "Title"
+    },
+    {
+      "address": "0x9EBF38D8",
+      "encoding": "ascii",
+      "string": "e:\\bt\\16d5f6\\core\\private\\flash\\marketplace\\shared\\src\\lib\\lualegacypurchase.cpp"
+    },
+    {
+      "address": "0x9EBF392C",
+      "encoding": "ascii",
+      "string": "GetPointsOffer Failed!"
+    },
+    {
+      "address": "0x9EBF3950",
+      "encoding": "ascii",
+      "string": "GetPointsOffers Failed!"
+    },
+    {
+      "address": "0x9EBF3968",
+      "encoding": "ascii",
+      "string": "PurchaseOffer Failed!"
+    },
+    {
+      "address": "0x9EBF3980",
+      "encoding": "ascii",
+      "string": "_XOfferingPurchase failed"
+    },
+    {
+      "address": "0x9EBF39CC",
+      "encoding": "ascii",
+      "string": "The starting index for GetPointsOffers must be 1 or greater"
+    },
+    {
+      "address": "0x9EBF3A08",
+      "encoding": "ascii",
+      "string": "Xbox.Object.Marketplace.Subscriptions"
+    },
+    {
+      "address": "0x9EBF3A30",
+      "encoding": "ascii",
+      "string": "Xbox.Marketplace.Subscriptions"
+    },
+    {
+      "address": "0x9EBF3A50",
+      "encoding": "ascii",
+      "string": "Xbox.Object.Marketplace.UserSubscriptionDetails"
+    },
+    {
+      "address": "0x9EBF3A80",
+      "encoding": "ascii",
+      "string": "Xbox.Marketplace.UserSubscriptionDetails"
+    },
+    {
+      "address": "0x9EBF3AAC",
+      "encoding": "ascii",
+      "string": "Xbox.Object.Marketplace.SubscriptionDetails"
+    },
+    {
+      "address": "0x9EBF3AD8",
+      "encoding": "ascii",
+      "string": "Xbox.Marketplace.SubscriptionDetails"
+    },
+    {
+      "address": "0x9EBF3B00",
+      "encoding": "ascii",
+      "string": "Xbox.Object.Marketplace.PostalCodes"
+    },
+    {
+      "address": "0x9EBF3B24",
+      "encoding": "ascii",
+      "string": "Xbox.Marketplace.PostalCodes"
+    },
+    {
+      "address": "0x9EBF3B48",
+      "encoding": "ascii",
+      "string": "e:\\bt\\16d5f6\\core\\private\\flash\\marketplace\\shared\\src\\lib\\xonlineadapter.h"
+    },
+    {
+      "address": "0x9EBF3D14",
+      "encoding": "ascii",
+      "string": "ResponseFlags"
+    },
+    {
+      "address": "0x9EBF3D24",
+      "encoding": "ascii",
+      "string": "RelatedOfferId"
+    },
+    {
+      "address": "0x9EBF3D78",
+      "encoding": "ascii",
+      "string": "TitleName"
+    },
+    {
+      "address": "0x9EBF3D84",
+      "encoding": "ascii",
+      "string": "TitleCategories"
+    },
+    {
+      "address": "0x9EBF3D94",
+      "encoding": "ascii",
+      "string": "TitleId"
+    },
+    {
+      "address": "0x9EBF3DC4",
+      "encoding": "ascii",
+      "string": "OfferType"
+    },
+    {
+      "address": "0x9EBF3DD0",
+      "encoding": "ascii",
+      "string": "OfferName"
+    },
+    {
+      "address": "0x9EBF3DDC",
+      "encoding": "ascii",
+      "string": "_XOfferingSubscriptionEnumerate"
+    },
+    {
+      "address": "0x9EBF3FBC",
+      "encoding": "ascii",
+      "string": "OfferingDetails"
+    },
+    {
+      "address": "0x9EBF4058",
+      "encoding": "ascii",
+      "string": "RenewalOfferDetails"
+    },
+    {
+      "address": "0x9EBF406C",
+      "encoding": "ascii",
+      "string": "CurrentOfferDetails"
+    },
+    {
+      "address": "0x9EBF4080",
+      "encoding": "ascii",
+      "string": "RenewalOfferId"
+    },
+    {
+      "address": "0x9EBF4090",
+      "encoding": "ascii",
+      "string": "RenewalOfferStatus"
+    },
+    {
+      "address": "0x9EBF4120",
+      "encoding": "ascii",
+      "string": "CurrentOfferStatus"
+    },
+    {
+      "address": "0x9EBF4174",
+      "encoding": "ascii",
+      "string": "_XOfferingSubscriptionDetails"
+    },
+    {
+      "address": "0x9EBF41D8",
+      "encoding": "ascii",
+      "string": "GetResponse"
+    },
+    {
+      "address": "0x9EBF41E4",
+      "encoding": "ascii",
+      "string": "IsTitlePlayed"
+    },
+    {
+      "address": "0x9EBF4228",
+      "encoding": "ascii",
+      "string": "e:\\bt\\16d5f6\\core\\private\\flash\\marketplace\\shared\\src\\lib\\achievements.cpp"
+    },
+    {
+      "address": "0x9EBF42C0",
+      "encoding": "ascii",
+      "string": "IsContentPlayable"
+    },
+    {
+      "address": "0x9EBF42D4",
+      "encoding": "ascii",
+      "string": "GetXContentInfo"
+    },
+    {
+      "address": "0x9EBF4344",
+      "encoding": "ascii",
+      "string": "IsDownloaderInSingleItemMode"
+    },
+    {
+      "address": "0x9EBF4364",
+      "encoding": "ascii",
+      "string": "DownloadSingleItem"
+    },
+    {
+      "address": "0x9EBF4548",
+      "encoding": "ascii",
+      "string": "Xbox.Marketplace.Downloader"
+    },
+    {
+      "address": "0x9EBF4568",
+      "encoding": "ascii",
+      "string": "e:\\bt\\16d5f6\\core\\private\\flash\\marketplace\\shared\\src\\lib\\backgrounddownloader.cpp"
+    },
+    {
+      "address": "0x9EBF4610",
+      "encoding": "ascii",
+      "string": "Unable to convert download item to content data"
+    },
+    {
+      "address": "0x9EBF4640",
+      "encoding": "ascii",
+      "string": "Unable to cache mapping information for Legacy Offer ID"
+    },
+    {
+      "address": "0x9EBF469C",
+      "encoding": "ascii",
+      "string": "GuideMarketplaceTest"
+    },
+    {
+      "address": "0x9EBF4804",
+      "encoding": "ascii",
+      "string": "CatalogPriceToNumber"
+    },
+    {
+      "address": "0x9EBF4870",
+      "encoding": "ascii",
+      "string": "e:\\bt\\16d5f6\\core\\private\\flash\\marketplace\\shared\\src\\lib\\luapurchase.cpp"
+    },
+    {
+      "address": "0x9EBF4950",
+      "encoding": "ascii",
+      "string": "offerId"
+    },
+    {
+      "address": "0x9EBF4958",
+      "encoding": "ascii",
+      "string": "expected table of offers"
+    },
+    {
+      "address": "0x9EBF4B54",
+      "encoding": "ascii",
+      "string": "NormalizeTitleId"
+    },
+    {
+      "address": "0x9EBF4B7C",
+      "encoding": "ascii",
+      "string": "CheckTitleIdPublisher"
+    },
+    {
+      "address": "0x9EBF4B94",
+      "encoding": "ascii",
+      "string": "AreTitleIdsEqual"
+    },
+    {
+      "address": "0x9EBF4BBC",
+      "encoding": "ascii",
+      "string": "GetMarketplaceCounts"
+    },
+    {
+      "address": "0x9EBF4C54",
+      "encoding": "ascii",
+      "string": "GetCurrentTitleId"
+    },
+    {
+      "address": "0x9EBF4C68",
+      "encoding": "ascii",
+      "string": "GetXStorageDownloader"
+    },
+    {
+      "address": "0x9EBF4CD8",
+      "encoding": "ascii",
+      "string": "GetLegacyOfferIdFromGuid"
+    },
+    {
+      "address": "0x9EBF4CF4",
+      "encoding": "ascii",
+      "string": "GetFusionTitleId"
+    },
+    {
+      "address": "0x9EBF4D08",
+      "encoding": "ascii",
+      "string": "GetOfferGuid"
+    },
+    {
+      "address": "0x9EBF4D18",
+      "encoding": "ascii",
+      "string": "GetMarketplaceRequestFlagsStringArray"
+    },
+    {
+      "address": "0x9EBF4E10",
+      "encoding": "ascii",
+      "string": "e:\\bt\\16d5f6\\core\\private\\flash\\marketplace\\shared\\src\\lib\\mpsharedutils.cpp"
+    },
+    {
+      "address": "0x9EBF4FF0",
+      "encoding": "ascii",
+      "string": "TotalOffers"
+    },
+    {
+      "address": "0x9EBF4FFC",
+      "encoding": "ascii",
+      "string": "NewOffers"
+    },
+    {
+      "address": "0x9EBF5008",
+      "encoding": "ascii",
+      "string": "GetMarketplaceCounts failed!"
+    },
+    {
+      "address": "0x9EBF5028",
+      "encoding": "ascii",
+      "string": "XContentGetMarketplaceCountsEx API failed."
+    }
+  ],
+  "limits": [
+    "Direct call scan covers PPC branch-and-link calls to import thunks inside PDATA functions; indirect calls and runtime-resolved dispatch are not covered.",
+    "XAM and xboxkrnl names come from pinned Xenia export tables; dashboard imports are mapped to addresses but remain unnamed.",
+    "String hits are static data only and do not prove that a string is used in the live Marketplace request path.",
+    "No retail console requests or responses are modified or tested."
+  ]
+}

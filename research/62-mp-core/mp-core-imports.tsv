@@ -1,0 +1,313 @@
+library	ordinal	name	dashboard_target	value_slots	thunk_slots
+dash.xex	2714	dashboard_export	0x92748AF0	0x9EBF0458	0x9EC49208
+dash.xex	2715	dashboard_export	0x92748AC8	0x9EBF0468	0x9EC49248
+dash.xex	2716	dashboard_export	0x927487C0	0x9EBF0464	0x9EC49238
+dash.xex	2717	dashboard_export	0x92748CB8	0x9EBF0428	0x9EC49258
+dash.xex	2718	dashboard_export	0x92748C88	0x9EBF0460	0x9EC49228
+dash.xex	2731	dashboard_export	0x921D3078	0x9EBF0438	0x9EC49188
+dash.xex	2733	dashboard_export	0x921D3318	0x9EBF0410	0x9EC492B8
+dash.xex	2734	dashboard_export	0x921CDFE8	0x9EBF0430	0x9EC49168
+dash.xex	2743	dashboard_export	0x921E4180	0x9EBF0404	0x9EC49148
+dash.xex	2745	dashboard_export	0x921E0398	0x9EBF060C	0x9EC49138
+dash.xex	2794	dashboard_export	0x92748CE8	0x9EBF0450	0x9EC491E8
+dash.xex	2798	dashboard_export	0x928F1A68	0x9EBF045C	0x9EC49218
+dash.xex	27AD	dashboard_export	0x921DEC20	0x9EBF0448	0x9EC491C8
+dash.xex	27AE	dashboard_export	0x921DECB8	0x9EBF043C	0x9EC49198
+dash.xex	27C0	dashboard_export	0x921DF700	0x9EBF0444	0x9EC491B8
+dash.xex	27C1	dashboard_export	0x921DF760	0x9EBF0440	0x9EC491A8
+dash.xex	27F2	dashboard_export	0x921E8FB8	0x9EBF0434	0x9EC49178
+dash.xex	27F7	dashboard_export	0x921E8E68	0x9EBF044C	0x9EC491D8
+dash.xex	285E	dashboard_export	0x928F4E10	0x9EBF04BC	0x9EC48A78
+dash.xex	28D5	dashboard_export	0x921E03E8	0x9EBF042C	0x9EC49158
+dash.xex	28EF	dashboard_export	0x92201290	0x9EBF04C8	0x9EC48A48
+dash.xex	28F4	dashboard_export	0x922005E0	0x9EBF04CC	0x9EC48A38
+dash.xex	2935	dashboard_export	0x9226A120	0x9EBF0400	0x9EC49318
+dash.xex	2978	dashboard_export	0x921885E8	0x9EBF04AC	0x9EC48AB8
+dash.xex	297A	dashboard_export	0x921819C8	0x9EBF04B0	0x9EC48AA8
+dash.xex	29A7	dashboard_export	0x92187BC0	0x9EBF0408	0x9EC492D8
+dash.xex	29A9	dashboard_export	0x921872C8	0x9EBF0418	0x9EC49298
+dash.xex	2AB2	dashboard_export	0x9225C158	0x9EBF05FC	0x9EC48898
+dash.xex	2ADA	dashboard_export	0x927BDE88	0x9EBF0424	0x9EC49268
+dash.xex	2ADB	dashboard_export	0x927BDE98	0x9EBF041C	0x9EC49288
+dash.xex	2BF8	dashboard_export	0x928E1770	0x9EBF05E4	0x9EC48838
+dash.xex	2BFC	dashboard_export	0x928E1BB8	0x9EBF05F8	0x9EC48888
+dash.xex	2BFD	dashboard_export	0x928E19E0	0x9EBF05BC	0x9EC48798
+dash.xex	2BFE	dashboard_export	0x928E1AD0	0x9EBF0520	0x9EC488E8
+dash.xex	2C01	dashboard_export	0x928E1940	0x9EBF0484	0x9EC48B58
+dash.xex	2C03	dashboard_export	0x928E0EC8	0x9EBF04A4	0x9EC48AD8
+dash.xex	2C07	dashboard_export	0x928E0F48	0x9EBF05E0	0x9EC48828
+dash.xex	2C09	dashboard_export	0x928E1A28	0x9EBF0580	0x9EC486A8
+dash.xex	2C0A	dashboard_export	0x928E1B58	0x9EBF04EC	0x9EC489B8
+dash.xex	2C12	dashboard_export	0x928E05D8	0x9EBF0528	0x9EC48548
+dash.xex	2C16	dashboard_export	0x928E00B0	0x9EBF0594	0x9EC486F8
+dash.xex	2C1D	dashboard_export	0x928DFF78	0x9EBF0530	0x9EC48568
+dash.xex	2C23	dashboard_export	0x928DF338	0x9EBF057C	0x9EC48698
+dash.xex	2C27	dashboard_export	0x928DF688	0x9EBF04C0	0x9EC48A68
+dash.xex	2C28	dashboard_export	0x928DF6D0	0x9EBF0578	0x9EC48688
+dash.xex	2C29	dashboard_export	0x928DF720	0x9EBF05EC	0x9EC48858
+dash.xex	2C2D	dashboard_export	0x928E0BA0	0x9EBF05B4	0x9EC48778
+dash.xex	2C2F	dashboard_export	0x928DFA38	0x9EBF05E8	0x9EC48848
+dash.xex	2C31	dashboard_export	0x928DFEB8	0x9EBF05C4	0x9EC487B8
+dash.xex	2C32	dashboard_export	0x928DFDE0	0x9EBF04FC	0x9EC48978
+dash.xex	2C34	dashboard_export	0x928DFC40	0x9EBF0600	0x9EC488A8
+dash.xex	2C36	dashboard_export	0x928DFC70	0x9EBF05F4	0x9EC48878
+dash.xex	2C37	dashboard_export	0x928DFC00	0x9EBF046C	0x9EC48BB8
+dash.xex	2C38	dashboard_export	0x928DFC20	0x9EBF05C0	0x9EC487A8
+dash.xex	2C39	dashboard_export	0x928DFCD8	0x9EBF05B8	0x9EC48788
+dash.xex	2C3F	dashboard_export	0x928E0058	0x9EBF04E0	0x9EC489E8
+dash.xex	2C41	dashboard_export	0x928E03A0	0x9EBF05C8	0x9EC487C8
+dash.xex	2C42	dashboard_export	0x928DF3B0	0x9EBF04A8	0x9EC48AC8
+dash.xex	2C43	dashboard_export	0x928DF480	0x9EBF0470	0x9EC48BA8
+dash.xex	2C47	dashboard_export	0x928E0280	0x9EBF05F0	0x9EC48868
+dash.xex	2C49	dashboard_export	0x928E0428	0x9EBF05DC	0x9EC48818
+dash.xex	2C4B	dashboard_export	0x928DF350	0x9EBF054C	0x9EC485D8
+dash.xex	2C4E	dashboard_export	0x928DF948	0x9EBF0524	0x9EC488D8
+dash.xex	2C51	dashboard_export	0x928DF998	0x9EBF0574	0x9EC48678
+dash.xex	2C52	dashboard_export	0x928DF8A8	0x9EBF056C	0x9EC48658
+dash.xex	2C55	dashboard_export	0x928DFB10	0x9EBF05A0	0x9EC48728
+dash.xex	2C56	dashboard_export	0x928DF5D8	0x9EBF052C	0x9EC48558
+dash.xex	2C64	dashboard_export	0x928F5DE8	0x9EBF0544	0x9EC485B8
+dash.xex	2C65	dashboard_export	0x928F5988	0x9EBF0478	0x9EC48B88
+dash.xex	2C66	dashboard_export	0x928F6BE8	0x9EBF0510	0x9EC48928
+dash.xex	2C69	dashboard_export	0x928F1358	0x9EBF0454	0x9EC491F8
+dash.xex	2C6A	dashboard_export	0x928F3BF8	0x9EBF05A8	0x9EC48748
+dash.xex	2C6B	dashboard_export	0x928F1DC8	0x9EBF04E8	0x9EC489C8
+dash.xex	2C6C	dashboard_export	0x928F1D08	0x9EBF04E4	0x9EC489D8
+dash.xex	2C6D	dashboard_export	0x928F1E80	0x9EBF0604	0x9EC488B8
+dash.xex	2C6F	dashboard_export	0x928F2160	0x9EBF0568	0x9EC48648
+dash.xex	2C71	dashboard_export	0x928F31D0	0x9EBF05D8	0x9EC48808
+dash.xex	2C73	dashboard_export	0x928F2BD8	0x9EBF040C	0x9EC492C8
+dash.xex	2C74	dashboard_export	0x928F1C18	0x9EBF048C	0x9EC48B38
+dash.xex	2C75	dashboard_export	0x928F1C90	0x9EBF0490	0x9EC48B28
+dash.xex	2C76	dashboard_export	0x928F1CA0	0x9EBF0504	0x9EC48958
+dash.xex	2C7A	dashboard_export	0x928F3AD0	0x9EBF04DC	0x9EC489F8
+dash.xex	2C7B	dashboard_export	0x928F3A20	0x9EBF0560	0x9EC48628
+dash.xex	2C7D	dashboard_export	0x928F1FC0	0x9EBF05CC	0x9EC487D8
+dash.xex	2C7E	dashboard_export	0x928F13A0	0x9EBF0514	0x9EC48918
+dash.xex	2C80	dashboard_export	0x928F1988	0x9EBF0548	0x9EC485C8
+dash.xex	2C81	dashboard_export	0x928F1C80	0x9EBF04A0	0x9EC48AE8
+dash.xex	2C84	dashboard_export	0x928F1F40	0x9EBF053C	0x9EC48598
+dash.xex	2C86	dashboard_export	0x928F2660	0x9EBF049C	0x9EC48AF8
+dash.xex	2C87	dashboard_export	0x928F2618	0x9EBF050C	0x9EC48938
+dash.xex	2C88	dashboard_export	0x928F3E88	0x9EBF0564	0x9EC48638
+dash.xex	2C8B	dashboard_export	0x928F3E20	0x9EBF0570	0x9EC48668
+dash.xex	2C8C	dashboard_export	0x928F2590	0x9EBF0508	0x9EC48948
+dash.xex	2C8F	dashboard_export	0x928F5108	0x9EBF05B0	0x9EC48768
+dash.xex	2C90	dashboard_export	0x928F4E60	0x9EBF0598	0x9EC48708
+dash.xex	2C91	dashboard_export	0x92933688	0x9EBF059C	0x9EC48718
+dash.xex	2C92	dashboard_export	0x928F4E80	0x9EBF05AC	0x9EC48758
+dash.xex	2C93	dashboard_export	0x928F4DD8	0x9EBF05A4	0x9EC48738
+dash.xex	2C9C	dashboard_export	0x92908748	0x9EBF0420	0x9EC49278
+dash.xex	2C9D	dashboard_export	0x92908D08	0x9EBF0414	0x9EC492A8
+dash.xex	2C9E	dashboard_export	0x92908B40	0x9EBF0540	0x9EC485A8
+dash.xex	2C9F	dashboard_export	0x92908A28	0x9EBF04C4	0x9EC48A58
+dash.xex	2CA9	dashboard_export	0x928F42B8	0x9EBF051C	0x9EC488F8
+dash.xex	2CAA	dashboard_export	0x928F4170	0x9EBF0518	0x9EC48908
+dash.xex	2CAE	dashboard_export	0x92908658	0x9EBF0534	0x9EC48578
+dash.xex	2CC2	dashboard_export	0x92904B58	0x9EBF0488	0x9EC48B48
+dash.xex	2CC4	dashboard_export	0x92904CA0	0x9EBF0494	0x9EC48B18
+dash.xex	2CC6	dashboard_export	0x92904E90	0x9EBF0480	0x9EC48B68
+dash.xex	2CC7	dashboard_export	0x9292CE68	0x9EBF055C	0x9EC48618
+dash.xex	2CC8	dashboard_export	0x9292CDA0	0x9EBF04D4	0x9EC48A18
+dash.xex	2CCC	dashboard_export	0x928F22B0	0x9EBF05D0	0x9EC487E8
+dash.xex	2CCD	dashboard_export	0x928F3E90	0x9EBF0608	0x9EC488C8
+dash.xex	2CCF	dashboard_export	0x9290D3F8	0x9EBF0538	0x9EC48588
+dash.xex	2CD0	dashboard_export	0x928F8518	0x9EBF04F8	0x9EC48988
+dash.xex	2CD2	dashboard_export	0x928FE8F8	0x9EBF04F4	0x9EC48998
+dash.xex	2CD3	dashboard_export	0x928FE878	0x9EBF047C	0x9EC48B78
+dash.xex	2CD4	dashboard_export	0x928FE9B0	0x9EBF05D4	0x9EC487F8
+dash.xex	2CD5	dashboard_export	0x928FE930	0x9EBF04D0	0x9EC48A28
+dash.xex	2CD9	dashboard_export	0x928F1470	0x9EBF0500	0x9EC48968
+dash.xex	2CDA	dashboard_export	0x928F14B8	0x9EBF04B4	0x9EC48A98
+dash.xex	2CDB	dashboard_export	0x928FEA48	0x9EBF04F0	0x9EC489A8
+dash.xex	2CE0	dashboard_export	0x928F1B30	0x9EBF04D8	0x9EC48A08
+dash.xex	2CE1	dashboard_export	0x928F3B30	0x9EBF04B8	0x9EC48A88
+dash.xex	2CE3	dashboard_export	0x928FF580	0x9EBF0584	0x9EC486B8
+dash.xex	2CE5	dashboard_export	0x928FF028	0x9EBF0588	0x9EC486C8
+dash.xex	2CE6	dashboard_export	0x928FF0F0	0x9EBF0590	0x9EC486E8
+dash.xex	2CE7	dashboard_export	0x928FF330	0x9EBF058C	0x9EC486D8
+dash.xex	2CE8	dashboard_export	0x92934368	0x9EBF0550	0x9EC485E8
+dash.xex	2CE9	dashboard_export	0x92934000	0x9EBF0558	0x9EC48608
+dash.xex	2CEA	dashboard_export	0x928F2FD0	0x9EBF0554	0x9EC485F8
+dash.xex	2D56	dashboard_export	0x928F15A0	0x9EBF0498	0x9EC48B08
+dash.xex	2DD4	dashboard_export	0x928F13E0	0x9EBF0474	0x9EC48B98
+xam.xex	0001	NetDll_WSAStartup		0x9EBF06FC	0x9EC48C78
+xam.xex	0002	NetDll_WSACleanup		0x9EBF0700	0x9EC48C88
+xam.xex	0135	XNetLogonGetMachineID		0x9EBF0638	0x9EC484A8
+xam.xex	0136	XNetLogonGetTitleID		0x9EBF06E0	0x9EC48C08
+xam.xex	013C	XNetLogonClearTicketCaches		0x9EBF0764	0x9EC48118
+xam.xex	01A5	XamLoaderLaunchTitleEx		0x9EBF0654	0x9EC48438
+xam.xex	01A6	XamLoaderSetLaunchData		0x9EBF0650	0x9EC48448
+xam.xex	01C9	XamGetDefaultImage		0x9EBF078C	0x9EC49128
+xam.xex	01CC	XamSetDashContext		0x9EBF0798	0x9EC490F8
+xam.xex	01CD	XamGetDashContext		0x9EBF079C	0x9EC490E8
+xam.xex	01CF	XamGetCurrentTitleId		0x9EBF077C	0x9EC480B8
+xam.xex	01E8	XamFormatDateString		0x9EBF0644	0x9EC48478
+xam.xex	01EA	XamAlloc		0x9EBF06D8	0x9EC48BE8
+xam.xex	01EB	XamAllocEx		0x9EBF06EC	0x9EC48C38
+xam.xex	01EC	XamFree		0x9EBF06D0	0x9EC48BC8
+xam.xex	01F4	XMsgInProcessCall		0x9EBF06DC	0x9EC48BF8
+xam.xex	01F7	XMsgStartIORequest		0x9EBF06D4	0x9EC48BD8
+xam.xex	01F8	XMsgCancelIORequest		0x9EBF074C	0x9EC48178
+xam.xex	01FB	XamGetOverlappedResult		0x9EBF0748	0x9EC48188
+xam.xex	020A	XamUserGetXUID		0x9EBF0784	0x9EC48098
+xam.xex	020B	XamUserLogon		0x9EBF0750	0x9EC48168
+xam.xex	020F	XamLookupCommonStringByIndex		0x9EBF066C	0x9EC483D8
+xam.xex	0210	XamUserGetSigninState		0x9EBF06E8	0x9EC48C28
+xam.xex	0211	XamUserGetIndexFromXUID		0x9EBF0788	0x9EC492E8
+xam.xex	0212	XamUserCheckPrivilege		0x9EBF0770	0x9EC480E8
+xam.xex	0217	XamUserGetMembershipTierFromXUID		0x9EBF0634	0x9EC484B8
+xam.xex	0218	XamUserGetOnlineCountryFromXUID		0x9EBF06E4	0x9EC48C18
+xam.xex	0231	XamProfileCreateEnumerator		0x9EBF06F4	0x9EC48C58
+xam.xex	0232	XamProfileEnumerate		0x9EBF06F0	0x9EC48C48
+xam.xex	0235	XamProfileFindAccount		0x9EBF075C	0x9EC48138
+xam.xex	0236	XamProfileRenameAccount		0x9EBF0758	0x9EC48148
+xam.xex	0239	XamProfileSaveAccountInfo		0x9EBF0760	0x9EC48128
+xam.xex	0244	XamAppLoad		0x9EBF0668	0x9EC483E8
+xam.xex	0250	XamEnumerate		0x9EBF0744	0x9EC48198
+xam.xex	0255	XamProfileGetLiveLegalLocale		0x9EBF0658	0x9EC48428
+xam.xex	0256	XamUserIsParentalControlled		0x9EBF0774	0x9EC480D8
+xam.xex	025A	XamContentClose		0x9EBF0688	0x9EC48368
+xam.xex	0267	XamContentFlush		0x9EBF0714	0x9EC48CD8
+xam.xex	0271	XamContentCreateInternal		0x9EBF0684	0x9EC48378
+xam.xex	0272	XamContentSetThumbnailInternal		0x9EBF0790	0x9EC49118
+xam.xex	0276	XamContentResolveInternal		0x9EBF0614	0x9EC48538
+xam.xex	0280	XamGetExecutionId		0x9EBF0780	0x9EC480A8
+xam.xex	0282	XamGetSystemVersion		0x9EBF06F8	0x9EC48C68
+xam.xex	028B	XNotifyGetNext		0x9EBF0708	0x9EC48CA8
+xam.xex	028E	XNotifyBroadcast		0x9EBF076C	0x9EC480F8
+xam.xex	0291	XamNotifyCreateListenerInternal		0x9EBF0704	0x9EC48C98
+xam.xex	0299	XamAppRequestLoadEx		0x9EBF0664	0x9EC483F8
+xam.xex	02AE	XamUserIsUnsafeProgrammingAllowed		0x9EBF0778	0x9EC480C8
+xam.xex	02D5	XamShowGamerCardUIForXUID		0x9EBF0648	0x9EC48468
+xam.xex	02DA	XamShowSignupCreditCardUI		0x9EBF0710	0x9EC48CC8
+xam.xex	02EC	XamIsUIActive		0x9EBF070C	0x9EC48CB8
+xam.xex	02EE	XamUserCreateAchievementEnumerator		0x9EBF0740	0x9EC481A8
+xam.xex	0302	XamShowGraduateUserUI		0x9EBF0794	0x9EC49108
+xam.xex	031B	XamBuildResourceLocator		0x9EBF07A0	0x9EC490D8
+xam.xex	03CC	XGetGameRegion		0x9EBF0660	0x9EC48408
+xam.xex	03D2	XamGetLanguage		0x9EBF0768	0x9EC48108
+xam.xex	04A5	XamUserGetAgeGroup		0x9EBF065C	0x9EC48418
+xam.xex	04D4	XamBase64Decode		0x9EBF062C	0x9EC484D8
+xam.xex	04D5	XamCertDecode		0x9EBF061C	0x9EC48518
+xam.xex	04D6	XamCertDecodeRsaPublicKey		0x9EBF0628	0x9EC484E8
+xam.xex	04D7	XamCertValidateStruct		0x9EBF0620	0x9EC48508
+xam.xex	04EB	XamBackgroundDownloadNetworkStorageIsRunning		0x9EBF069C	0x9EC48318
+xam.xex	04EC	XamCertGetSerialNumber		0x9EBF0624	0x9EC484F8
+xam.xex	04FE	XamBackgroundDownloadNetworkStorageGetProgress		0x9EBF0698	0x9EC48328
+xam.xex	053B	XamGetCurrencyFormat		0x9EBF0674	0x9EC483B8
+xam.xex	053C	XamFormatCurrency		0x9EBF064C	0x9EC48458
+xam.xex	053F	XamGetUserBalance		0x9EBF0670	0x9EC483C8
+xam.xex	0543	XamShowCsvTransitionUI		0x9EBF0680	0x9EC48388
+xam.xex	0545	XamIsCSVDrainageSupported		0x9EBF067C	0x9EC48398
+xam.xex	058B	XamGetOnlineLanguageAndCountry		0x9EBF0630	0x9EC484C8
+xam.xex	05F1	XamAvatarManifestGetBodyType		0x9EBF0754	0x9EC48158
+xam.xex	06A8	XamShowPaymentOptionsUI		0x9EBF0678	0x9EC483A8
+xam.xex	070C	XamQueryLiveHiveA		0x9EBF0618	0x9EC48528
+xam.xex	076F	XamGetStagingMode		0x9EBF0640	0x9EC48488
+xam.xex	07DB	XamLaunchAvatarEditor		0x9EBF063C	0x9EC48498
+xam.xex	09C4	XamBackgroundDownloadSetMode		0x9EBF073C	0x9EC481B8
+xam.xex	09C5	XamBackgroundDownloadIsEnabled		0x9EBF0734	0x9EC481D8
+xam.xex	09C6	XamBackgroundDownloadGetActiveItem		0x9EBF0720	0x9EC48228
+xam.xex	09C7	XamBackgroundDownloadGetItems		0x9EBF068C	0x9EC48358
+xam.xex	09C8	XamBackgroundDownloadClearItems		0x9EBF0718	0x9EC48248
+xam.xex	09C9	XamBackgroundDownloadItemAdd		0x9EBF06CC	0x9EC48258
+xam.xex	09CA	XamBackgroundDownloadItemRemove		0x9EBF06C0	0x9EC48288
+xam.xex	09CB	XamBackgroundDownloadItemMakeFirst		0x9EBF06B8	0x9EC482A8
+xam.xex	09CC	XamBackgroundDownloadSetForegroundPriority		0x9EBF0730	0x9EC481E8
+xam.xex	09CD	XamBackgroundDownloadGetForegroundPriority		0x9EBF072C	0x9EC481F8
+xam.xex	09CE	XamBackgroundDownloadItemToContentData		0x9EBF06A4	0x9EC482F8
+xam.xex	09D0	XamBackgroundDownloadHistoryGetItem		0x9EBF071C	0x9EC48238
+xam.xex	09D4	XamBackgroundDownloadItemGetStatusEx		0x9EBF0690	0x9EC48348
+xam.xex	09D5	XamBackgroundDownloadItemGetHistoryStatusEx		0x9EBF0694	0x9EC48338
+xam.xex	09D6	XamBackgroundDownloadBindItems		0x9EBF06B4	0x9EC482B8
+xam.xex	09D7	XamBackgroundDownloadSetPollingActive		0x9EBF0728	0x9EC48208
+xam.xex	09D8	XamBackgroundDownloadGetPollingActive		0x9EBF0724	0x9EC48218
+xam.xex	09D9	XamBackgroundDownloadGetMode		0x9EBF0738	0x9EC481C8
+xam.xex	09DA	XamBackgroundDownloadGetUnexpectedChangeCount		0x9EBF06AC	0x9EC482D8
+xam.xex	09DB	XamBackgroundDownloadIsItemForThisConsole		0x9EBF06A8	0x9EC482E8
+xam.xex	09DC	XamBackgroundDownloadSelectDevice		0x9EBF06B0	0x9EC482C8
+xam.xex	09DD	XamBackgroundDownloadItemModify		0x9EBF06BC	0x9EC48298
+xam.xex	09DE	XamBackgroundDownloadCacheLegacyMappingInfo		0x9EBF06A0	0x9EC48308
+xam.xex	09E2	XamDownloadSingleItem		0x9EBF06C8	0x9EC48268
+xam.xex	09E3	XamDownloadInSingleItemMode		0x9EBF06C4	0x9EC48278
+xboxkrnl.exe	000D	unknown		0x9EBF0820	0x9EC49098
+xboxkrnl.exe	0010	unknown		0x9EBF08A8	0x9EC48D18
+xboxkrnl.exe	0019	unknown		0x9EBF0830	0x9EC48ED8
+xboxkrnl.exe	001B	unknown		0x9EBF07B0	
+xboxkrnl.exe	0052	unknown		0x9EBF08C4	0x9EC48058
+xboxkrnl.exe	0053	unknown		0x9EBF0848	0x9EC48E78
+xboxkrnl.exe	0059	unknown		0x9EBF0854	
+xboxkrnl.exe	005A	unknown		0x9EBF08E0	0x9EC49308
+xboxkrnl.exe	0066	unknown		0x9EBF087C	0x9EC48DC8
+xboxkrnl.exe	0084	unknown		0x9EBF07D8	0x9EC48F88
+xboxkrnl.exe	0097	unknown		0x9EBF07B4	0x9EC48F08
+xboxkrnl.exe	00AD	unknown		0x9EBF07CC	
+xboxkrnl.exe	00BA	unknown		0x9EBF0824	0x9EC490A8
+xboxkrnl.exe	00BD	unknown		0x9EBF0828	0x9EC490B8
+xboxkrnl.exe	00CC	unknown		0x9EBF084C	0x9EC48E68
+xboxkrnl.exe	00CE	unknown		0x9EBF07DC	0x9EC48F98
+xboxkrnl.exe	00CF	unknown		0x9EBF07F4	0x9EC48FF8
+xboxkrnl.exe	00D1	unknown		0x9EBF07E4	0x9EC48FB8
+xboxkrnl.exe	00D2	unknown		0x9EBF07F0	0x9EC48FE8
+xboxkrnl.exe	00DA	unknown		0x9EBF081C	0x9EC49088
+xboxkrnl.exe	00DB	unknown		0x9EBF08DC	0x9EC492F8
+xboxkrnl.exe	00DC	unknown		0x9EBF0844	0x9EC48E88
+xboxkrnl.exe	00DF	unknown		0x9EBF07EC	0x9EC48FD8
+xboxkrnl.exe	00E4	unknown		0x9EBF0810	0x9EC49058
+xboxkrnl.exe	00E7	unknown		0x9EBF0804	0x9EC49038
+xboxkrnl.exe	00E8	unknown		0x9EBF07FC	0x9EC49018
+xboxkrnl.exe	00EE	unknown		0x9EBF0838	0x9EC48EB8
+xboxkrnl.exe	00EF	unknown		0x9EBF080C	0x9EC49048
+xboxkrnl.exe	00F0	unknown		0x9EBF0818	0x9EC49078
+xboxkrnl.exe	00F1	unknown		0x9EBF0814	0x9EC49068
+xboxkrnl.exe	00F5	unknown		0x9EBF07A8	0x9EC48EE8
+xboxkrnl.exe	00F6	unknown		0x9EBF07E0	0x9EC48FA8
+xboxkrnl.exe	00F7	unknown		0x9EBF07F8	0x9EC49008
+xboxkrnl.exe	00FD	unknown		0x9EBF07E8	0x9EC48FC8
+xboxkrnl.exe	00FF	unknown		0x9EBF0800	0x9EC49028
+xboxkrnl.exe	0105	unknown		0x9EBF0874	0x9EC48DE8
+xboxkrnl.exe	0110	unknown		0x9EBF07AC	0x9EC48EF8
+xboxkrnl.exe	011B	unknown		0x9EBF0840	0x9EC48E98
+xboxkrnl.exe	0125	unknown		0x9EBF08B8	0x9EC48088
+xboxkrnl.exe	0127	unknown		0x9EBF07B8	0x9EC48F18
+xboxkrnl.exe	012B	unknown		0x9EBF085C	0x9EC48E48
+xboxkrnl.exe	012C	unknown		0x9EBF0850	0x9EC48E58
+xboxkrnl.exe	012D	unknown		0x9EBF0878	0x9EC48DD8
+xboxkrnl.exe	012E	unknown		0x9EBF083C	0x9EC48EA8
+xboxkrnl.exe	012F	unknown		0x9EBF08BC	0x9EC48078
+xboxkrnl.exe	0130	unknown		0x9EBF08C0	0x9EC48068
+xboxkrnl.exe	0133	unknown		0x9EBF07C4	0x9EC48F48
+xboxkrnl.exe	0135	unknown		0x9EBF07C0	0x9EC48F38
+xboxkrnl.exe	0136	unknown		0x9EBF0834	0x9EC48EC8
+xboxkrnl.exe	013A	unknown		0x9EBF089C	0x9EC48D48
+xboxkrnl.exe	013D	unknown		0x9EBF08E4	0x9EC47FF8
+xboxkrnl.exe	013F	unknown		0x9EBF07D4	0x9EC48F78
+xboxkrnl.exe	0140	unknown		0x9EBF07D0	0x9EC48F68
+xboxkrnl.exe	0142	unknown		0x9EBF07BC	0x9EC48F28
+xboxkrnl.exe	0143	unknown		0x9EBF07C8	0x9EC48F58
+xboxkrnl.exe	0147	unknown		0x9EBF082C	0x9EC490C8
+xboxkrnl.exe	014F	unknown		0x9EBF086C	0x9EC48E08
+xboxkrnl.exe	0151	unknown		0x9EBF0870	0x9EC48DF8
+xboxkrnl.exe	0152	unknown		0x9EBF08C8	0x9EC48048
+xboxkrnl.exe	0153	unknown		0x9EBF08CC	0x9EC48038
+xboxkrnl.exe	0154	unknown		0x9EBF08D4	0x9EC48018
+xboxkrnl.exe	0155	unknown		0x9EBF08D0	0x9EC48028
+xboxkrnl.exe	0156	unknown		0x9EBF0808	
+xboxkrnl.exe	0159	unknown		0x9EBF0884	0x9EC48DA8
+xboxkrnl.exe	015B	unknown		0x9EBF0888	0x9EC48D98
+xboxkrnl.exe	0160	unknown		0x9EBF0890	0x9EC48D78
+xboxkrnl.exe	016D	unknown		0x9EBF088C	0x9EC48D88
+xboxkrnl.exe	0170	unknown		0x9EBF0894	0x9EC48D68
+xboxkrnl.exe	0187	unknown		0x9EBF0860	0x9EC48E38
+xboxkrnl.exe	018A	unknown		0x9EBF0898	0x9EC48D58
+xboxkrnl.exe	0192	unknown		0x9EBF08A4	0x9EC48D28
+xboxkrnl.exe	0193	unknown		0x9EBF0858	
+xboxkrnl.exe	0195	unknown		0x9EBF0864	0x9EC48E28
+xboxkrnl.exe	0197	unknown		0x9EBF0868	0x9EC48E18
+xboxkrnl.exe	01A5	unknown		0x9EBF08D8	0x9EC48008
+xboxkrnl.exe	0246	unknown		0x9EBF08A0	0x9EC48D38
+xboxkrnl.exe	0313	unknown		0x9EBF0880	0x9EC48DB8
+xboxkrnl.exe	0332	unknown		0x9EBF08B0	0x9EC48CF8
+xboxkrnl.exe	0334	unknown		0x9EBF08B4	0x9EC48CE8
+xboxkrnl.exe	0335	unknown		0x9EBF08AC	0x9EC48D08
