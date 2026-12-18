@@ -101,3 +101,8 @@ The reconstructed service models image, WMV, LZP/opaque package, and XML resourc
 ## LZP finding (2026-12-18)
 
 Historical 2011/2012 EPIX layouts identify `.lzp` assets as Lua tile packages. Those layouts are preview/test content, not confirmed current retail 17559 resources. The separate `luaext.xex` runtime is delivered via the protected system-online module pipeline. LZP integrity/loader behavior and retail use remain unknown. See `research/45-lzp-lua-tile-package-lead.md`.
+
+
+## Current EPIX LZP status (2026-12-18)
+
+Historical 2011/2012 LZP use is confirmed; current post-2024 EPIX layout is described as a home plus two images, with no LZP identified. The 2013 retail archive's asset extensions remain unverified. Current retail LZP delivery is not demonstrated. See `research/46-current-epix-lzp-presence-check.md`.
