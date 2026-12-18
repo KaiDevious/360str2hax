@@ -78,3 +78,14 @@ The 17559 EPIX home manifest reader checks XSigner signatures. Historical LUAXZP
 ## Current verdict
 
 **No DNS-only code-execution path has been demonstrated.** Marketplace plain-HTTP catalog parsing remains an open lead. EPIX home-manifest substitution is blocked by the documented stock signature check; child-resource handling remains unknown. Signed system-online module delivery remains protected. Keep the investigation evidence-led and separate network redirection from code execution.
+
+
+## Latest EPIX/LUAXZP finding (report 50)
+
+- Historical XML explicitly pairs `EcNavToDashApp` with a child `.lzp` URL and `LUAXZP` type tag.
+- A plain-HTTP Compass URL appears in the archived manifest, but it is historical evidence only.
+- Retail 17559 command dispatch, package download path, and child-package signature/integrity checks remain untraced.
+- `luaext.xex` itself is a separate signed system-online extension; DNS cannot simply replace it with arbitrary code.
+- No DNS-only unsigned Lua execution or code execution demonstrated.
+
+Next: trace the retail command dispatcher and package-validation chain, then establish whether current signed 17559 content references such a package.
