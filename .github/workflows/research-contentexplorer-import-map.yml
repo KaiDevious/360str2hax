@@ -1,4 +1,5 @@
 name: Resolve ContentExplorer imports (17559)
+# Re-run parser-adjacent helper address tracing after scanner expansion.
 
 on:
   push:
