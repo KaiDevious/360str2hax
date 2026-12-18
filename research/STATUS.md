@@ -61,3 +61,8 @@ The 17559 Marketplace core is identified as `Dash.MP.Core.xex`; recommendation s
 ## Marketplace transport split (2026-12-17)
 
 Catalog FindGames is documented as a direct plain-HTTP request to `catalog.xboxlive.com` returning Atom XML. Purchase history is a separate `POST /xbos/history.asmx/Query` through secure gateway service port 9, so DNS does not expose its application payload in the same way. The reconstruction says both responses use the same feed/query engine, but the retail parser's full call graph remains unknown. Best DNS-relevant lead remains direct catalog browsing. Report: `research/37-marketplace-two-network-paths.md`.
+
+
+## Retail Marketplace parser status (2026-12-17)
+
+No public function-level decompilation or memory-safety analysis of the retail `Dash.MP.Core.xex` feed parser was found in the targeted searches. Available Python code is a server-side emulator; Omni360 is an independent client. Neither establishes retail parser behavior. Catalog HTTP remains a lead, not an exploit. Report: `research/38-retail-marketplace-parser-research-gap.md`.
