@@ -1,0 +1,84 @@
+{
+  "target": "retail Xbox 360 dashboard 17559",
+  "method": "static XEX decode with page-run verification; ordinal export resolution; PDATA and direct PPC branch-and-link call-site scan",
+  "dashboard_source_sha256": "3ad8f38d070eaf63cadac0697e3e8802c565cbfd0825a485347c5d718014f927",
+  "dashboard_decoded_sha256": "06a8446849184331dc1b513a894c08ad3f160dcec8473f70cdcae9f54b7c86f9",
+  "dashboard_image_base": "0x92000000",
+  "contentexplorer_source_sha256": "6ef972c81031f2b557bf9510afeaddc42145bc29b9a0eeddefd980ca52d51ea1",
+  "contentexplorer_decoded_sha256": "ffb64d56258c99317a836459b0c4438c408c5ee6c1ceb4e85c1f8c8174b1fa1f",
+  "contentexplorer_image_base": "0x9B100000",
+  "contentexplorer_pdata_functions": 59,
+  "imports": [
+    {
+      "ordinal": "0x2C84",
+      "dashboard_export_address": "0x928F1F40",
+      "dashboard_export_section": ".text",
+      "dashboard_export_function": null,
+      "contentexplorer_value_slots": [
+        "0x9B100408"
+      ],
+      "contentexplorer_thunk_slots": [
+        "0x9B106300"
+      ],
+      "direct_call_sites": [
+        {
+          "caller": "0x9B102050",
+          "call_site": "0x9B1020B0",
+          "thunk_target": "0x9B106300",
+          "kind": "import"
+        },
+        {
+          "caller": "0x9B102050",
+          "call_site": "0x9B102104",
+          "thunk_target": "0x9B106300",
+          "kind": "import"
+        }
+      ]
+    },
+    {
+      "ordinal": "0x2CAE",
+      "dashboard_export_address": "0x92908658",
+      "dashboard_export_section": ".text",
+      "dashboard_export_function": null,
+      "contentexplorer_value_slots": [
+        "0x9B100404"
+      ],
+      "contentexplorer_thunk_slots": [
+        "0x9B1062E0"
+      ],
+      "direct_call_sites": [
+        {
+          "caller": "0x9B102050",
+          "call_site": "0x9B1020E0",
+          "thunk_target": "0x9B1062E0",
+          "kind": "import"
+        }
+      ]
+    },
+    {
+      "ordinal": "0x2CCF",
+      "dashboard_export_address": "0x9290D3F8",
+      "dashboard_export_section": ".text",
+      "dashboard_export_function": null,
+      "contentexplorer_value_slots": [
+        "0x9B100400"
+      ],
+      "contentexplorer_thunk_slots": [
+        "0x9B1062F0"
+      ],
+      "direct_call_sites": [
+        {
+          "caller": "0x9B102050",
+          "call_site": "0x9B1020D0",
+          "thunk_target": "0x9B1062F0",
+          "kind": "import"
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "Direct-call scanning finds statically encoded PPC branch-and-link calls to import thunks; indirect calls and runtime-only dispatch are not covered.",
+    "Resolved export addresses identify dashboard targets, but names require symbol evidence or further disassembly.",
+    "This is static analysis only; it does not test or modify the retail console."
+  ]
+}
