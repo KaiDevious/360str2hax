@@ -815,3 +815,12 @@ The Omni360 parser is deliberately bounded in several ways, but that is only its
 Marketplace catalog response handling is now a **stronger network-reachability lead** because the endpoint, request format, XML fields, and plain-HTTP transport are independently corroborated. It remains an **unconfirmed exploit lead** because the retail 17559 parser has not been recovered or shown vulnerable.
 
 The safest next console observation is still ordinary browsing: open one individual game listing and report whether its title/description and cover artwork render. That helps distinguish a working catalog/details path from a home-screen shell. Do not inject malformed XML, replace artwork, or redirect the production catalog hostname yet.
+
+
+## 36. Marketplace module boundary and signed extension delivery
+
+The 17559 module staging data identifies `Dash.MP.Core.xex` (729,088 bytes; SHA-256 `b47f40d0e53fdb887b8a289c95e955fd81e2165354453a1becb129ec75829631`) as the Marketplace core, and `Dash.MP.ContentExplorer.lex` (1,347,584 bytes; SHA-256 `6ef972c81031f2b557bf9510afeaddc42145bc29b9a0eeddefd980ca52d51ea1`) as recommendation slots. The staging script records PDATA counts and import tables (1,174 and 59 functions respectively), but that is not a full decompilation of the retail XML parser.
+
+More importantly, the system-online manifest names extension modules and XAM downloads missing modules from `download.xbox.com` by SHA-1. The manifest is a signed `XMNP`/`xonm` object verified with system key 0, and the downloaded modules are checked against manifest-listed SHA-1 values. DNS redirection alone therefore cannot replace these modules with arbitrary bytes. This separates the plain-HTTP Marketplace catalog data path from the signed executable-extension delivery path.
+
+Sources: https://github.com/lizardpeter/x360-decomp/blob/3951c8aba14899d648ce2f7a9c10e864d4d31ab3/tools/stage_system_ext_modules.py ; https://github.com/lizardpeter/x360-decomp/blob/3951c8aba14899d648ce2f7a9c10e864d4d31ab3/tools/stage_system_aux_partition.py ; https://github.com/lizardpeter/x360-decomp/blob/3951c8aba14899d648ce2f7a9c10e864d4d31ab3/docs/live-service.md
