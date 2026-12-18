@@ -34,6 +34,22 @@
 - New routing evidence maps `gamesmp:` to `Dash.MP.ContentExplorer.lex`; historical/community XML templates corroborate this route. Xenia's route table is reference code, not a retail 17559 function trace.
 - Investigate ContentExplorer alongside MP.Core; the retail module/function that fetches and parses FindGames remains unknown.
 
+## New result: report 62 — MP.Core import and string census (2026-12-18)
+
+- The pinned Dash.MP.Core.xex decoded and identity checks passed: source SHA-256 b47f40d0e53fdb887b8a289c95e955fd81e2165354453a1becb129ec75829631; decoded SHA-256 3d94b453651177ed66a7e3a1dc9df1cffb7716c327333552f4583ba6566c4257; image base 0x9EBF0000; 716,800 bytes; entry 0x9EC00000.
+- Generated census: 1,174 PDATA functions, 312 imports (132 dashboard, 100 XAM, 80 kernel), 2,549 direct import-call sites, and 395 static string matches.
+- Relevant strings include /marketplacecatalog/v1/product, /Catalog/Catalog.asmx/Query, FindGames, FindGameOffers, HttpGet, HttpPost, and QueryResult. These establish that the module contains Marketplace/catalog HTTP-related code and data, not that a specific endpoint is live on the console.
+- Important correction: the report's 11 “network-named” import calls are a broad keyword classification. They include background-download/content-management APIs; the only obvious socket initialization import is NetDll_WSAStartup called from 0x9EC24F60. No imported HTTP/XML parser API was identified in this pass.
+- The generated scan records direct PPC calls to imported thunks and static strings. It does not calculate string cross-references, trace indirect calls, identify HTTP response buffers, or disassemble parser routines. Therefore it is an import/string census, not a response-reading/parser trace.
+- Report and raw tables: [62 report](62-mp-core/mp-core-analysis.md), [function list](62-mp-core/mp-core-functions.tsv), [import calls](62-mp-core/mp-core-import-calls.tsv), [network-import subset](62-mp-core/mp-core-network-import-calls.tsv), [string matches](62-mp-core/mp-core-string-matches.tsv).
+
+## Next static-analysis tasks
+
+1. Cross-reference the catalog/HTTP strings against PPC code and constant/pointer tables.
+2. Disassemble the functions referencing the endpoint and operation strings; trace their callers and any indirect/runtime dispatch.
+3. Identify the actual transport wrapper, request construction, response acquisition, length checks, allocation, and parser call chain.
+4. Keep static evidence separate from the NextDNS hostname observation. Do not redirect marketplace-xb.xboxlive.com or send malformed responses.
+
 ## Previous Marketplace client-parser findings
 
 - Marketplace opens normally on the target console (user report).
