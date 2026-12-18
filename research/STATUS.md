@@ -89,3 +89,12 @@ The 17559 EPIX home manifest reader checks XSigner signatures. Historical LUAXZP
 - No DNS-only unsigned Lua execution or code execution demonstrated.
 
 Next: trace the retail command dispatcher and package-validation chain, then establish whether current signed 17559 content references such a package.
+
+
+## LUAXZP signature finding (report 51)
+
+- Published dashboard reverse-engineering explicitly documents XSigner verification for dashboard Lua scripts.
+- Unsigned acceptance in staging/dev mode requires a caller-supplied allow-untrusted flag; staging mode alone is not a blanket bypass.
+- The author reports the relevant dashboard path no longer appeared to pass that flag.
+- Exact retail 17559 LUAXZP loader and validation call site remain untraced.
+- DNS-only unsigned Lua execution remains unproven.
