@@ -58,3 +58,14 @@ No test in this plan currently demonstrates code execution.
 - [ ] Note whether cover art appears.
 
 This is a normal UI observation only. Do not inject malformed XML, substitute artwork, or rewrite the production catalog hostname.
+
+
+## Phase 7 — Marketplace module trust boundary (research-only, 2026-12-17)
+
+- [x] Identify the 17559 Marketplace core and recommendation extension names.
+- [x] Check available module-analysis artifacts and distinguish import tables from full parser decompilation.
+- [x] Trace the documented system-online extension delivery checks.
+
+**Finding:** `Dash.MP.Core.xex` is the Marketplace core; `Dash.MP.ContentExplorer.lex` handles recommendation slots. The inspected analysis pipeline records import tables/function counts but does not prove a complete retail XML parser decompilation. Missing system-online extensions are downloaded by SHA-1 under a signed system-online manifest, so DNS-only substitution of executable modules is blocked by the documented trust chain.
+
+**Next:** continue investigating the Marketplace catalog response parser/data path. No malformed feed or production hostname rewrite should be attempted until the exact retail request and parser boundary are established.
