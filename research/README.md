@@ -4,14 +4,16 @@ This folder is the consolidated research archive for the **360str2hax** project.
 
 ## Main documents
 
-- [Master research notebook](MASTER.md) — accumulated research, source links, exploit-path audits, protocol notes, and current assessment.
+- [Master research notebook](MASTER.md) — accumulated research notebook.
 - [Test plan and observations](TEST_PLAN.md) — NextDNS configuration tests and console-side observations.
 - [Research status](STATUS.md) — concise current verdict and next investigation targets.
 
 ## Latest focused reports
 
+- [52 — NXE EPIX dispatcher generation boundary](52-nxe-epix-dispatch-generation-boundary.md)
+- [51 — LUAXZP signature-verification evidence](51-luaxzp-signature-verification-evidence.md)
+- [50 — LUAXZP child dispatch and validation gap](50-luaxzp-child-dispatch-and-validation-gap.md)
 - [49 — Concrete LUAXZP child-package URLs](49-luaxzp-child-package-url-evidence.md)
-
 - [48 — Unsigned EPIX override is a local patch, not a DNS bypass](48-unsigned-epix-override-is-local.md)
 - [47 — LUAXZP signature and staging gate](47-luaxzp-signature-and-staging-gate.md)
 - [46 — Current EPIX LZP presence check](46-current-epix-lzp-presence-check.md)
@@ -32,8 +34,4 @@ Project constraints: DNS-only entry point; no USB, game/save trigger, soldering,
 
 ## Current verdict
 
-**No DNS-only code-execution path has been demonstrated.** Marketplace feed parsing remains an open research lead; EPIX and system-online module delivery have documented signature/integrity checks. The new EPIX override analysis is a local dashboard-side research patch, not a remotely triggerable DNS bypass. The full reasoning and citations are in [MASTER.md](MASTER.md).
-
-- [50 LUAXZP child dispatch and validation gap](50-luaxzp-child-dispatch-and-validation-gap.md) — historical `EcNavToDashApp` package URL evidence versus the missing retail 17559 handler and package-validation trace.
-
-- [51 LUAXZP signature-verification evidence](51-luaxzp-signature-verification-evidence.md) — published analysis documents XSigner checks for dashboard Lua scripts and clarifies the staging-mode caller flag.
+**No DNS-only code-execution path has been demonstrated.** Marketplace feed parsing remains an open research lead; EPIX and system-online module delivery have documented signature/integrity checks. The unsigned EPIX override is a local dashboard-side research patch, not a remotely triggerable DNS bypass. NXE 9199 command-dispatch research is a historical-generation reference and cannot be assumed to describe 17559. See [STATUS.md](STATUS.md) and [MASTER.md](MASTER.md) for the full assessment.
