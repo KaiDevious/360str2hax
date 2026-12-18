@@ -873,3 +873,8 @@ The reconstructed EPIX service models `.jpg`, `.jpeg`, `.png`, `.wmv`, `.lzp`, a
 ## 45. LZP Lua tile package lead
 
 The x360-decomp docs explicitly call `.lzp` resources Lua tile packages in historical 2012 EPIX test layouts (advertising, LiveTV, XpSlot); a 2011 preview names `Dashboard.Slot.Advertising.lzp`. These are preview/test examples, not proof current retail 17559 downloads LZP. `luaext.xex` is a separate signed/hash-checked system-online Lua runtime module. LZP container format, package integrity policy, and retail consumer path remain unknown. See `research/45-lzp-lua-tile-package-lead.md`.
+
+
+## 46. Current EPIX LZP presence check
+
+The pinned source describes the post-2024/current EPIX layout as the home plus two images, with no LZP mentioned. Explicit LZP tile-package references are attached to historical 2011/2012 preview/test layouts. The 2013 retail 2013 archive has 100 assets, but their extensions were not enumerated in the metadata checked, so LZP presence there remains unknown. No evidence yet that current retail 17559 downloads LZP. See `research/46-current-epix-lzp-presence-check.md`.
