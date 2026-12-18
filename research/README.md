@@ -10,6 +10,7 @@ This folder is the consolidated research archive for the **360str2hax** project.
 
 ## Latest focused reports
 
+- [53 — MP.Core function-map availability check](53-mp-core-function-map-availability.md)
 - [52 — NXE EPIX dispatcher generation boundary](52-nxe-epix-dispatch-generation-boundary.md)
 - [51 — LUAXZP signature-verification evidence](51-luaxzp-signature-verification-evidence.md)
 - [50 — LUAXZP child dispatch and validation gap](50-luaxzp-child-dispatch-and-validation-gap.md)
@@ -34,4 +35,4 @@ Project constraints: DNS-only entry point; no USB, game/save trigger, soldering,
 
 ## Current verdict
 
-**No DNS-only code-execution path has been demonstrated.** Marketplace feed parsing remains an open research lead; EPIX and system-online module delivery have documented signature/integrity checks. The unsigned EPIX override is a local dashboard-side research patch, not a remotely triggerable DNS bypass. NXE 9199 command-dispatch research is a historical-generation reference and cannot be assumed to describe 17559. See [STATUS.md](STATUS.md) and [MASTER.md](MASTER.md) for the full assessment.
+**No DNS-only code-execution path has been demonstrated.** Marketplace feed parsing remains an open research lead. The 17559 MP.Core binary is now pinned by hash, image base, size, entry point, and PDATA count, but its catalog parser call graph is not publicly exposed in the checked artifacts. EPIX and system-online module delivery have documented signature/integrity checks. NXE 9199 command-dispatch research is a historical-generation reference and cannot be assumed to describe 17559. See [STATUS.md](STATUS.md) and [MASTER.md](MASTER.md) for the full assessment.
