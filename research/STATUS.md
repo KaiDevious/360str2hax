@@ -86,3 +86,8 @@ The retail 17559 dashboard's HTTP EPIX home-manifest request is documented, but 
 ## EPIX child-resource update (2026-12-18)
 
 EPIX child resources include additional XML, images, video, and packages. Their authentication and retail parser paths are not yet classified; do not infer they bypass the signed home-manifest check or imply code execution. See `research/42-epix-child-resource-boundaries.md`.
+
+
+## EPIX parser trace status (2026-12-18)
+
+Retail 17559 trace landmarks cover the manifest reader and some slot/config handling, but not the child-resource fetch/validation/consumer pipeline. Treat child resources as unclassified—not unsigned or executable. See `research/43-epix-retail-parser-trace-gap.md`.
