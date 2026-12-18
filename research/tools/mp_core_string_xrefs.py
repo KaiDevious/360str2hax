@@ -134,6 +134,23 @@ def main():
                     target=int(m.group(1),16)
                     if target in callers:
                         callers[target].append({"caller":f"0x{caller:08X}","instruction":f"0x{insn.address:08X}","mnemonic":insn.mnemonic})
+    # Some helper call targets are interior addresses rather than PDATA starts.
+    # Disassemble a bounded window at each address and search all decoded branches
+    # so these routines are not silently omitted from the report.
+    helper_targets={0x9EC48938,0x9EC48688,0x9EC48678,0x9EC48978}
+    address_windows=[]
+    for target in sorted(helper_targets):
+        off=target-BASE
+        if 0<=off<len(image):
+            window=list(md.disasm(image[off:min(off+0x100,len(image))],target))
+            address_windows.append({"address":f"0x{target:08X}",
+              "containing_pdata":next((f"0x{s:08X}" for s,z,p in funcs if s<=target<s+z),None),
+              "branch_callers":[{"caller":f"0x{s:08X}","instruction":f"0x{i.address:08X}","mnemonic":i.mnemonic}
+                for s,insns in disasm_cache.items() for i in insns
+                if i.mnemonic in ("bl","b") and re.match(r"0x([0-9a-fA-F]+)",i.op_str)
+                and int(re.match(r"0x([0-9a-fA-F]+)",i.op_str).group(1),16)==target],
+              "disassembly":[{"address":f"0x{i.address:08X}","bytes":i.bytes.hex().upper(),"mnemonic":i.mnemonic,"operands":i.op_str} for i in window]})
+    (a.output/"mp-core-helper-address-windows.json").write_text(json.dumps(address_windows,indent=2)+"\\n",encoding="utf-8")
     candidate_functions=[]
     for fn in sorted(candidate_starts):
         candidate_functions.append({"function":f"0x{fn:08X}",
