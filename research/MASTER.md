@@ -838,3 +838,8 @@ Sources: https://github.com/lizardpeter/x360-decomp/blob/3951c8aba14899d648ce2f7
 ## 38. Retail Marketplace parser remains unanalyzed
 
 Targeted public-repository searches found the Marketplace wire format and server-side history emulator, but no published function-level decompilation or memory-safety analysis of the retail `Dash.MP.Core.xex` XML/feed parser. The Python service emulator is server-side and must not be mistaken for the console's client parser; Omni360 is an independent catalog client, not the stock dashboard. Thus the HTTP catalog is still a DNS-influenceable data-path lead, but parser vulnerability and code execution remain unproven. Full report: `research/38-retail-marketplace-parser-research-gap.md`.
+
+
+## 39. Marketplace module artifact check
+
+A second search confirmed the pinned retail MP.Core binary identity and the separate ContentExplorer role, but did not find the obvious MP.Core/ContentExplorer import-table files or a function-level parser analysis at the candidate paths. The aggregate XHTTP import census does not identify calls made by MP.Core. The available `FindGames` references remain server-side reconstruction or independent client code. The retail parser is still untraced. Full report: `research/39-marketplace-module-artifact-check.md`.
