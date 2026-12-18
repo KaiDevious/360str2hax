@@ -5,7 +5,7 @@ Static-only: scans decoded PPC instructions for lis/addis + addi/ori address
 construction and scans aligned image words for pointers into identified strings.
 It does not emulate code or infer runtime request behavior.
 """
-import argparse, csv, hashlib, json, re, sys
+import argparse, bisect, csv, hashlib, json, re, sys
 from pathlib import Path
 from capstone import Cs, CS_ARCH_PPC, CS_MODE_32, CS_MODE_BIG_ENDIAN
 
@@ -82,12 +82,14 @@ def main():
     string_ranges=[]
     for x in strings:
         string_ranges.append((x["address"],x["address"]+len(x["text"])+1,x["address"],x["text"]))
+    range_starts=[x[0] for x in string_ranges]
     for off in range(0,len(image)-3,4):
         val=int.from_bytes(image[off:off+4],"big")
-        for lo,hi,sa,st in string_ranges:
+        idx=bisect.bisect_right(range_starts,val)-1
+        if idx>=0:
+            lo,hi,sa,st=string_ranges[idx]
             if lo<=val<hi:
                 pointer_rows.append((f"0x{BASE+off:08X}",f"0x{val:08X}",f"0x{sa:08X}",st[:180]))
-                break
     # Deduplicate xrefs and make function disassembly excerpts for matched functions.
     uniq={}
     for x in xrefs: uniq[(x["function"],x["instruction"],x["string_address"])]=x
