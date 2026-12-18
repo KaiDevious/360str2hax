@@ -44,3 +44,10 @@ Do not call a lead an exploit until evidence shows:
 2. attacker-controlled response bytes reach the specific retail parser/loader;
 3. a concrete trust-boundary failure is reachable; and
 4. the result is more than a UI change or server-side emulator behavior.
+
+
+## New Marketplace transport finding (2026-12-17)
+
+Independent Xbox 360 clients document `catalog.xboxlive.com/Catalog/Catalog.asmx/Query` and Marketplace artwork on `download.xbox.com` as plain HTTP. Xenia's Live Hive defaults independently configure the catalog roots as HTTP on port 80. This makes Marketplace a stronger candidate for controlled content-path research than HTTPS/signed EPIX or system modules.
+
+Caveat: independent client code is not the retail `Dash.MP.Core.xex` parser. No parser flaw or code execution is demonstrated. Next safe observation: open an individual game listing and check whether its details and artwork load.
