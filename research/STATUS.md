@@ -11,7 +11,7 @@
 
 ## Best current lead: Marketplace ContentExplorer/catalog path
 
-- **New direct console observation (report 57):** NextDNS logs show `marketplace-xb.xboxlive.com`; temporarily denying that hostname prevented the user from opening/clicking Marketplace games. The pre-block baseline was a fully loading listing; post-test restoration has not yet been reported. This confirms a dependency for the tested game-selection flow, not yet the exact request or response parser.
+- **New direct console observation (report 57):** NextDNS logs show `marketplace-xb.xboxlive.com`; temporarily denying that hostname prevented the user from opening/clicking Marketplace games. After removing the denylist entry, the user opened a listing and confirmed a fresh lookup for the same hostname. This ties the hostname to the tested game-selection flow. It confirms DNS-level dependency/correlation, not the exact HTTP request, response body, or retail parser.
 - Independent preservation code documents `http://marketplace-xb.xboxlive.com/marketplacecatalog/v1/product/<locale>` returning XML product entries. This is a stronger candidate than assuming the older `catalog.xboxlive.com` Atom `FindGames` route is the active request. Exact retail request/response linkage remains to be traced.
 - See [57 — Live Marketplace host dependency and XML API](57-marketplace-xb-live-host-and-xml-api.md).
 
