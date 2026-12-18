@@ -10,6 +10,8 @@ This folder is the consolidated research archive for the **360str2hax** project.
 
 ## Latest focused reports
 
+- [54 — Marketplace ContentExplorer route](54-marketplace-contentexplorer-route.md)
+
 - [53 — MP.Core function-map availability check](53-mp-core-function-map-availability.md)
 - [52 — NXE EPIX dispatcher generation boundary](52-nxe-epix-dispatch-generation-boundary.md)
 - [51 — LUAXZP signature-verification evidence](51-luaxzp-signature-verification-evidence.md)
