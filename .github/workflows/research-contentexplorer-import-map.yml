@@ -31,7 +31,7 @@ jobs:
           set -euo pipefail
           git clone https://github.com/lizardpeter/x360-decomp.git upstream
           git -C upstream checkout --detach c215f68a50776f2fdeb081076ccd089677f47e79
-          python upstream/tools/fetch_originals.py --output upstream/originals --only dash --only system_online_dash_contentexplorer
+          python upstream/tools/fetch_originals.py --output upstream/originals --only dash --only system_online_dash_contentexplorer --only system_online_dash_mp_core
 
       - name: Build verified LZX adapter
         shell: bash
@@ -47,10 +47,17 @@ jobs:
       - name: Install disassembly dependency
         run: python -m pip install --disable-pip-version-check capstone==5.0.6
 
+      - name: Fetch pinned XAM and kernel ordinal names
+        run: |
+          mkdir -p build/reference
+          curl --fail --location --retry 3 --output build/reference/xam_table.inc https://raw.githubusercontent.com/hedge-dev/XenonRecomp/ddd128bcca99fe8bfbb99bea583c972351fa6ace/XenonUtils/xbox/xam_table.inc
+          curl --fail --location --retry 3 --output build/reference/xboxkrnl_table.inc https://raw.githubusercontent.com/hedge-dev/XenonRecomp/ddd128bcca99fe8bfbb99bea583c972351fa6ace/XenonUtils/xbox/xboxkrnl_table.inc
+
       - name: Resolve dashboard exports and ContentExplorer call sites
         run: |
           python research/tools/contentexplorer_import_map.py --upstream upstream --lzx build/lzx_adapter.so --output research/59-contentexplorer-import-map.json
           python research/tools/disassemble_dashboard_import_targets.py --upstream upstream --lzx build/lzx_adapter.so --output research/60-dashboard-import-targets.json
+          python research/tools/analyze_mp_core.py --upstream upstream --lzx build/lzx_adapter.so --kernel-table build/reference/xboxkrnl_table.inc --xam-table build/reference/xam_table.inc --output research/62-mp-core
 
       - name: Upload machine-readable result
         uses: actions/upload-artifact@v4
@@ -61,6 +68,7 @@ jobs:
             research/59-contentexplorer-import-map.md
             research/60-dashboard-import-targets.json
             research/60-dashboard-import-targets.md
+            research/62-mp-core/
           retention-days: 30
 
       - name: Commit verified report
@@ -69,10 +77,10 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add research/59-contentexplorer-import-map.json research/59-contentexplorer-import-map.md research/60-dashboard-import-targets.json research/60-dashboard-import-targets.md
+          git add research/59-contentexplorer-import-map.json research/59-contentexplorer-import-map.md research/60-dashboard-import-targets.json research/60-dashboard-import-targets.md research/62-mp-core/
           if git diff --cached --quiet; then
             echo "No report changes."
             exit 0
           fi
-          git commit -m "Disassemble retail 17559 ContentExplorer import targets"
+          git commit -m "Analyze retail 17559 Marketplace core imports and strings"
           git push origin HEAD:main
