@@ -863,3 +863,8 @@ EPIX layouts reference more than home XML: additional XML, images, video, and pa
 ## 43. EPIX retail parser trace gap
 
 Pinned 17559 instrumentation identifies the manifest reader (`9232F518`), status return, homepage fallback, slot-condition dispatch, and config-option parser. It does not trace child-resource URL resolution, validation, type dispatch, or consumers. Public `XmlDefReadManifest`/`deepasset` hits are in the server-side reconstruction, not a retail parser decompilation. Child-resource trust remains unknown; no exploit is demonstrated. See `research/43-epix-retail-parser-trace-gap.md`.
+
+
+## 44. EPIX child-resource type inventory
+
+The reconstructed EPIX service models `.jpg`, `.jpeg`, `.png`, `.wmv`, `.lzp`, and `.xml` child resources, with separate locale/name XML lookup and asset-path routing. `.lzp` is served as opaque `application/octet-stream`; its semantics are unknown. This is server-side reconstruction evidence only, not proof that the retail 17559 client uses each type or how it validates/consumes them. Full report: `research/44-epix-child-resource-types.md`.
