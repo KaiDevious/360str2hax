@@ -85,3 +85,10 @@ A line-level review of the archived `TempleOfHorus/Xbox-360-Preservation` client
 This is stronger than the README alone: the archived client actually requests the new hostname and parses the response as XML. It remains third-party client code, not the retail dashboard parser. It proves the endpoint's XML format, not that the console uses identical parsing code or that its response can be replaced safely.
 
 Source: https://github.com/TempleOfHorus/Xbox-360-Preservation/blob/main/X360Content.cs (especially lines 1826–1866, 2003–2043, 2208–2234).
+
+
+## Follow-up DNS correlation after removing the denylist rule
+
+After the temporary denylist entry was removed, the user opened a game listing again and confirmed that marketplace-xb.xboxlive.com appeared in the fresh NextDNS log entries. This ties a fresh DNS lookup for the hostname to the listing interaction, rather than relying only on an earlier broad log batch. Combined with the denylist test, the hostname is now directly correlated with the tested retail Marketplace game-selection flow.
+
+This still records DNS resolution only: NextDNS does not expose the HTTP request path, method, response body, or the retail parser's acceptance of that response. The exact /marketplacecatalog/v1/product/... route remains independently documented by third-party client code, not yet captured from the console.
