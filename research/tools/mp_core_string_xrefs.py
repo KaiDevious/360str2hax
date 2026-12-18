@@ -113,6 +113,10 @@ def main():
     candidate_starts=set()
     for row in pointer_context:
         if row[3]=="pdata_function_start": candidate_starts.add(int(row[2],16))
+    # Explicit follow-up targets from the prior report: inspect the helper called
+    # by the xParseXml-adjacent candidate and its nearby parser-related helpers.
+    followup_targets={0x9EC19D28,0x9EC1A7A0,0x9EC01590,0x9EC019B8}
+    candidate_starts.update(fn for fn,size,packed in funcs if fn in followup_targets)
     callers={fn:[] for fn in candidate_starts}
     for caller,insns in disasm_cache.items():
         for insn in insns:
@@ -160,7 +164,7 @@ def main():
        "Aligned pointer scan finds data words that numerically point into string bytes; it does not prove the pointer is read as a string.",
        "A static code reference does not prove the function executes in Marketplace browsing or identifies a live network endpoint.",
        "No HTTP response buffers, parser calls, or vulnerability are established by this pass."]}
-    (a.output/"mp-core-pointer-functions.json").write_text(json.dumps(candidate_functions,indent=2)+"\\n",encoding="utf-8")
+    (a.output/"mp-core-pointer-functions.json").write_text(json.dumps(candidate_functions,indent=2)+"\n",encoding="utf-8")
     (a.output/"mp-core-xref-summary.json").write_text(json.dumps(summary,indent=2)+"\n",encoding="utf-8")
     md=["# 63 — MP.Core Marketplace string cross-references","",
       f"- Verified source SHA-256: `{summary['source_sha256']}`",
