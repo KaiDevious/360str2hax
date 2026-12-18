@@ -6,6 +6,7 @@ on:
     paths:
       - ".github/workflows/research-contentexplorer-import-map.yml"
       - "research/tools/contentexplorer_import_map.py"
+      - "research/tools/disassemble_dashboard_import_targets.py"
   workflow_dispatch:
 
 permissions:
