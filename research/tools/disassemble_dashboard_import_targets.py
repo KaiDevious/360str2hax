@@ -42,6 +42,7 @@ def main():
 
     md = Cs(CS_ARCH_PPC, CS_MODE_32 | CS_MODE_BIG_ENDIAN)
     md.detail = True
+    md.skipdata = True  # preserve alignment across Xenon/VMX128 words Capstone does not decode
     records = []
     for target, label in TARGETS.items():
         offset = target - BASE
