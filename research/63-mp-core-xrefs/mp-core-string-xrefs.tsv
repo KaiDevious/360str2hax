@@ -1,1 +1,13 @@
 kind	string_address	function	instruction	completion_instruction	mnemonic_pair	string
+hi_lo_instruction_pair	0x9EBF41D8	0x9EC0A6F0	0x9EC0A738	0x9EC0A740	lis/addi	GetResponse
+hi_lo_instruction_pair	0x9EBF41D8	0x9EC0A880	0x9EC0A8C8	0x9EC0A8D0	lis/addi	GetResponse
+hi_lo_instruction_pair	0x9EBF7F2C	0x9EC16128	0x9EC16198	0x9EC161A4	lis/addi	http://xboxlive.com
+hi_lo_instruction_pair	0x9EBF7F2C	0x9EC164C8	0x9EC165B4	0x9EC165C0	lis/addi	http://xboxlive.com
+hi_lo_instruction_pair	0x9EBF7F2C	0x9EC16660	0x9EC1674C	0x9EC16758	lis/addi	http://xboxlive.com
+hi_lo_instruction_pair	0x9EBF7F2C	0x9EC167F8	0x9EC16910	0x9EC1691C	lis/addi	http://xboxlive.com
+hi_lo_instruction_pair	0x9EBF7F2C	0x9EC16D98	0x9EC16E08	0x9EC16E14	lis/addi	http://xboxlive.com
+hi_lo_instruction_pair	0x9EBF7F2C	0x9EC16EF0	0x9EC16FC8	0x9EC16FD4	lis/addi	http://xboxlive.com
+hi_lo_instruction_pair	0x9EBF7F2C	0x9EC17060	0x9EC170E0	0x9EC170F0	lis/addi	http://xboxlive.com
+hi_lo_instruction_pair	0x9EBF7F2C	0x9EC172B8	0x9EC173D8	0x9EC173E4	lis/addi	http://xboxlive.com
+hi_lo_instruction_pair	0x9EBF7F2C	0x9EC17420	0x9EC17504	0x9EC17514	lis/addi	http://xboxlive.com
+hi_lo_instruction_pair	0x9EBF7F2C	0x9EC17578	0x9EC17660	0x9EC1766C	lis/addi	http://xboxlive.com

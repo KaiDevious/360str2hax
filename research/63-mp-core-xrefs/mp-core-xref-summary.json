@@ -3,8 +3,8 @@
   "decoded_sha256": "3d94b453651177ed66a7e3a1dc9df1cffb7716c327333552f4583ba6566c4257",
   "functions": 1174,
   "matched_strings": 184,
-  "instruction_pair_xrefs": 0,
-  "functions_with_xrefs": 0,
+  "instruction_pair_xrefs": 12,
+  "functions_with_xrefs": 12,
   "aligned_pointer_hits": 39,
   "important_strings": [
     {
