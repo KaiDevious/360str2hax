@@ -49,3 +49,12 @@ No test in this plan currently demonstrates code execution.
 **User-reported result:** Marketplace opens and loads normally.
 
 **Limit:** This does not yet establish that individual listing descriptions, cover images, recommendations, or purchase-history data all load. It also does not identify the exact request or parser. The next safe observation is to open an individual game listing and note whether its description and artwork appear. Do not use malformed responses or arbitrary DNS rewrites as a first test.
+
+
+## Phase 6 — Individual Marketplace listing (pending)
+
+- [ ] Open an individual game listing from Marketplace.
+- [ ] Note whether title/description text appears.
+- [ ] Note whether cover art appears.
+
+This is a normal UI observation only. Do not inject malformed XML, substitute artwork, or rewrite the production catalog hostname.
