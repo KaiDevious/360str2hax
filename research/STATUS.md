@@ -81,3 +81,8 @@ A second candidate remote-data surface is the BING dashboard channel, dispatched
 ## EPIX manifest finding (2026-12-18)
 
 The retail 17559 dashboard's HTTP EPIX home-manifest request is documented, but the Epix reader enforces XSigner verification and rejects unsigned replacement XML. This closes the simple DNS-to-manifest-substitution hypothesis. Separately fetched child resources remain unclassified; no exploit is demonstrated. See `research/41-epix-manifest-signature-gate.md`.
+
+
+## EPIX child-resource update (2026-12-18)
+
+EPIX child resources include additional XML, images, video, and packages. Their authentication and retail parser paths are not yet classified; do not infer they bypass the signed home-manifest check or imply code execution. See `research/42-epix-child-resource-boundaries.md`.
