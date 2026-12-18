@@ -118,6 +118,18 @@ def main():
         strings.append({"address": f"0x{address:08X}", "ascii_preview": ascii_text,
                         "utf16be_preview": utf16_text})
 
+    ce_strings = []
+    for address in (0x9B1004D0, 0x9B100520, 0x9B100540, 0x9B100548, 0x9B107344):
+        off = address - ce_meta["image_base"]
+        raw_window = ce_image[off:off+128]
+        ascii_text = "".join(chr(b) if 32 <= b < 127 else "." for b in raw_window)
+        try:
+            utf16_text = raw_window.decode("utf-16-be", errors="ignore").split("\\x00", 1)[0]
+        except Exception:
+            utf16_text = ""
+        ce_strings.append({"address": f"0x{address:08X}", "ascii_preview": ascii_text,
+                           "utf16be_preview": utf16_text})
+
     result["contentexplorer"] = {
         "source_sha256": sha(ce_raw),
         "decoded_sha256": sha(ce_image),
@@ -126,6 +138,7 @@ def main():
         "startup_caller_window": ce_instructions
     }
     result["dashboard_referenced_data"] = strings
+    result["contentexplorer_referenced_data"] = ce_strings
     a.output.parent.mkdir(parents=True, exist_ok=True)
     a.output.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
     mdout = ["# 60 — Disassembly of the three resolved dashboard imports", "",
@@ -146,6 +159,9 @@ def main():
         mdout.append(f"{insn['address']}  {insn['bytes']:<8}  {insn['mnemonic']:<10} {insn['operands']}{marker}")
     mdout += ["```", "", "## Data references", ""]
     for item in result["dashboard_referenced_data"]:
+        mdout.append(f"- `{item['address']}`: ASCII `{item['ascii_preview']}`; UTF-16BE `{item['utf16be_preview']}`.")
+    mdout += ["", "## ContentExplorer referenced data", ""]
+    for item in result["contentexplorer_referenced_data"]:
         mdout.append(f"- `{item['address']}`: ASCII `{item['ascii_preview']}`; UTF-16BE `{item['utf16be_preview']}`.")
     mdout += ["", "## Limits", ""] + [f"- {x}" for x in result["limitations"]]
     a.output.with_suffix(".md").write_text("\n".join(mdout) + "\n", encoding="utf-8")
