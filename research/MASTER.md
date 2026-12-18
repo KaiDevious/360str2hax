@@ -759,3 +759,59 @@ It is a different console generation, application, protocol, and trust model. It
 - No DNS-only arbitrary code execution has been demonstrated.
 
 A lead should only be promoted to a plausible exploit when evidence identifies a stock 17559 network request, shows that attacker-controlled bytes reach a specific parser or loader, and demonstrates a reachable trust-boundary failure (for example, an actual signature-validation bypass or memory-safety flaw). Merely resolving a hostname to a different IP, serving a test document, or observing a server emulator is insufficient.
+
+
+## 35. Marketplace catalog and artwork use plain HTTP: stronger DNS/MITM lead
+
+A separate set of current community implementations gives more concrete detail about the Marketplace's public catalog and artwork endpoints.
+
+### 35.1 Catalog endpoint and feed fields
+
+The Omni360 project independently queries the public 360 catalog using:
+
+`http://catalog.xboxlive.com/Catalog/Catalog.asmx/Query?methodName=FindGames`
+
+Its request uses the same catalog parameter family seen in the 17559 reconstruction: `Locale`, `LegalLocale`, `Store`, `PageSize`, `PageNum`, `DetailView`, `OfferFilterLevel`, `UserTypes`, and `MediaTypes`. It parses Atom `entry` elements and Marketplace fields including `titleId`, `effectiveTitleId`, `fullTitle`, `reducedTitle`, `categories`, `numberOfRatings`, `ratingAggregate`, and `releaseDate`.
+
+A separate XboxChef XBLMarketplace client lists the final dashboard user-agent string as `Xbox Live Client/2.0.17559.0`, and uses the same `catalog.xboxlive.com` host and `/Catalog/Catalog.asmx/Query` route. These are useful independent corroborations of the endpoint/protocol, but neither project is the retail dashboard's parser source.
+
+Sources:
+- https://github.com/JustGillin/omni360/blob/1bbed9eeb6f4e2b46c86b17a06f14ea697d9706a/tools/make_catalog_titles.py
+- https://github.com/XboxChef/XBLMarketplace-For-PC/blob/5709a9c068c5f5c9a5962567dddc98e80703d28f/Constants.cs
+- https://github.com/lizardpeter/x360-decomp/blob/3951c8aba14899d648ce2f7a9c10e864d4d31ab3/services/live/marketplace.py
+
+### 35.2 Transport: plain HTTP is explicitly documented by independent clients
+
+Omni360's `StoreArt.h` explicitly documents catalog details and Marketplace art as plain HTTP. Its `StoreArt.cpp` constructs the same HTTP catalog URL and uses a plain HTTP GET helper for Marketplace image assets. XboxChef's client also identifies the catalog host and download host separately.
+
+The Xenia Live Hive source independently configures `CatalogUriRoot=http://catalog.xboxlive.com` and `CatalogCDNUriRoot=http://catalog-cdn.xboxlive.com`, both on port 80. This is emulator configuration evidence, not a direct packet capture from the user's console, but it aligns with the independent client implementations.
+
+Artwork path documented by Omni360:
+
+`http://download.xbox.com/content/images/66acd000-77fe-1000-9115-d802XXXXXXXX/1033/background.jpg`
+
+The same directory may contain `screenlgN.jpg` screenshot files. Omni360's documentation says its own worker fetches these as plain HTTP. Its separate implementation also parses catalog details and decodes images, but that parser is Omni360's code and must not be mistaken for Microsoft's retail parser.
+
+Sources:
+- https://github.com/JustGillin/omni360/blob/1bbed9eeb6f4e2b46c86b17a06f14ea697d9706a/src/StoreArt.h
+- https://github.com/JustGillin/omni360/blob/1bbed9eeb6f4e2b46c86b17a06f14ea697d9706a/src/StoreArt.cpp
+- https://github.com/phforner0/Xendroid-Plus/blob/6e5400e6a2a5abafbbc17f3e7203e44ab57f2fb3/emulator-core/src/main/cpp/xenia/src/xenia/kernel/xam/xam_live_hive.cc
+
+### 35.3 Security interpretation
+
+Plain HTTP means the catalog/art response is not protected by TLS at that transport layer. On a network path where DNS and routing are controlled, the hostname could in principle be redirected to a test server. This is a stronger candidate for controlled content-substitution research than the HTTPS EPIX/XMan or signed system-module paths.
+
+However, **plain HTTP does not equal code execution**. The evidence still does not establish:
+- that the user's specific Marketplace screen on retail 17559 makes a request to this exact host during the observed session;
+- the precise retail request URL and response parser implementation;
+- whether the retail parser has a memory-safety flaw or unsafe interpretation of any field;
+- whether other independent checks constrain accepted data;
+- or any route from catalog text/artwork to native code execution.
+
+The Omni360 parser is deliberately bounded in several ways, but that is only its own code. It cannot be used to infer the safety or vulnerability of `Dash.MP.Core.xex`.
+
+### 35.4 Updated lead ranking
+
+Marketplace catalog response handling is now a **stronger network-reachability lead** because the endpoint, request format, XML fields, and plain-HTTP transport are independently corroborated. It remains an **unconfirmed exploit lead** because the retail 17559 parser has not been recovered or shown vulnerable.
+
+The safest next console observation is still ordinary browsing: open one individual game listing and report whether its title/description and cover artwork render. That helps distinguish a working catalog/details path from a home-screen shell. Do not inject malformed XML, replace artwork, or redirect the production catalog hostname yet.
