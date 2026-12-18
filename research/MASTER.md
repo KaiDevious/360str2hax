@@ -824,3 +824,12 @@ The 17559 module staging data identifies `Dash.MP.Core.xex` (729,088 bytes; SHA-
 More importantly, the system-online manifest names extension modules and XAM downloads missing modules from `download.xbox.com` by SHA-1. The manifest is a signed `XMNP`/`xonm` object verified with system key 0, and the downloaded modules are checked against manifest-listed SHA-1 values. DNS redirection alone therefore cannot replace these modules with arbitrary bytes. This separates the plain-HTTP Marketplace catalog data path from the signed executable-extension delivery path.
 
 Sources: https://github.com/lizardpeter/x360-decomp/blob/3951c8aba14899d648ce2f7a9c10e864d4d31ab3/tools/stage_system_ext_modules.py ; https://github.com/lizardpeter/x360-decomp/blob/3951c8aba14899d648ce2f7a9c10e864d4d31ab3/tools/stage_system_aux_partition.py ; https://github.com/lizardpeter/x360-decomp/blob/3951c8aba14899d648ce2f7a9c10e864d4d31ab3/docs/live-service.md
+
+
+## 37. Marketplace has separate catalog and purchase-history paths
+
+The retail reconstruction documents two different transports. Catalog browsing / FindGames uses `http://catalog.xboxlive.com/Catalog/Catalog.asmx/Query?methodName=FindGames` and returns Atom XML; independent clients also document this endpoint as plain HTTP. Purchase history is different: `Dash.MP.Core` sends `POST /xbos/history.asmx/Query` through Xbox Live's secure gateway on service port 9, with `methodName=PurchaseHistory` and catalog-protocol Names/Values pairs. That request is inside the gateway association, not a normal DNS-routed request to the catalog host. The reconstruction says catalog and history answers are consumed by the same feed/query engine, but it does not provide a full decompilation of the retail parser.
+
+Implication: the plain-HTTP catalog request is the DNS-relevant data path; purchase-history traffic is not equivalently controllable by DNS. A changed UI/catalog response is not code execution. Full report: `research/37-marketplace-two-network-paths.md`.
+
+Sources: https://github.com/lizardpeter/x360-decomp/blob/3951c8aba14899d648ce2f7a9c10e864d4d31ab3/services/live/marketplace.py ; https://github.com/lizardpeter/x360-decomp/blob/3951c8aba14899d648ce2f7a9c10e864d4d31ab3/docs/live-service.md ; https://github.com/JustGillin/omni360/blob/1bbed9eeb6f4e2b46c86b17a06f14ea697d9706a/tools/make_catalog_titles.py
