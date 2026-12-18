@@ -11,6 +11,13 @@
 
 ## Best current lead: Marketplace ContentExplorer/catalog path
 
+- Corrected import-table location: `analysis/sop_dash_mp_contentexplorer_lex_17559/imports.tsv` in the pinned 17559 source.
+- ContentExplorer's three dashboard imports are ordinals `0x2C84`, `0x2CAE`, `0x2CCF`, with thunks `0x9B106300`, `0x9B1062E0`, `0x9B1062F0` respectively. It has 36 kernel imports and no direct XAM imports in the recorded table.
+- The three dashboard ordinals have not yet been resolved to export target names/addresses; the call sites using these thunks remain untraced.
+- See [56 — ContentExplorer import thunks](56-contentexplorer-import-thunks.md).
+
+
+
 - Pinned 17559 ContentExplorer identity: source SHA-256 `6ef972c81031f2b557bf9510afeaddc42145bc29b9a0eeddefd980ca52d51ea1`; decoded SHA-256 `ffb64d56258c99317a836459b0c4438c408c5ee6c1ceb4e85c1f8c8174b1fa1f`; base `0x9B100000`; size 1,343,488 bytes; entry `0x9B102000`; 59 PDATA functions.
 - Import census: 3 `dash.xex`, 36 `xboxkrnl.exe`, no direct XAM imports. This does not rule out indirect networking through dashboard wrappers or kernel APIs.
 - Expected generated import table `analysis/sop_dash_mp_contentexplorer_17559/imports.tsv` was not retrievable; exact imported ordinals and callers remain unknown.
