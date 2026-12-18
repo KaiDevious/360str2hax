@@ -8,6 +8,13 @@ This folder is the consolidated research archive for the **360str2hax** project.
 - [Test plan and observations](TEST_PLAN.md) — NextDNS configuration tests and console-side observations.
 - [Research status](STATUS.md) — concise current verdict and next investigation targets.
 
+## Latest focused reports
+
+- [48 — Unsigned EPIX override is a local patch, not a DNS bypass](48-unsigned-epix-override-is-local.md)
+- [47 — LUAXZP signature and staging gate](47-luaxzp-signature-and-staging-gate.md)
+- [46 — Current EPIX LZP presence check](46-current-epix-lzp-presence-check.md)
+- [45 — LZP Lua tile package lead](45-lzp-lua-tile-package-lead.md)
+
 ## Scope
 
 Target: retail Xbox 360 Slim, Trinity motherboard, dashboard 17559.
@@ -23,4 +30,4 @@ Project constraints: DNS-only entry point; no USB, game/save trigger, soldering,
 
 ## Current verdict
 
-**No DNS-only code-execution path has been demonstrated.** Marketplace feed parsing is an open research lead; EPIX and system-online module delivery are confirmed network paths with documented signature/integrity checks. The full reasoning and citations are in [MASTER.md](MASTER.md).
+**No DNS-only code-execution path has been demonstrated.** Marketplace feed parsing remains an open research lead; EPIX and system-online module delivery have documented signature/integrity checks. The new EPIX override analysis is a local dashboard-side research patch, not a remotely triggerable DNS bypass. The full reasoning and citations are in [MASTER.md](MASTER.md).
