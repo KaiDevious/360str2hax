@@ -11,6 +11,13 @@
 
 ## Best current lead: Marketplace ContentExplorer/catalog path
 
+- Pinned 17559 ContentExplorer identity: source SHA-256 `6ef972c81031f2b557bf9510afeaddc42145bc29b9a0eeddefd980ca52d51ea1`; decoded SHA-256 `ffb64d56258c99317a836459b0c4438c408c5ee6c1ceb4e85c1f8c8174b1fa1f`; base `0x9B100000`; size 1,343,488 bytes; entry `0x9B102000`; 59 PDATA functions.
+- Import census: 3 `dash.xex`, 36 `xboxkrnl.exe`, no direct XAM imports. This does not rule out indirect networking through dashboard wrappers or kernel APIs.
+- Expected generated import table `analysis/sop_dash_mp_contentexplorer_17559/imports.tsv` was not retrievable; exact imported ordinals and callers remain unknown.
+- See [55 — ContentExplorer 17559 binary boundary](55-contentexplorer-17559-binary-boundary.md).
+
+
+
 - New routing evidence maps `gamesmp:` to `Dash.MP.ContentExplorer.lex`; historical/community XML templates corroborate this route. Xenia's route table is reference code, not a retail 17559 function trace.
 - Investigate ContentExplorer alongside MP.Core; the retail module/function that fetches and parses FindGames remains unknown.
 
