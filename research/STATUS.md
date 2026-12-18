@@ -91,3 +91,8 @@ EPIX child resources include additional XML, images, video, and packages. Their 
 ## EPIX parser trace status (2026-12-18)
 
 Retail 17559 trace landmarks cover the manifest reader and some slot/config handling, but not the child-resource fetch/validation/consumer pipeline. Treat child resources as unclassified—not unsigned or executable. See `research/43-epix-retail-parser-trace-gap.md`.
+
+
+## EPIX child-resource inventory (2026-12-18)
+
+The reconstructed service models image, WMV, LZP/opaque package, and XML resources. Retail use, integrity checks, and consumer semantics remain unknown. The `.lzp` extension is a classification lead, not evidence of executable content. See `research/44-epix-child-resource-types.md`.
