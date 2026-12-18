@@ -883,3 +883,8 @@ The pinned source describes the post-2024/current EPIX layout as the home plus t
 ## 47. LUAXZP signature and staging-mode gate
 
 Historical EPIX manifests explicitly tag `.lzp` resources as `LUAXZP` Lua/XUI tile packages. The 2024 reverse-engineering write-up says `XamVerifyXSignerSignature` verifies dashboard manifests and Lua scripts; Preview Tool's `XamSetStagingMode` enabled a staging/dev signature exception, but the author notes the dashboard no longer appeared to request that exception. This was a Preview Tool/staging-mode route, not a DNS-only retail route. Retail 17559's home manifest is independently confirmed to use XSigner verification. Exact child-LUAXZP retail call site remains untraced. See `research/47-luaxzp-signature-and-staging-gate.md`.
+
+
+## 48. Unsigned EPIX override is a local patch, not a DNS bypass
+
+Pinned `lizardpeter/x360-decomp` source `enhanced/metro_unsigned_epix.hpp` documents an opt-in build-time patch for the research dashboard. Stock 17559 requests EPIX home with flags `0x723`; the `0x100` bit invokes XSigner verification. The patch adds `0x2000` (unsigned-content mode) and separately calculates a SHA-1 digest for accepted unsigned content so the manifest reader can detect changes. This explains both the stock trust gate and an implementation detail of controlled modified-environment testing. It does not provide a remote trigger: DNS cannot change the dashboard's request flags or patch its digest buffer. No change to the stock retail DNS-only verdict. Full report: `research/48-unsigned-epix-override-is-local.md`.
