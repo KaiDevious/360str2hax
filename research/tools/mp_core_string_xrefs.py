@@ -115,7 +115,7 @@ def main():
         if row[3]=="pdata_function_start": candidate_starts.add(int(row[2],16))
     # Explicit follow-up targets from the prior report: inspect the helper called
     # by the xParseXml-adjacent candidate and its nearby parser-related helpers.
-    followup_targets={0x9EC19D28,0x9EC1A7A0,0x9EC01590,0x9EC019B8}
+    followup_targets={0x9EC19D28,0x9EC1A7A0,0x9EC01590,0x9EC019B8,\n                      0x9EC1A510,0x9EC19ED8,0x9EC1A1F0,0x9EC1A648,\n                      0x9EC1C938,0x9EC1D310,0x9EC1A7A0}
     candidate_starts.update(fn for fn,size,packed in funcs if fn in followup_targets)
     callers={fn:[] for fn in candidate_starts}
     for caller,insns in disasm_cache.items():
