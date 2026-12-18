@@ -13,11 +13,14 @@
 
 - Marketplace opens normally on the target console (user report).
 - 17559 uses `Dash.MP.Core.xex` for Marketplace and `Dash.MP.ContentExplorer.lex` for recommendation slots.
+- Pinned MP.Core identity: source SHA-256 `b47f40d0e53fdb887b8a289c95e955fd81e2165354453a1becb129ec75829631`; decoded SHA-256 `3d94b453651177ed66a7e3a1dc9df1cffb7716c327333552f4583ba6566c4257`; image base `0x9EBF0000`; size 716,800 bytes; entry `0x9EC00000`; 1,174 PDATA functions.
+- The module has 132 dash, 100 XAM, and 80 kernel imports. This is structural metadata, not a parser call graph.
 - The reconstruction documents Atom/XML catalog feeds and a shared catalog/purchase-history query engine.
 - The available Python Marketplace implementation is server-side emulation, not the retail parser.
+- Expected generated import table `analysis/sop_dash_mp_core_17559/imports.tsv` was not retrievable from the public repository at the checked commit. Targeted searches did not expose function-level parser references.
 - Individual listing descriptions/artwork have not yet been confirmed in the user's observation.
-- No public function-level retail parser map or parser-specific memory-safety analysis was found in targeted searches.
-- Next useful evidence: exact stock-console request/response observation or a retail MP.Core function map. Do not inject malformed XML or redirect production endpoints.
+- Next useful evidence: a public decoded MP.Core function map or exact stock-console request/response observation. Do not inject malformed XML or redirect production endpoints.
+- See [53 — MP.Core function-map availability check](53-mp-core-function-map-availability.md).
 
 ## Confirmed network paths with trust boundaries
 
@@ -30,7 +33,7 @@
 ## EPIX/LUAXZP generation boundary
 
 - Historical EPIX XML pairs `EcNavToDashApp` with `.lzp` URLs and `LUAXZP` type tags.
-- A new public reverse-engineering project maps the `EpixCmd` command table and jump-table dispatcher for **NXE 9199**.
+- A public reverse-engineering project maps the `EpixCmd` command table and jump-table dispatcher for **NXE 9199**.
 - That project explicitly concerns the older NXE dashboard. Its command IDs, addresses, and scene loader must not be projected onto Metro/17559.
 - Searches did not find a corresponding 17559 retail `EcNavToDashApp` handler or child-package fetch/validation path.
 - Exact 17559 LUAXZP package loader and validation flags remain untraced.
@@ -62,7 +65,7 @@ Do not call a lead an exploit until evidence shows:
 - [35 — Marketplace HTTP transport](35-marketplace-http-transport.md)
 - [36 — Marketplace module boundary](36-marketplace-module-boundary.md)
 - [37 — Marketplace two network paths](37-marketplace-two-network-paths.md)
-- [38 — Retail Marketplace parser research gap](38-retail-marketplace-parser-research-gap.md)
+- [38 — Retail Marketplace parser research gap](38-retail-marketplace-parser-trace-gap.md)
 - [39 — Marketplace module artifact check](39-marketplace-module-artifact-check.md)
 - [40 — Bing/Search channel path](40-bing-search-channel-path.md)
 
@@ -82,7 +85,8 @@ Marketplace catalog FindGames is documented as a direct plain-HTTP request to `c
 - [50 — LUAXZP child dispatch and validation gap](50-luaxzp-child-dispatch-and-validation-gap.md)
 - [51 — LUAXZP signature-verification evidence](51-luaxzp-signature-verification-evidence.md)
 - [52 — NXE EPIX dispatcher generation boundary](52-nxe-epix-dispatch-generation-boundary.md)
+- [53 — MP.Core function-map availability check](53-mp-core-function-map-availability.md)
 
 ## Current verdict
 
-**No DNS-only code-execution path has been demonstrated.** Marketplace plain-HTTP catalog parsing remains an open lead. EPIX home-manifest substitution is blocked by the documented stock signature check; child-resource handling remains unknown. Signed system-online module delivery remains protected. The NXE 9199 command-dispatch findings are not evidence of the 17559 command handler. Keep the investigation evidence-led and separate network redirection from code execution.
+**No DNS-only code-execution path has been demonstrated.** Marketplace plain-HTTP catalog parsing remains an open lead. We now have a pinned 17559 MP.Core binary identity, but not its retail catalog parser call graph or a demonstrated parser flaw. EPIX home-manifest substitution is blocked by the documented stock signature check; child-resource handling remains unknown. Signed system-online module delivery remains protected. Keep the investigation evidence-led and separate network redirection from code execution.
