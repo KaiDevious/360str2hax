@@ -1,0 +1,139 @@
+#!/usr/bin/env python3
+"""Cross-reference Marketplace strings in pinned retail 17559 Dash.MP.Core.xex.
+
+Static-only: scans decoded PPC instructions for lis/addis + addi/ori address
+construction and scans aligned image words for pointers into identified strings.
+It does not emulate code or infer runtime request behavior.
+"""
+import argparse, csv, hashlib, json, re, sys
+from pathlib import Path
+from capstone import Cs, CS_ARCH_PPC, CS_MODE_32, CS_MODE_BIG_ENDIAN
+
+SOURCE_SHA = "b47f40d0e53fdb887b8a289c95e955fd81e2165354453a1becb129ec75829631"
+IMAGE_SHA = "3d94b453651177ed66a7e3a1dc9df1cffb7716c327333552f4583ba6566c4257"
+BASE = 0x9EBF0000
+SIZE = 716800
+TERMS = re.compile(r"marketplacecatalog|catalog/catalog|findgames|findgameoffers|httpget|httppost|queryresult|catalog|marketplace|response|xml|http", re.I)
+
+def sha(b): return hashlib.sha256(b).hexdigest()
+def s16(x): return x - 0x10000 if x & 0x8000 else x
+def write_tsv(p, header, rows):
+    with p.open("w", newline="", encoding="utf-8") as f:
+        w=csv.writer(f, delimiter="\t", lineterminator="\n"); w.writerow(header); w.writerows(rows)
+
+def main():
+    ap=argparse.ArgumentParser()
+    ap.add_argument("--upstream",type=Path,required=True)
+    ap.add_argument("--lzx",type=Path,required=True)
+    ap.add_argument("--output",type=Path,required=True)
+    a=ap.parse_args()
+    sys.path.insert(0,str(a.upstream/"tools"))
+    from decode_image import decode
+    from analyze_decoded import pe_info
+    src=a.upstream/"originals/x360/Xbox360-Metro-V2-17559/live/system-online/CDB0C5E353DE33EB87479C8770756D70F1B525E6/Dash.MP.Core.xex"
+    raw=src.read_bytes()
+    if sha(raw)!=SOURCE_SHA: raise SystemExit("MP.Core source SHA-256 mismatch")
+    image,meta=decode(raw,a.lzx)
+    if meta["image_base"]!=BASE or meta["sha256"]!=IMAGE_SHA or len(image)!=SIZE:
+        raise SystemExit("MP.Core decoded identity mismatch")
+    pe=pe_info(image,BASE); funcs=pe.pop("functions")
+    md=Cs(CS_ARCH_PPC,CS_MODE_32|CS_MODE_BIG_ENDIAN); md.detail=True; md.skipdata=True
+
+    strings=[]
+    i=0
+    while i<len(image):
+        if 32<=image[i]<127:
+            j=i+1
+            while j<len(image) and 32<=image[j]<127: j+=1
+            if j-i>=4:
+                st=image[i:j].decode("ascii","replace")
+                if TERMS.search(st): strings.append({"address":BASE+i,"text":st[:512]})
+            i=j
+        else: i+=1
+    strings.sort(key=lambda x:x["address"])
+    by_addr={x["address"]:x["text"] for x in strings}
+    # Direct references: reconstruct common PowerPC high/low address pairs.
+    xrefs=[]
+    disasm_cache={}
+    for start,size,packed in funcs:
+        off=start-BASE
+        if off<0 or off+size>len(image): continue
+        ins=list(md.disasm(image[off:off+size],start))
+        disasm_cache[start]=ins
+        for k,insn in enumerate(ins):
+            if insn.mnemonic not in ("lis","addis"): continue
+            m=re.match(r"r(\d+),\s*(?:r\d+,\s*)?(0x[0-9a-fA-F]+|-?\d+)",insn.op_str)
+            if not m: continue
+            reg=int(m.group(1)); hi=int(m.group(2),0)&0xffff
+            # lis/addis immediate is shifted by 16. Search nearby addi/ori using same register.
+            for nxt in ins[k+1:k+5]:
+                if nxt.mnemonic not in ("addi","addis","ori"): continue
+                nums=re.findall(r"(?:r\d+|0x[0-9a-fA-F]+|-?\d+)",nxt.op_str)
+                if len(nums)<3 or nums[0]!=f"r{reg}" or nums[1]!=f"r{reg}": continue
+                try: lo=int(nums[2],0)&0xffff
+                except ValueError: continue
+                target=((hi<<16)+(s16(lo) if nxt.mnemonic=="addi" else lo))&0xffffffff
+                if target in by_addr:
+                    xrefs.append({"kind":"hi_lo_instruction_pair","string_address":target,
+                                  "string":by_addr[target],"function":start,"instruction":insn.address,
+                                  "completion_instruction":nxt.address,"mnemonic_pair":insn.mnemonic+"/"+nxt.mnemonic})
+    # Aligned data pointer references to exact string starts and interior bytes.
+    pointer_rows=[]
+    string_ranges=[]
+    for x in strings:
+        string_ranges.append((x["address"],x["address"]+len(x["text"])+1,x["address"],x["text"]))
+    for off in range(0,len(image)-3,4):
+        val=int.from_bytes(image[off:off+4],"big")
+        for lo,hi,sa,st in string_ranges:
+            if lo<=val<hi:
+                pointer_rows.append((f"0x{BASE+off:08X}",f"0x{val:08X}",f"0x{sa:08X}",st[:180]))
+                break
+    # Deduplicate xrefs and make function disassembly excerpts for matched functions.
+    uniq={}
+    for x in xrefs: uniq[(x["function"],x["instruction"],x["string_address"])]=x
+    xrefs=list(uniq.values())
+    xrefs.sort(key=lambda x:(x["function"],x["instruction"]))
+    refs_by_func={}
+    for x in xrefs: refs_by_func.setdefault(x["function"],[]).append(x)
+    a.output.mkdir(parents=True,exist_ok=True)
+    write_tsv(a.output/"mp-core-string-xrefs.tsv",
+      ["kind","string_address","function","instruction","completion_instruction","mnemonic_pair","string"],
+      [(x["kind"],f"0x{x['string_address']:08X}",f"0x{x['function']:08X}",f"0x{x['instruction']:08X}",f"0x{x['completion_instruction']:08X}",x["mnemonic_pair"],x["string"]) for x in xrefs])
+    write_tsv(a.output/"mp-core-string-pointers.tsv",
+      ["pointer_location","pointer_value","string_address","string"],
+      pointer_rows)
+    (a.output/"mp-core-xref-functions.json").write_text(json.dumps([
+      {"function":f"0x{fn:08X}","size":next(z for s,z,p in funcs if s==fn),
+       "references":refs,
+       "disassembly":[{"address":f"0x{i.address:08X}","bytes":i.bytes.hex().upper(),"mnemonic":i.mnemonic,"operands":i.op_str}
+         for i in disasm_cache[fn]]}
+      for fn,refs in sorted(refs_by_func.items())],indent=2)+"\n",encoding="utf-8")
+    summary={"source_sha256":sha(raw),"decoded_sha256":sha(image),"functions":len(funcs),
+      "matched_strings":len(strings),"instruction_pair_xrefs":len(xrefs),
+      "functions_with_xrefs":len(refs_by_func),"aligned_pointer_hits":len(pointer_rows),
+      "important_strings":[{"address":f"0x{x['address']:08X}","string":x["text"]} for x in strings if re.search(r"marketplacecatalog|Catalog/Catalog|FindGames|FindGameOffers|HttpGet|HttpPost|QueryResult",x["text"],re.I)],
+      "limits":["The scan recognizes only common lis/addis followed by addi/ori sequences within four decoded instructions; other compiler sequences and register copies can be missed.",
+       "Aligned pointer scan finds data words that numerically point into string bytes; it does not prove the pointer is read as a string.",
+       "A static code reference does not prove the function executes in Marketplace browsing or identifies a live network endpoint.",
+       "No HTTP response buffers, parser calls, or vulnerability are established by this pass."]}
+    (a.output/"mp-core-xref-summary.json").write_text(json.dumps(summary,indent=2)+"\n",encoding="utf-8")
+    md=["# 63 — MP.Core Marketplace string cross-references","",
+      f"- Verified source SHA-256: `{summary['source_sha256']}`",
+      f"- Verified decoded SHA-256: `{summary['decoded_sha256']}`",
+      f"- PDATA functions scanned: {len(funcs)}",
+      f"- Candidate strings: {len(strings)}",
+      f"- Instruction-pair references: {len(xrefs)}",
+      f"- Functions with references: {len(refs_by_func)}",
+      f"- Aligned pointer hits: {len(pointer_rows)}","",
+      "## Important string references",""]
+    for x in summary["important_strings"]: md.append(f"- `{x['address']}`: `{x['string']}`")
+    md += ["","## Referencing functions",""]
+    for fn,refs in sorted(refs_by_func.items()):
+        md.append(f"### Function `0x{fn:08X}`")
+        for x in refs: md.append(f"- `0x{x['instruction']:08X}`: references `0x{x['string_address']:08X}` ({x['string']}) via {x['mnemonic_pair']}.")
+        md.append("")
+    md += ["## Limits",""]+[f"- {x}" for x in summary["limits"]]
+    md += ["","This is a candidate static cross-reference report. It is not a complete PPC data-flow analysis or a runtime request/parser trace."]
+    (a.output/"mp-core-xref-report.md").write_text("\n".join(md)+"\n",encoding="utf-8")
+    print(json.dumps(summary,indent=2))
+if __name__=="__main__": main()
