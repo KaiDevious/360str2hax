@@ -71,3 +71,8 @@ No public function-level decompilation or memory-safety analysis of the retail `
 ## Marketplace binary analysis update (2026-12-18)
 
 The pinned MP.Core binary is identified, but targeted searches and candidate artifact-path checks found no public function-level parser map. Aggregate XHTTP imports cannot be attributed to MP.Core. Parser vulnerability remains unproven. See `research/39-marketplace-module-artifact-check.md`.
+
+
+## Bing/Search path update (2026-12-18)
+
+A second candidate remote-data surface is the BING dashboard channel, dispatched to `Dash.Search.lex`; archived manifests pass an HTTPS `ImageURL` at `compass-ssl.xboxlive.com`. The Search module itself is delivered as a signed/hash-validated online extension. This is a data-path lead, not an exploit, and the exact retail 17559 request/parser behavior is unconfirmed. See `research/40-bing-search-channel-path.md`.
