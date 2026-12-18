@@ -7,6 +7,7 @@ on:
       - ".github/workflows/research-contentexplorer-import-map.yml"
       - "research/tools/contentexplorer_import_map.py"
       - "research/tools/disassemble_dashboard_import_targets.py"
+      - "research/tools/mp_core_string_xrefs.py"
   workflow_dispatch:
 
 permissions:
