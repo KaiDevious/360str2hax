@@ -51,3 +51,8 @@ Do not call a lead an exploit until evidence shows:
 Independent Xbox 360 clients document `catalog.xboxlive.com/Catalog/Catalog.asmx/Query` and Marketplace artwork on `download.xbox.com` as plain HTTP. Xenia's Live Hive defaults independently configure the catalog roots as HTTP on port 80. This makes Marketplace a stronger candidate for controlled content-path research than HTTPS/signed EPIX or system modules.
 
 Caveat: independent client code is not the retail `Dash.MP.Core.xex` parser. No parser flaw or code execution is demonstrated. Next safe observation: open an individual game listing and check whether its details and artwork load.
+
+
+## Marketplace module-boundary finding (2026-12-17)
+
+The 17559 Marketplace core is identified as `Dash.MP.Core.xex`; recommendation slots use `Dash.MP.ContentExplorer.lex`. Available reconstruction artifacts include import tables and function counts, not a confirmed complete decompilation of the retail catalog parser. Missing system-online modules are fetched by SHA-1 according to a signed system-online manifest (`XMNP`/`xonm`, system key 0). Thus DNS redirection alone cannot substitute arbitrary executable module bytes. Keep the plain-HTTP catalog feed as the data-parser lead; do not conflate it with signed module delivery. Full report: `research/36-marketplace-module-boundary.md`.
