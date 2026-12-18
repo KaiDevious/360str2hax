@@ -21,16 +21,26 @@
 
 ## Confirmed network paths with trust boundaries
 
-- EPIX/LUAXZP can historically deliver dashboard Lua/XUI content, but retail signature checks are documented.
-- XAM can download system-online extensions, but the system-online manifest and module trust checks are documented.
+- EPIX/LUAXZP can historically deliver dashboard Lua/XUI content, but published analysis documents XSigner verification for dashboard Lua scripts.
+- The 17559 EPIX home-manifest reader has a documented XSigner signature check.
+- XAM system-online extensions are delivered through a signed manifest and module hash checks.
 - DNS redirection alone does not defeat HTTPS validation, XSigner/RSA signatures, or Microsoft system-manifest signatures.
-- A new local research patch documents how an opt-in modified dashboard can set EPIX unsigned-content flags and compute a replacement digest. This is a local code patch in the research environment, not a DNS-triggerable switch on stock retail hardware.
+- A local research patch can opt into unsigned EPIX home acceptance and calculate a replacement digest; it changes dashboard code and is not a DNS-triggerable switch on stock retail hardware.
+
+## EPIX/LUAXZP generation boundary
+
+- Historical EPIX XML pairs `EcNavToDashApp` with `.lzp` URLs and `LUAXZP` type tags.
+- A new public reverse-engineering project maps the `EpixCmd` command table and jump-table dispatcher for **NXE 9199**.
+- That project explicitly concerns the older NXE dashboard. Its command IDs, addresses, and scene loader must not be projected onto Metro/17559.
+- Searches did not find a corresponding 17559 retail `EcNavToDashApp` handler or child-package fetch/validation path.
+- Exact 17559 LUAXZP package loader and validation flags remain untraced.
+- See [52 — NXE EPIX dispatcher generation boundary](52-nxe-epix-dispatch-generation-boundary.md), plus reports 41–51.
 
 ## Other known exploit families
 
 - BadUpdate/ABadAvatar: real software entry paths, but documented chains require local files/storage and/or a game/save route.
 - IPTVHaxx: published 17559-relevant hypervisor exploit family, but demonstrated chain requires game/save and USB.
-- These are useful comparisons, not solutions under this project's constraints.
+- These are useful comparisons, not solutions under the project's constraints.
 
 ## DNS test status
 
@@ -61,9 +71,6 @@ Marketplace catalog FindGames is documented as a direct plain-HTTP request to `c
 ## EPIX findings
 
 - [49 — Concrete LUAXZP child-package URLs](49-luaxzp-child-package-url-evidence.md)
-
-Archived EPIX manifests contain explicit `LUAXZP` child-package URLs. One historical example uses plain HTTP on `compass.xboxlive.com`; other examples use HTTPS on `compass-ssl.xbox.com`. This establishes a concrete historical child-resource format/URL lead, but not a current stock 17559 request or an unsigned-package acceptance path. Package signature/hash validation remains unknown.
-
 - [41 — EPIX manifest signature gate](41-epix-manifest-signature-gate.md)
 - [42 — EPIX child-resource boundaries](42-epix-child-resource-boundaries.md)
 - [43 — Retail EPIX parser trace gap](43-epix-retail-parser-trace-gap.md)
@@ -72,29 +79,10 @@ Archived EPIX manifests contain explicit `LUAXZP` child-package URLs. One histor
 - [46 — Current EPIX LZP presence check](46-current-epix-lzp-presence-check.md)
 - [47 — LUAXZP signature and staging gate](47-luaxzp-signature-and-staging-gate.md)
 - [48 — Unsigned EPIX override is a local patch](48-unsigned-epix-override-is-local.md)
-
-The 17559 EPIX home manifest reader checks XSigner signatures. Historical LUAXZP packages existed in preview/test layouts, but current retail use and child-package validation remain untraced. The new source file `enhanced/metro_unsigned_epix.hpp` adds an opt-in local patch that enables unsigned EPIX home acceptance and calculates a digest for modified content. This is useful for controlled research in a modified environment only; it does not change the stock retail verdict.
+- [50 — LUAXZP child dispatch and validation gap](50-luaxzp-child-dispatch-and-validation-gap.md)
+- [51 — LUAXZP signature-verification evidence](51-luaxzp-signature-verification-evidence.md)
+- [52 — NXE EPIX dispatcher generation boundary](52-nxe-epix-dispatch-generation-boundary.md)
 
 ## Current verdict
 
-**No DNS-only code-execution path has been demonstrated.** Marketplace plain-HTTP catalog parsing remains an open lead. EPIX home-manifest substitution is blocked by the documented stock signature check; child-resource handling remains unknown. Signed system-online module delivery remains protected. Keep the investigation evidence-led and separate network redirection from code execution.
-
-
-## Latest EPIX/LUAXZP finding (report 50)
-
-- Historical XML explicitly pairs `EcNavToDashApp` with a child `.lzp` URL and `LUAXZP` type tag.
-- A plain-HTTP Compass URL appears in the archived manifest, but it is historical evidence only.
-- Retail 17559 command dispatch, package download path, and child-package signature/integrity checks remain untraced.
-- `luaext.xex` itself is a separate signed system-online extension; DNS cannot simply replace it with arbitrary code.
-- No DNS-only unsigned Lua execution or code execution demonstrated.
-
-Next: trace the retail command dispatcher and package-validation chain, then establish whether current signed 17559 content references such a package.
-
-
-## LUAXZP signature finding (report 51)
-
-- Published dashboard reverse-engineering explicitly documents XSigner verification for dashboard Lua scripts.
-- Unsigned acceptance in staging/dev mode requires a caller-supplied allow-untrusted flag; staging mode alone is not a blanket bypass.
-- The author reports the relevant dashboard path no longer appeared to pass that flag.
-- Exact retail 17559 LUAXZP loader and validation call site remain untraced.
-- DNS-only unsigned Lua execution remains unproven.
+**No DNS-only code-execution path has been demonstrated.** Marketplace plain-HTTP catalog parsing remains an open lead. EPIX home-manifest substitution is blocked by the documented stock signature check; child-resource handling remains unknown. Signed system-online module delivery remains protected. The NXE 9199 command-dispatch findings are not evidence of the 17559 command handler. Keep the investigation evidence-led and separate network redirection from code execution.
