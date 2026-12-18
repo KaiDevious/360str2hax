@@ -868,3 +868,8 @@ Pinned 17559 instrumentation identifies the manifest reader (`9232F518`), status
 ## 44. EPIX child-resource type inventory
 
 The reconstructed EPIX service models `.jpg`, `.jpeg`, `.png`, `.wmv`, `.lzp`, and `.xml` child resources, with separate locale/name XML lookup and asset-path routing. `.lzp` is served as opaque `application/octet-stream`; its semantics are unknown. This is server-side reconstruction evidence only, not proof that the retail 17559 client uses each type or how it validates/consumes them. Full report: `research/44-epix-child-resource-types.md`.
+
+
+## 45. LZP Lua tile package lead
+
+The x360-decomp docs explicitly call `.lzp` resources Lua tile packages in historical 2012 EPIX test layouts (advertising, LiveTV, XpSlot); a 2011 preview names `Dashboard.Slot.Advertising.lzp`. These are preview/test examples, not proof current retail 17559 downloads LZP. `luaext.xex` is a separate signed/hash-checked system-online Lua runtime module. LZP container format, package integrity policy, and retail consumer path remain unknown. See `research/45-lzp-lua-tile-package-lead.md`.
