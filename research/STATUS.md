@@ -66,3 +66,8 @@ Catalog FindGames is documented as a direct plain-HTTP request to `catalog.xboxl
 ## Retail Marketplace parser status (2026-12-17)
 
 No public function-level decompilation or memory-safety analysis of the retail `Dash.MP.Core.xex` feed parser was found in the targeted searches. Available Python code is a server-side emulator; Omni360 is an independent client. Neither establishes retail parser behavior. Catalog HTTP remains a lead, not an exploit. Report: `research/38-retail-marketplace-parser-research-gap.md`.
+
+
+## Marketplace binary analysis update (2026-12-18)
+
+The pinned MP.Core binary is identified, but targeted searches and candidate artifact-path checks found no public function-level parser map. Aggregate XHTTP imports cannot be attributed to MP.Core. Parser vulnerability remains unproven. See `research/39-marketplace-module-artifact-check.md`.
