@@ -58,6 +58,7 @@ jobs:
           python research/tools/contentexplorer_import_map.py --upstream upstream --lzx build/lzx_adapter.so --output research/59-contentexplorer-import-map.json
           python research/tools/disassemble_dashboard_import_targets.py --upstream upstream --lzx build/lzx_adapter.so --output research/60-dashboard-import-targets.json
           python research/tools/analyze_mp_core.py --upstream upstream --lzx build/lzx_adapter.so --kernel-table build/reference/xboxkrnl_table.inc --xam-table build/reference/xam_table.inc --output research/62-mp-core
+          python research/tools/mp_core_string_xrefs.py --upstream upstream --lzx build/lzx_adapter.so --output research/63-mp-core-xrefs
 
       - name: Upload machine-readable result
         uses: actions/upload-artifact@v4
@@ -69,6 +70,7 @@ jobs:
             research/60-dashboard-import-targets.json
             research/60-dashboard-import-targets.md
             research/62-mp-core/
+            research/63-mp-core-xrefs/
           retention-days: 30
 
       - name: Commit verified report
@@ -77,10 +79,10 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add research/59-contentexplorer-import-map.json research/59-contentexplorer-import-map.md research/60-dashboard-import-targets.json research/60-dashboard-import-targets.md research/62-mp-core/
+          git add research/59-contentexplorer-import-map.json research/59-contentexplorer-import-map.md research/60-dashboard-import-targets.json research/60-dashboard-import-targets.md research/62-mp-core/ research/63-mp-core-xrefs/
           if git diff --cached --quiet; then
             echo "No report changes."
             exit 0
           fi
-          git commit -m "Analyze retail 17559 Marketplace core imports and strings"
+          git commit -m "Cross-reference retail 17559 Marketplace core strings"
           git push origin HEAD:main
