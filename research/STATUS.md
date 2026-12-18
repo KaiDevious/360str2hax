@@ -11,6 +11,10 @@
 
 ## Best current lead: Marketplace ContentExplorer/catalog path
 
+- **New direct console observation (report 57):** NextDNS logs show `marketplace-xb.xboxlive.com`; temporarily denying that hostname prevented the user from opening/clicking Marketplace games. Restoring it restores the baseline. This confirms a dependency for the tested game-selection flow, not yet the exact request or response parser.
+- Independent preservation code documents `http://marketplace-xb.xboxlive.com/marketplacecatalog/v1/product/<locale>` returning XML product entries. This is a stronger candidate than assuming the older `catalog.xboxlive.com` Atom `FindGames` route is the active request. Exact retail request/response linkage remains to be traced.
+- See [57 — Live Marketplace host dependency and XML API](57-marketplace-xb-live-host-and-xml-api.md).
+
 - Corrected import-table location: `analysis/sop_dash_mp_contentexplorer_lex_17559/imports.tsv` in the pinned 17559 source.
 - ContentExplorer's three dashboard imports are ordinals `0x2C84`, `0x2CAE`, `0x2CCF`, with thunks `0x9B106300`, `0x9B1062E0`, `0x9B1062F0` respectively. It has 36 kernel imports and no direct XAM imports in the recorded table.
 - The three dashboard ordinals have not yet been resolved to export target names/addresses; the call sites using these thunks remain untraced.
