@@ -9,7 +9,12 @@
 - DNS-only; no USB, game/save trigger, soldering, modchip, or local file-loading.
 - No confirmed DNS-only arbitrary code execution.
 
-## Best current lead: Marketplace client parser
+## Best current lead: Marketplace ContentExplorer/catalog path
+
+- New routing evidence maps `gamesmp:` to `Dash.MP.ContentExplorer.lex`; historical/community XML templates corroborate this route. Xenia's route table is reference code, not a retail 17559 function trace.
+- Investigate ContentExplorer alongside MP.Core; the retail module/function that fetches and parses FindGames remains unknown.
+
+## Previous Marketplace client-parser findings
 
 - Marketplace opens normally on the target console (user report).
 - 17559 uses `Dash.MP.Core.xex` for Marketplace and `Dash.MP.ContentExplorer.lex` for recommendation slots.
