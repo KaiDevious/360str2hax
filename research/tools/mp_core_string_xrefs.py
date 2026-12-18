@@ -90,6 +90,24 @@ def main():
             lo,hi,sa,st=string_ranges[idx]
             if lo<=val<hi:
                 pointer_rows.append((f"0x{BASE+off:08X}",f"0x{val:08X}",f"0x{sa:08X}",st[:180]))
+    # Emit neighboring words around string-pointer hits to expose table structure.
+    function_starts={start for start,size,packed in funcs}
+    string_start_set=set(by_addr)
+    pointer_context=[]
+    seen_context=set()
+    for row in pointer_rows:
+        loc=int(row[0],16)
+        for delta in range(-16,20,4):
+            addr=loc+delta
+            if addr<BASE or addr+4>BASE+len(image) or addr in seen_context: continue
+            seen_context.add(addr)
+            val=int.from_bytes(image[addr-BASE:addr-BASE+4],"big")
+            if val in function_starts: kind="pdata_function_start"
+            elif val in string_start_set: kind="string_start"
+            elif BASE<=val<BASE+len(image): kind="image_address"
+            else: kind="scalar_or_external"
+            pointer_context.append((f"0x{addr:08X}",f"{delta:+d}",f"0x{val:08X}",kind,by_addr.get(val,"")))
+    pointer_context.sort(key=lambda x:int(x[0],16))
     # Deduplicate xrefs and make function disassembly excerpts for matched functions.
     uniq={}
     for x in xrefs: uniq[(x["function"],x["instruction"],x["string_address"])]=x
@@ -104,6 +122,9 @@ def main():
     write_tsv(a.output/"mp-core-string-pointers.tsv",
       ["pointer_location","pointer_value","string_address","string"],
       pointer_rows)
+    write_tsv(a.output/"mp-core-pointer-context.tsv",
+      ["word_address","offset_from_string_pointer","value","classification","string"],
+      pointer_context)
     (a.output/"mp-core-xref-functions.json").write_text(json.dumps([
       {"function":f"0x{fn:08X}","size":next(z for s,z,p in funcs if s==fn),
        "references":refs,
