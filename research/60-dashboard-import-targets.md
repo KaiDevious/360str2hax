@@ -162,6 +162,127 @@ Decoder: Capstone PowerPC 32-bit big-endian. Windows are context only; they do n
 0x9290D484  38800104  li         r4, 0x104
 ```
 
+## ContentExplorer caller
+
+The three imports are called from one ContentExplorer function at `0x9B102050`. This is its local startup-path disassembly; exact function boundaries are not inferred here.
+
+```asm
+0x9B102030  48000010  b          0x9b102040
+0x9B102034  38800000  li         r4, 0
+0x9B102038  48000119  bl         0x9b102150
+0x9B10203C  38600001  li         r3, 1
+0x9B102040  38210060  addi       r1, r1, 0x60
+0x9B102044  8181FFF8  lwz        r12, -8(r1)
+0x9B102048  7D8803A6  mtlr       r12
+0x9B10204C  4E800020  blr        
+0x9B102050  7D8802A6  mflr       r12  ; <— caller entry
+0x9B102054  480002D5  bl         0x9b102328
+0x9B102058  9421FD80  stwu       r1, -0x280(r1)
+0x9B10205C  3D609B10  lis        r11, -0x64f0
+0x9B102060  3D409B10  lis        r10, -0x64f0
+0x9B102064  7C7F1B78  mr         r31, r3
+0x9B102068  7CBD2B78  mr         r29, r5
+0x9B10206C  7C872378  mr         r7, r4
+0x9B102070  38AA0520  addi       r5, r10, 0x520
+0x9B102074  38800103  li         r4, 0x103
+0x9B102078  38610050  addi       r3, r1, 0x50
+0x9B10207C  7CDC3378  mr         r28, r6
+0x9B102080  80CB7344  lwz        r6, 0x7344(r11)
+0x9B102084  480041BD  bl         0x9b106240
+0x9B102088  3D609B10  lis        r11, -0x64f0
+0x9B10208C  2C030000  cmpwi      r3, 0
+0x9B102090  3BCB04D0  addi       r30, r11, 0x4d0
+0x9B102094  41810020  bgt        0x9b1020b4
+0x9B102098  3C808000  lis        r4, -0x8000
+0x9B10209C  7FC5F378  mr         r5, r30
+0x9B1020A0  38E00000  li         r7, 0
+0x9B1020A4  38C00030  li         r6, 0x30
+0x9B1020A8  6084FFFF  ori        r4, r4, 0xffff
+0x9B1020AC  7FE3FB78  mr         r3, r31
+0x9B1020B0  48004251  bl         0x9b106300
+0x9B1020B4  39600000  li         r11, 0
+0x9B1020B8  2B1D0000  cmplwi     cr6, r29, 0
+0x9B1020BC  B1610256  sth        r11, 0x256(r1)
+0x9B1020C0  419A0014  beq        cr6, 0x9b1020d4
+0x9B1020C4  38A10050  addi       r5, r1, 0x50
+0x9B1020C8  7FA4EB78  mr         r4, r29
+0x9B1020CC  7FE3FB78  mr         r3, r31
+0x9B1020D0  48004221  bl         0x9b1062f0
+0x9B1020D4  7F85E378  mr         r5, r28
+0x9B1020D8  38810050  addi       r4, r1, 0x50
+0x9B1020DC  7FE3FB78  mr         r3, r31
+0x9B1020E0  48004201  bl         0x9b1062e0
+0x9B1020E4  2C030000  cmpwi      r3, 0
+0x9B1020E8  40820020  bne        0x9b102108
+0x9B1020EC  3C808000  lis        r4, -0x8000
+0x9B1020F0  7FC5F378  mr         r5, r30
+0x9B1020F4  38E00000  li         r7, 0
+0x9B1020F8  38C0003D  li         r6, 0x3d
+0x9B1020FC  6084FFFF  ori        r4, r4, 0xffff
+0x9B102100  7FE3FB78  mr         r3, r31
+0x9B102104  480041FD  bl         0x9b106300
+0x9B102108  38210280  addi       r1, r1, 0x280
+0x9B10210C  4800026C  b          0x9b102378
+0x9B102110  7D8802A6  mflr       r12
+0x9B102114  9181FFF8  stw        r12, -8(r1)
+0x9B102118  9421FFA0  stwu       r1, -0x60(r1)
+0x9B10211C  3D609B10  lis        r11, -0x64f0
+0x9B102120  3D409B10  lis        r10, -0x64f0
+0x9B102124  38AB0548  addi       r5, r11, 0x548
+0x9B102128  388A0540  addi       r4, r10, 0x540
+0x9B10212C  38C00000  li         r6, 0
+0x9B102130  4BFFFF21  bl         0x9b102050
+0x9B102134  38600000  li         r3, 0
+0x9B102138  38210060  addi       r1, r1, 0x60
+0x9B10213C  8181FFF8  lwz        r12, -8(r1)
+0x9B102140  7D8803A6  mtlr       r12
+0x9B102144  4E800020  blr        
+0x9B102148  9B106250  stb        r24, 0x6250(r16)
+0x9B10214C  9B100F98  stb        r24, 0xf98(r16)
+0x9B102150  7D8802A6  mflr       r12
+0x9B102154  9181FFF8  stw        r12, -8(r1)
+0x9B102158  FBC1FFE8  std        r30, -0x18(r1)
+0x9B10215C  FBE1FFF0  std        r31, -0x10(r1)
+0x9B102160  3BE1FF90  addi       r31, r1, -0x70
+0x9B102164  9421FF90  stwu       r1, -0x70(r1)
+0x9B102168  7CBE2B78  mr         r30, r5
+0x9B10216C  90BF0094  stw        r5, 0x94(r31)
+0x9B102170  2B040001  cmplwi     cr6, r4, 1
+0x9B102174  409A0094  bne        cr6, 0x9b102208
+0x9B102178  480012B1  bl         0x9b103428
+0x9B10217C  2C030000  cmpwi      r3, 0
+0x9B102180  4082000C  bne        0x9b10218c
+0x9B102184  38600000  li         r3, 0
+0x9B102188  48000044  b          0x9b1021cc
+0x9B10218C  480004A5  bl         0x9b102630
+0x9B102190  2C030000  cmpwi      r3, 0
+0x9B102194  4082000C  bne        0x9b1021a0
+0x9B102198  48001231  bl         0x9b1033c8
+0x9B10219C  4BFFFFE8  b          0x9b102184
+0x9B1021A0  480011B1  bl         0x9b103350
+0x9B1021A4  2C030000  cmpwi      r3, 0
+0x9B1021A8  4082003C  bne        0x9b1021e4
+0x9B1021AC  480010C5  bl         0x9b103270
+0x9B1021B0  2C030000  cmpwi      r3, 0
+0x9B1021B4  40820030  bne        0x9b1021e4
+0x9B1021B8  3D409B10  lis        r10, -0x64f0
+0x9B1021BC  816A7348  lwz        r11, 0x7348(r10)
+0x9B1021C0  396B0001  addi       r11, r11, 1
+0x9B1021C4  916A7348  stw        r11, 0x7348(r10)
+0x9B1021C8  38600001  li         r3, 1
+0x9B1021CC  383F0070  addi       r1, r31, 0x70
+0x9B1021D0  8181FFF8  lwz        r12, -8(r1)
+0x9B1021D4  7D8803A6  mtlr       r12
+0x9B1021D8  EBC1FFE8  ld         r30, -0x18(r1)
+0x9B1021DC  EBE1FFF0  ld         r31, -0x10(r1)
+```
+
+## Data references
+
+- `0x92135170`: ASCII `hr=0x%x location=%s:%d msg=%s...Failed to parse unicode string..e:\bt\1c10e6\core\private\flash\`; UTF-16BE `桲㴰砥砠汯捡瑩潮㴥猺╤⁭獧㴥猀 䙡楬敤⁴漠灡牳攠畮楣潤攠獴物湧 攺屢瑜ㅣ㄰收屣潲敜灲楶慴敜晬慳桜`.
+- `0x9214C9D0`: ASCII `.%..@....%.(@....%..@.+..%.p@.7..%.P@.0..%.P@.-..%..@....%..@....%.0@....%..@....%..@.%..%.x@...`; UTF-16BE `鈥䀀ਃ鈥䀀ः鈥䀀⬃鈥䀀㜆鈥䀀〆鈥䀀ⴄ鈥䀀ฃ鈥䀀ᤅ鈥䀀᠅鈥䀀ጃ鈥䀀┃鈥䀀ᨅ`.
+- `0x9214D82C`: ASCII `@....'J.@....'K0@....'K.@....'L @....'L.@....'M.@....'M.@....'N.@.'..'N.@....'O.@....'O.@....'P.`; UTF-16BE `䀀ᴃ鈧䪸䀀ᴃ鈧䬰䀀ᴃ鈧䮨䀀ᴃ鈧䰠䀀ᴃ鈧䲘䀀ᴃ鈧䴐䀀ᴃ鈧䶈䀀ᴃ鈧一䀀✃鈧亠䀀ᴃ鈧优䀀ᴃ鈧侐䀀ἃ鈧倐`.
+
 ## Limits
 
 - Disassembly windows are local instruction context, not proven function boundaries.
