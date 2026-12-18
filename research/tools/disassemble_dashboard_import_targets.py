@@ -82,6 +82,50 @@ def main():
             "Instruction semantics must be traced through callers and data references before assigning API names."
         ]
     }
+ 
+    # The import mapper found all three calls in one ContentExplorer startup function.
+    ce_path = a.upstream / "originals/x360/Xbox360-Metro-V2-17559/live/system-online/5FDB7661E8A27DA7B4B053174ED8898D0669F749/Dash.MP.ContentExplorer.lex"
+    ce_raw = ce_path.read_bytes()
+    if sha(ce_raw) != "6ef972c81031f2b557bf9510afeaddc42145bc29b9a0eeddefd980ca52d51ea1":
+        raise SystemExit("ContentExplorer source SHA-256 mismatch")
+    ce_image, ce_meta = decode(ce_raw, a.lzx)
+    if ce_meta["image_base"] != 0x9B100000 or ce_meta["sha256"] != "ffb64d56258c99317a836459b0c4438c408c5ee6c1ceb4e85c1f8c8174b1fa1f":
+        raise SystemExit("ContentExplorer decoded image identity mismatch")
+    ce_target = 0x9B102050
+    ce_offset = ce_target - ce_meta["image_base"]
+    ce_start = max(0, ce_offset - 8 * 4)
+    ce_end = min(len(ce_image), ce_offset + 100 * 4)
+    ce_instructions = []
+    for insn in md.disasm(ce_image[ce_start:ce_end], ce_meta["image_base"] + ce_start):
+        ce_instructions.append({
+            "address": f"0x{insn.address:08X}",
+            "bytes": insn.bytes.hex().upper(),
+            "mnemonic": insn.mnemonic,
+            "operands": insn.op_str,
+            "at_entry": insn.address == ce_target
+        })
+
+    # Extract strings referenced by the three dashboard functions' immediate addresses.
+    strings = []
+    for address in (0x92135170, 0x9214C9D0, 0x9214D82C):
+        off = address - BASE
+        raw_window = image[off:off+96]
+        ascii_text = "".join(chr(b) if 32 <= b < 127 else "." for b in raw_window)
+        try:
+            utf16_text = raw_window.decode("utf-16-be", errors="ignore").split("\\x00", 1)[0]
+        except Exception:
+            utf16_text = ""
+        strings.append({"address": f"0x{address:08X}", "ascii_preview": ascii_text,
+                        "utf16be_preview": utf16_text})
+
+    result["contentexplorer"] = {
+        "source_sha256": sha(ce_raw),
+        "decoded_sha256": sha(ce_image),
+        "image_base": f"0x{ce_meta['image_base']:08X}",
+        "startup_caller": f"0x{ce_target:08X}",
+        "startup_caller_window": ce_instructions
+    }
+    result["dashboard_referenced_data"] = strings
     a.output.parent.mkdir(parents=True, exist_ok=True)
     a.output.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
     mdout = ["# 60 — Disassembly of the three resolved dashboard imports", "",
@@ -94,7 +138,16 @@ def main():
             marker = "  ; <— import target" if insn["at_target"] else ""
             mdout.append(f"{insn['address']}  {insn['bytes']:<8}  {insn['mnemonic']:<10} {insn['operands']}{marker}")
         mdout += ["```", ""]
-    mdout += ["## Limits", ""] + [f"- {x}" for x in result["limitations"]]
+    mdout += ["## ContentExplorer caller", "",
+              "The three imports are called from one ContentExplorer function at `0x9B102050`. This is its local startup-path disassembly; exact function boundaries are not inferred here.", "",
+              "```asm"]
+    for insn in result["contentexplorer"]["startup_caller_window"]:
+        marker = "  ; <— caller entry" if insn["at_entry"] else ""
+        mdout.append(f"{insn['address']}  {insn['bytes']:<8}  {insn['mnemonic']:<10} {insn['operands']}{marker}")
+    mdout += ["```", "", "## Data references", ""]
+    for item in result["dashboard_referenced_data"]:
+        mdout.append(f"- `{item['address']}`: ASCII `{item['ascii_preview']}`; UTF-16BE `{item['utf16be_preview']}`.")
+    mdout += ["", "## Limits", ""] + [f"- {x}" for x in result["limitations"]]
     a.output.with_suffix(".md").write_text("\n".join(mdout) + "\n", encoding="utf-8")
     print(json.dumps({"json": str(a.output), "markdown": str(a.output.with_suffix(".md")),
                       "targets": records}, indent=2))
