@@ -35,3 +35,5 @@ Project constraints: DNS-only entry point; no USB, game/save trigger, soldering,
 **No DNS-only code-execution path has been demonstrated.** Marketplace feed parsing remains an open research lead; EPIX and system-online module delivery have documented signature/integrity checks. The new EPIX override analysis is a local dashboard-side research patch, not a remotely triggerable DNS bypass. The full reasoning and citations are in [MASTER.md](MASTER.md).
 
 - [50 LUAXZP child dispatch and validation gap](50-luaxzp-child-dispatch-and-validation-gap.md) — historical `EcNavToDashApp` package URL evidence versus the missing retail 17559 handler and package-validation trace.
+
+- [51 LUAXZP signature-verification evidence](51-luaxzp-signature-verification-evidence.md) — published analysis documents XSigner checks for dashboard Lua scripts and clarifies the staging-mode caller flag.
