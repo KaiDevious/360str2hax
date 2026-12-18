@@ -72,3 +72,16 @@ The old `catalog.xboxlive.com` Atom `FindGames` route and the newer `marketplace
 ## Verdict
 
 This is a meaningful improvement in network-path evidence: a specific Marketplace host is now directly tied to a user-observed retail UI dependency, and independent code documents XML catalog responses from that host. It is **not yet proof that the console accepted attacker-controlled XML**, and no parser flaw or DNS-only code execution has been demonstrated.
+
+
+## Source-code confirmation of XML response structure
+
+A line-level review of the archived `TempleOfHorus/Xbox-360-Preservation` client confirms the exact host and route in executable code:
+
+- `X360Content.cs` constructs `http://marketplace-xb.xboxlive.com/marketplacecatalog/v1/product/<locale>?pagenum=...&pagesize=...&postcsv=true&tiers=2.3&offerfilter=1&hextitles=...` (lines 1826–1828).
+- It downloads the response body, reads it as text, and extracts `<totalItems>` (lines 1832–1866).
+- It iterates `<a:entry>` records and extracts `<a:id>`, `<productType>`, `<hexOfferId>`, `<contentId>`, and `<effectiveTitleId>` (lines 2003–2043 and 2208–2234).
+
+This is stronger than the README alone: the archived client actually requests the new hostname and parses the response as XML. It remains third-party client code, not the retail dashboard parser. It proves the endpoint's XML format, not that the console uses identical parsing code or that its response can be replaced safely.
+
+Source: https://github.com/TempleOfHorus/Xbox-360-Preservation/blob/main/X360Content.cs (especially lines 1826–1866, 2003–2043, 2208–2234).
