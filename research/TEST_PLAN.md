@@ -69,3 +69,15 @@ This is a normal UI observation only. Do not inject malformed XML, substitute ar
 **Finding:** `Dash.MP.Core.xex` is the Marketplace core; `Dash.MP.ContentExplorer.lex` handles recommendation slots. The inspected analysis pipeline records import tables/function counts but does not prove a complete retail XML parser decompilation. Missing system-online extensions are downloaded by SHA-1 under a signed system-online manifest, so DNS-only substitution of executable modules is blocked by the documented trust chain.
 
 **Next:** continue investigating the Marketplace catalog response parser/data path. No malformed feed or production hostname rewrite should be attempted until the exact retail request and parser boundary are established.
+
+## Phase 8 — MP.Core static import/string census (completed 2026-12-18; parser trace pending)
+
+- [x] Fetch and verify the pinned retail 17559 Dash.MP.Core.xex source and decoded image.
+- [x] Generate the 1,174-function PDATA list, import table, direct imported-thunk call list, and static string inventory.
+- [x] Record the generated report and TSV tables in research/62-mp-core/.
+- [ ] Cross-reference Marketplace/catalog/HTTP strings into PPC functions and pointer tables.
+- [ ] Trace request construction, transport wrapper, response-reading buffers, length/bounds checks, allocation, and parser calls.
+
+**Result:** report 62 confirms the pinned binary contains Marketplace catalog/HTTP-related strings, including /marketplacecatalog/v1/product, /Catalog/Catalog.asmx/Query, FindGames, HttpGet, and HttpPost. The import census found 2,549 direct imported-thunk call sites but no named HTTP/XML parser import. The 11 calls labeled “network-related” by a broad keyword filter include background-download/content APIs; only NetDll_WSAStartup is an obvious socket-init import. This pass does not prove which endpoint is used, that response bytes are received from the DNS-observed host, or how XML is parsed.
+
+**Safety:** no console request or response was modified. Do not redirect the production Marketplace hostname or send malformed responses. Continue with offline cross-reference and disassembly first.
