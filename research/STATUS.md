@@ -60,6 +60,10 @@ Marketplace catalog FindGames is documented as a direct plain-HTTP request to `c
 
 ## EPIX findings
 
+- [49 — Concrete LUAXZP child-package URLs](49-luaxzp-child-package-url-evidence.md)
+
+Archived EPIX manifests contain explicit `LUAXZP` child-package URLs. One historical example uses plain HTTP on `compass.xboxlive.com`; other examples use HTTPS on `compass-ssl.xbox.com`. This establishes a concrete historical child-resource format/URL lead, but not a current stock 17559 request or an unsigned-package acceptance path. Package signature/hash validation remains unknown.
+
 - [41 — EPIX manifest signature gate](41-epix-manifest-signature-gate.md)
 - [42 — EPIX child-resource boundaries](42-epix-child-resource-boundaries.md)
 - [43 — Retail EPIX parser trace gap](43-epix-retail-parser-trace-gap.md)
