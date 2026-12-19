@@ -11,6 +11,7 @@ on:
       - "research/tools/mp_core_string_xrefs.py"
       - "research/tools/dashboard_network_imports.py"
       - "research/tools/dashboard_network_wrapper_callers.py"
+      - "research/tools/xam_network_api_trace.py"
   workflow_dispatch:
 
 permissions:
@@ -65,6 +66,7 @@ jobs:
           python research/tools/mp_core_string_xrefs.py --upstream upstream --lzx build/lzx_adapter.so --output research/63-mp-core-xrefs
           python research/tools/dashboard_network_imports.py --upstream upstream --lzx build/lzx_adapter.so --output research/68-dashboard-network-imports/dashboard-network-imports.json
           python research/tools/dashboard_network_wrapper_callers.py --upstream upstream --lzx build/lzx_adapter.so --output research/68-dashboard-network-imports/xhttp-wrapper-callers.json
+          python research/tools/xam_network_api_trace.py --upstream upstream --lzx build/lzx_adapter.so --output research/68-dashboard-network-imports/xam-network-api-trace.json
 
       - name: Upload machine-readable result
         uses: actions/upload-artifact@v4
