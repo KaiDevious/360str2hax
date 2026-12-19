@@ -54,8 +54,8 @@ def main():
 
     image, info = decode(raw, args.lzx)
     base = info["image_base"]
-    if base != 0x81670000:
-        raise SystemExit(f"unexpected XAM image base: {base:08X}")
+    if base != 0x815F0000:
+        raise SystemExit(f"unexpected XAM preferred image base: {base:08X}")
     meta = parse_xex(raw)
     pe = pe_info(image, base)
     functions = pe.pop("functions")
