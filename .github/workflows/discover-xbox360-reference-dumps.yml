@@ -6,9 +6,14 @@ on:
     paths:
       - ".github/workflows/discover-xbox360-reference-dumps.yml"
       - "research/tools/discover_xbox360_reference_dumps.py"
+      - "research/tools/xam_network_api_trace.py"
+      - "research/tools/xam_network_dispatch_tables.py"
+      - "research/tools/mp_core_string_xrefs.py"
+      - "research/68-dashboard-network-imports/**"
+      - "research/63-mp-core-xrefs/**"
   workflow_dispatch:
   schedule:
-    - cron: "23 9 * * 1"
+    - cron: "23 9 * * *"
 
 permissions:
   contents: write
@@ -16,7 +21,7 @@ permissions:
 jobs:
   discover:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - name: Check out research repository
         uses: actions/checkout@v4
