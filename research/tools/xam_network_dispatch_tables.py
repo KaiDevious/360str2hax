@@ -12,6 +12,9 @@ XAM_SHA = "78b3dbd8ae866f4258f5444205486ea9f8451afaa30f469c875dcf345f828467"
 TARGET_ORDINALS = {
     0x0043: "NetDll_XNetDnsLookup",
     0x0097: "NetDll_XmlDownloadStart",
+    0x00CB: "NetDll_XHttpOpen",
+    0x00CE: "NetDll_XHttpSetStatusCallback",
+    0x00CF: "NetDll_XHttpOpenRequest",
     0x00D0: "NetDll_XHttpOpenRequestUsingMemory",
     0x00D1: "NetDll_XHttpSendRequest",
     0x00D2: "NetDll_XHttpReceiveResponse",
@@ -20,6 +23,10 @@ TARGET_ORDINALS = {
 }
 HELPERS = {
     0x8176A398: "XHTTP shared request dispatcher helper",
+    0x81772978: "XHTTP request object and session callback initialization",
+    0x8176FC90: "XHTTP asynchronous completion callback dispatch",
+    0x81770E70: "XHTTP response data callback dispatch",
+    0x817726A8: "XHTTP response body read and callback path",
     0x81776A18: "XML download start helper",
     0x81775950: "XHTTP URL-cracking helper",
     0x8176F8D0: "XHTTP request construction / submission helper",
