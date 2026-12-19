@@ -73,7 +73,7 @@ def main():
           "containing_pdata_function":containing})
     (a.output/"mp-core-dashboard-imports.json").write_text(json.dumps({
       "dashboard_source_sha256":sha(dash_raw),"dashboard_decoded_sha256":dash_meta["sha256"],
-      "dashboard_image_base":f"0x{dash_meta['image_base']:08X}","imports":resolved},indent=2)+"\\n",encoding="utf-8")
+      "dashboard_image_base":f"0x{dash_meta['image_base']:08X}","imports":resolved},indent=2)+"\n",encoding="utf-8")
     pe=pe_info(image,BASE); funcs=pe.pop("functions")
     md=Cs(CS_ARCH_PPC,CS_MODE_32|CS_MODE_BIG_ENDIAN); md.detail=True; md.skipdata=True
 
