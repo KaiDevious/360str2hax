@@ -54,7 +54,9 @@ def main():
     dash_funcs=dash_pe.pop("functions")
     requested_imports={
         0x9EC48938:0x2C87, 0x9EC48688:0x2C28,
-        0x9EC48678:0x2C51, 0x9EC48978:0x2C32
+        0x9EC48678:0x2C51, 0x9EC48978:0x2C32,
+        # Additional imports used by the xParseXml-adjacent wrapper at 0x9EC19DC0.
+        0x9EC48558:0x2C56, 0x9EC48748:0x2C6A, 0x9EC48638:0x2C88
     }
     dash_function_starts=[f[0] for f in dash_funcs]
     resolved=[]
