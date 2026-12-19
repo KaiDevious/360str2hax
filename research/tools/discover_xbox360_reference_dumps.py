@@ -36,7 +36,8 @@ QUERIES = [
     "Xbox 360 system update filesystem dump",
     "Xbox 360 kernel XAM source headers",
     "Xbox 360 networking SDK headers XHTTP XML",
-]UA = "360str2hax-reference-discovery/1.0 (research metadata only)"
+]
+UA = "360str2hax-reference-discovery/1.0 (research metadata only)"
 
 def get_json(url, token=None):
     headers = {"User-Agent": UA, "Accept": "application/vnd.github+json"}
