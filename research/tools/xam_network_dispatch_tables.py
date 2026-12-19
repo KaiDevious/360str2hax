@@ -1,0 +1,179 @@
+#!/usr/bin/env python3
+"""Resolve retail 17559 XAM network dispatch tables and helper windows."""
+import argparse
+import hashlib
+import json
+import sys
+from pathlib import Path
+from capstone import Cs, CS_ARCH_PPC, CS_MODE_32, CS_MODE_BIG_ENDIAN
+
+PIRS_SHA = "8119312192ad3ac41345336c6302a97bc471af2ab6689f04ffe92e9e07bc7c45"
+XAM_SHA = "78b3dbd8ae866f4258f5444205486ea9f8451afaa30f469c875dcf345f828467"
+TARGET_ORDINALS = {
+    0x0043: "NetDll_XNetDnsLookup",
+    0x0097: "NetDll_XmlDownloadStart",
+    0x00D0: "NetDll_XHttpOpenRequestUsingMemory",
+    0x00D1: "NetDll_XHttpSendRequest",
+    0x00D2: "NetDll_XHttpReceiveResponse",
+    0x00D4: "NetDll_XHttpReadData",
+    0x00DC: "NetDll_XHttpCrackUrl",
+}
+HELPERS = {
+    0x8176A398: "XHTTP shared request dispatcher helper",
+    0x81776A18: "XML download start helper",
+    0x81775950: "XHTTP URL-cracking helper",
+}
+TABLE_BASE = 0x81AC7C38
+DASHBOARD_WRAPPER_INDEX = 1
+
+def digest(data):
+    return hashlib.sha256(data).hexdigest()
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--upstream", type=Path, required=True)
+    ap.add_argument("--lzx", type=Path, required=True)
+    ap.add_argument("--output", type=Path, required=True)
+    args = ap.parse_args()
+    sys.path.insert(0, str(args.upstream / "tools"))
+    from decode_image import decode
+    from analyze_decoded import pe_info, ordinal_exports
+    from pirs import parse as parse_pirs
+    from xex import parse as parse_xex
+
+    pirs_path = args.upstream / "originals/x360/Xbox360-Metro-V2-17559/SystemUpdate_17559_USB/$SystemUpdate/su20076000_00000000"
+    pirs_raw = pirs_path.read_bytes()
+    if digest(pirs_raw) != PIRS_SHA:
+        raise SystemExit("pinned 17559 PIRS SHA-256 mismatch")
+    members = parse_pirs(pirs_raw)
+    raw = members["$flash_xam.xex"]["payload"]
+    if digest(raw) != XAM_SHA:
+        raise SystemExit("pinned retail XAM SHA-256 mismatch")
+    image, info = decode(raw, args.lzx)
+    base = info["image_base"]
+    if base != 0x815F0000:
+        raise SystemExit(f"unexpected XAM preferred image base: {base:08X}")
+    exports = dict(ordinal_exports(image, base, raw))
+    pe = pe_info(image, base)
+    functions = pe.pop("functions")
+    starts = [f[0] for f in functions]
+    md = Cs(CS_ARCH_PPC, CS_MODE_32 | CS_MODE_BIG_ENDIAN)
+    md.detail = False
+
+    def containing(address):
+        lo, hi = 0, len(starts)
+        while lo < hi:
+            mid = (lo + hi) // 2
+            if starts[mid] <= address: lo = mid + 1
+            else: hi = mid
+        idx = lo - 1
+        if idx >= 0:
+            start, size, packed = functions[idx]
+            if start <= address < start + size:
+                return {"start": f"0x{start:08X}", "size": size,
+                        "offset": address - start, "packed": f"0x{packed:08X}"}
+        return None
+
+    def window(address, length=160):
+        if not (base <= address < base + len(image)):
+            return []
+        data = image[address-base:min(len(image), address-base+length)]
+        return [{"address": f"0x{ins.address:08X}", "mnemonic": ins.mnemonic,
+                 "operands": ins.op_str} for ins in md.disasm(data, address)]
+
+    api_records = []
+    for ordinal, name in TARGET_ORDINALS.items():
+        address = exports.get(ordinal)
+        if address is None:
+            api_records.append({"ordinal": f"0x{ordinal:04X}", "name": name, "error": "export absent"})
+            continue
+        fn = containing(address)
+        api_records.append({
+            "ordinal": f"0x{ordinal:04X}", "name": name,
+            "export_address": f"0x{address:08X}", "function": fn,
+            "disassembly": window(address, fn["size"] if fn else 160)
+        })
+
+    table_entries = []
+    for index in range(1, 17):
+        address = TABLE_BASE + (index - 1) * 4
+        offset = address - base
+        if offset < 0 or offset + 4 > len(image):
+            value = None
+        else:
+            value = int.from_bytes(image[offset:offset+4], "big")
+        table_entries.append({
+            "dispatch_index": index,
+            "entry_address": f"0x{address:08X}",
+            "value": f"0x{value:08X}" if value is not None else None,
+            "function": containing(value) if value is not None else None
+        })
+
+    selected = next((x for x in table_entries if x["dispatch_index"] == DASHBOARD_WRAPPER_INDEX), None)
+    helper_records = []
+    for address, label in HELPERS.items():
+        fn = containing(address)
+        helper_records.append({
+            "address": f"0x{address:08X}", "label": label, "function": fn,
+            "disassembly": window(address, fn["size"] if fn else 192)
+        })
+
+    result = {
+        "target": "Xbox 360 retail XAM 17559",
+        "pirs_sha256": digest(pirs_raw),
+        "xam_sha256": digest(raw),
+        "xam_decoded_sha256": info["sha256"],
+        "image_base": f"0x{base:08X}",
+        "table_base": f"0x{TABLE_BASE:08X}",
+        "dashboard_wrapper_dispatch_index": DASHBOARD_WRAPPER_INDEX,
+        "dashboard_wrapper_selected_entry": selected,
+        "dispatch_table_entries": table_entries,
+        "api_windows": api_records,
+        "helper_windows": helper_records,
+        "limitations": [
+            "The table base and dashboard index are derived from the verified XAM and dashboard disassemblies; table entries are static pointers, not proof of runtime selection.",
+            "Some exports have no PDATA record, so bounded windows are shown rather than claiming a full function boundary.",
+            "No request or response is injected; no vulnerability is established by a dispatcher or function pointer alone."
+        ]
+    }
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    args.output.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
+    lines = [
+        "# Retail 17559 XAM network dispatch table trace", "",
+        f"- XAM source SHA-256: {result['xam_sha256']}",
+        f"- XAM decoded SHA-256: {result['xam_decoded_sha256']}",
+        f"- XAM image base: {result['image_base']}",
+        f"- Dispatch table base: {result['table_base']}",
+        f"- Dashboard wrapper passes dispatch index: {DASHBOARD_WRAPPER_INDEX}",
+        f"- Selected entry: {selected['value'] if selected else 'unresolved'}", "",
+        "| Index | Entry address | Function pointer | PDATA function |",
+        "|---:|---:|---:|---|"
+    ]
+    for item in table_entries:
+        fn = item["function"]
+        lines.append(f"| {item['dispatch_index']} | {item['entry_address']} | {item['value'] or '—'} | {fn['start'] if fn else 'not in PDATA'} |")
+    for item in api_records:
+        if not item.get("disassembly"): continue
+        lines += ["", f"## {item['name']} ({item['ordinal']})",
+                  f"- Export address: {item['export_address']}",
+                  f"- PDATA function: {item['function']['start'] if item.get('function') else 'not in PDATA'}",
+                  "", "~~~asm"]
+        for ins in item["disassembly"]:
+            lines.append(f"{ins['address']}  {ins['mnemonic']:<8} {ins['operands']}")
+        lines.append("~~~")
+    for item in helper_records:
+        if not item["disassembly"]: continue
+        lines += ["", f"## {item['label']} ({item['address']})",
+                  f"- PDATA function: {item['function']['start'] if item.get('function') else 'not in PDATA'}",
+                  "", "~~~asm"]
+        for ins in item["disassembly"]:
+            lines.append(f"{ins['address']}  {ins['mnemonic']:<8} {ins['operands']}")
+        lines.append("~~~")
+    lines += ["", "## Limits", ""] + [f"- {x}" for x in result["limitations"]]
+    args.output.with_suffix(".md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    print(json.dumps({"table_base": result["table_base"],
+                      "selected_entry": selected,
+                      "helpers": [{"address": x["address"], "function": x["function"]} for x in helper_records]}, indent=2))
+
+if __name__ == "__main__":
+    main()
