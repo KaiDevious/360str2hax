@@ -1,0 +1,47 @@
+{
+  "dashboard_source_sha256": "3ad8f38d070eaf63cadac0697e3e8802c565cbfd0825a485347c5d718014f927",
+  "dashboard_decoded_sha256": "06a8446849184331dc1b513a894c08ad3f160dcec8473f70cdcae9f54b7c86f9",
+  "dashboard_image_base": "0x92000000",
+  "imports": [
+    {
+      "mp_core_import_stub": "0x9EC48938",
+      "dashboard_ordinal": "0x2C87",
+      "dashboard_target": "0x928F2618",
+      "containing_pdata_function": {
+        "start": "0x928F2618",
+        "size": 68,
+        "offset": 0
+      }
+    },
+    {
+      "mp_core_import_stub": "0x9EC48688",
+      "dashboard_ordinal": "0x2C28",
+      "dashboard_target": "0x928DF6D0",
+      "containing_pdata_function": {
+        "start": "0x928DF6D0",
+        "size": 80,
+        "offset": 0
+      }
+    },
+    {
+      "mp_core_import_stub": "0x9EC48678",
+      "dashboard_ordinal": "0x2C51",
+      "dashboard_target": "0x928DF998",
+      "containing_pdata_function": {
+        "start": "0x928DF998",
+        "size": 160,
+        "offset": 0
+      }
+    },
+    {
+      "mp_core_import_stub": "0x9EC48978",
+      "dashboard_ordinal": "0x2C32",
+      "dashboard_target": "0x928DFDE0",
+      "containing_pdata_function": {
+        "start": "0x928DFDE0",
+        "size": 212,
+        "offset": 0
+      }
+    }
+  ]
+}
