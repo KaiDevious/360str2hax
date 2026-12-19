@@ -13,6 +13,7 @@ on:
       - "research/tools/dashboard_network_wrapper_callers.py"
       - "research/tools/xam_network_api_trace.py"
       - "research/tools/xam_network_dispatch_tables.py"
+      - "research/tools/xam_xml_object_callgraph.py"
   workflow_dispatch:
 
 permissions:
@@ -69,6 +70,7 @@ jobs:
           python research/tools/dashboard_network_wrapper_callers.py --upstream upstream --lzx build/lzx_adapter.so --output research/68-dashboard-network-imports/xhttp-wrapper-callers.json
           python research/tools/xam_network_api_trace.py --upstream upstream --lzx build/lzx_adapter.so --output research/68-dashboard-network-imports/xam-network-api-trace.json
           python research/tools/xam_network_dispatch_tables.py --upstream upstream --lzx build/lzx_adapter.so --output research/68-dashboard-network-imports/xam-network-dispatch-tables.json
+          python research/tools/xam_xml_object_callgraph.py --upstream upstream --lzx build/lzx_adapter.so --output research/68-dashboard-network-imports/xam-xml-object-callgraph.json
 
       - name: Upload machine-readable result
         uses: actions/upload-artifact@v4
