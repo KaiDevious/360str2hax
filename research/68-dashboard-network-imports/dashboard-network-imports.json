@@ -1,0 +1,373 @@
+{
+  "target": "Xbox 360 retail dashboard 17559",
+  "dashboard_source_sha256": "3ad8f38d070eaf63cadac0697e3e8802c565cbfd0825a485347c5d718014f927",
+  "dashboard_decoded_sha256": "06a8446849184331dc1b513a894c08ad3f160dcec8473f70cdcae9f54b7c86f9",
+  "image_base": "0x92000000",
+  "pdata_functions": 28350,
+  "method": "verified retail XEX decode, XAM import ordinal mapping, PDATA containing-function lookup, direct PPC branch-and-link scan, bounded caller disassembly",
+  "imports": [
+    {
+      "ordinal": "0x0041",
+      "name": "NetDll_XNetConnect",
+      "value_slots": [
+        "0x920007A8"
+      ],
+      "thunk_slots": [
+        "0x9293AEFC"
+      ],
+      "direct_call_sites": []
+    },
+    {
+      "ordinal": "0x0043",
+      "name": "NetDll_XNetDnsLookup",
+      "value_slots": [
+        "0x920007B0"
+      ],
+      "thunk_slots": [
+        "0x9293AF1C"
+      ],
+      "direct_call_sites": []
+    },
+    {
+      "ordinal": "0x0044",
+      "name": "NetDll_XNetDnsRelease",
+      "value_slots": [
+        "0x920007B4"
+      ],
+      "thunk_slots": [
+        "0x9293AF2C"
+      ],
+      "direct_call_sites": []
+    },
+    {
+      "ordinal": "0x0055",
+      "name": "NetDll_XNetDnsReverseLookup",
+      "value_slots": [
+        "0x92000634"
+      ],
+      "thunk_slots": [
+        "0x9293CCDC"
+      ],
+      "direct_call_sites": []
+    },
+    {
+      "ordinal": "0x0056",
+      "name": "NetDll_XNetDnsReverseRelease",
+      "value_slots": [
+        "0x92000630"
+      ],
+      "thunk_slots": [
+        "0x9293CCEC"
+      ],
+      "direct_call_sites": []
+    },
+    {
+      "ordinal": "0x00C9",
+      "name": "NetDll_XHttpStartup",
+      "value_slots": [
+        "0x920007C8"
+      ],
+      "thunk_slots": [
+        "0x9293AF7C"
+      ],
+      "direct_call_sites": []
+    },
+    {
+      "ordinal": "0x00CA",
+      "name": "NetDll_XHttpShutdown",
+      "value_slots": [
+        "0x920007CC"
+      ],
+      "thunk_slots": [
+        "0x9293AF8C"
+      ],
+      "direct_call_sites": []
+    },
+    {
+      "ordinal": "0x00CB",
+      "name": "NetDll_XHttpOpen",
+      "value_slots": [
+        "0x920007D0"
+      ],
+      "thunk_slots": [
+        "0x9293AF9C"
+      ],
+      "direct_call_sites": []
+    },
+    {
+      "ordinal": "0x00CC",
+      "name": "NetDll_XHttpCloseHandle",
+      "value_slots": [
+        "0x920007D4"
+      ],
+      "thunk_slots": [
+        "0x9293AFAC"
+      ],
+      "direct_call_sites": []
+    },
+    {
+      "ordinal": "0x00CD",
+      "name": "NetDll_XHttpConnect",
+      "value_slots": [
+        "0x920007D8"
+      ],
+      "thunk_slots": [
+        "0x9293AFBC"
+      ],
+      "direct_call_sites": []
+    },
+    {
+      "ordinal": "0x00CE",
+      "name": "NetDll_XHttpSetStatusCallback",
+      "value_slots": [
+        "0x920007DC"
+      ],
+      "thunk_slots": [
+        "0x9293AFCC"
+      ],
+      "direct_call_sites": []
+    },
+    {
+      "ordinal": "0x00CF",
+      "name": "NetDll_XHttpOpenRequest",
+      "value_slots": [
+        "0x920007E0"
+      ],
+      "thunk_slots": [
+        "0x9293AFDC"
+      ],
+      "direct_call_sites": []
+    },
+    {
+      "ordinal": "0x00D0",
+      "name": "NetDll_XHttpOpenRequestUsingMemory",
+      "value_slots": [
+        "0x920007E4"
+      ],
+      "thunk_slots": [
+        "0x9293AFEC"
+      ],
+      "direct_call_sites": [
+        {
+          "caller": "0x92247B60",
+          "call_site": "0x92247BA0",
+          "thunk": "0x9293AFEC",
+          "kind": "import",
+          "caller_function": {
+            "start": "0x92247B60",
+            "size": 88,
+            "offset": 0,
+            "packed": "0x40001604"
+          },
+          "disassembly_context": [
+            {
+              "address": "0x92247B70",
+              "mnemonic": "mr",
+              "operands": "r11, r10"
+            },
+            {
+              "address": "0x92247B74",
+              "mnemonic": "lwz",
+              "operands": "r31, 0xc4(r1)"
+            },
+            {
+              "address": "0x92247B78",
+              "mnemonic": "mr",
+              "operands": "r10, r9"
+            },
+            {
+              "address": "0x92247B7C",
+              "mnemonic": "mr",
+              "operands": "r9, r8"
+            },
+            {
+              "address": "0x92247B80",
+              "mnemonic": "stw",
+              "operands": "r11, 0x54(r1)"
+            },
+            {
+              "address": "0x92247B84",
+              "mnemonic": "mr",
+              "operands": "r8, r7"
+            },
+            {
+              "address": "0x92247B88",
+              "mnemonic": "mr",
+              "operands": "r7, r6"
+            },
+            {
+              "address": "0x92247B8C",
+              "mnemonic": "mr",
+              "operands": "r6, r5"
+            },
+            {
+              "address": "0x92247B90",
+              "mnemonic": "stw",
+              "operands": "r31, 0x5c(r1)"
+            },
+            {
+              "address": "0x92247B94",
+              "mnemonic": "mr",
+              "operands": "r5, r4"
+            },
+            {
+              "address": "0x92247B98",
+              "mnemonic": "mr",
+              "operands": "r4, r3"
+            },
+            {
+              "address": "0x92247B9C",
+              "mnemonic": "li",
+              "operands": "r3, 1"
+            },
+            {
+              "address": "0x92247BA0",
+              "mnemonic": "bl",
+              "operands": "0x9293afec"
+            },
+            {
+              "address": "0x92247BA4",
+              "mnemonic": "addi",
+              "operands": "r1, r1, 0x70"
+            },
+            {
+              "address": "0x92247BA8",
+              "mnemonic": "lwz",
+              "operands": "r12, -8(r1)"
+            },
+            {
+              "address": "0x92247BAC",
+              "mnemonic": "mtlr",
+              "operands": "r12"
+            },
+            {
+              "address": "0x92247BB0",
+              "mnemonic": "ld",
+              "operands": "r31, -0x10(r1)"
+            },
+            {
+              "address": "0x92247BB4",
+              "mnemonic": "blr",
+              "operands": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ordinal": "0x00D1",
+      "name": "NetDll_XHttpSendRequest",
+      "value_slots": [
+        "0x920007E8"
+      ],
+      "thunk_slots": [
+        "0x9293AFFC"
+      ],
+      "direct_call_sites": []
+    },
+    {
+      "ordinal": "0x00D2",
+      "name": "NetDll_XHttpReceiveResponse",
+      "value_slots": [
+        "0x920007EC"
+      ],
+      "thunk_slots": [
+        "0x9293B00C"
+      ],
+      "direct_call_sites": []
+    },
+    {
+      "ordinal": "0x00D3",
+      "name": "NetDll_XHttpQueryHeaders",
+      "value_slots": [
+        "0x920007F0"
+      ],
+      "thunk_slots": [
+        "0x9293B01C"
+      ],
+      "direct_call_sites": []
+    },
+    {
+      "ordinal": "0x00D4",
+      "name": "NetDll_XHttpReadData",
+      "value_slots": [
+        "0x920007F4"
+      ],
+      "thunk_slots": [
+        "0x9293B02C"
+      ],
+      "direct_call_sites": []
+    },
+    {
+      "ordinal": "0x00D5",
+      "name": "NetDll_XHttpWriteData",
+      "value_slots": [
+        "0x920007F8"
+      ],
+      "thunk_slots": [
+        "0x9293B03C"
+      ],
+      "direct_call_sites": []
+    },
+    {
+      "ordinal": "0x00D6",
+      "name": "NetDll_XHttpQueryOption",
+      "value_slots": [
+        "0x920007FC"
+      ],
+      "thunk_slots": [
+        "0x9293B04C"
+      ],
+      "direct_call_sites": []
+    },
+    {
+      "ordinal": "0x00D7",
+      "name": "NetDll_XHttpSetOption",
+      "value_slots": [
+        "0x92000800"
+      ],
+      "thunk_slots": [
+        "0x9293B05C"
+      ],
+      "direct_call_sites": []
+    },
+    {
+      "ordinal": "0x00D8",
+      "name": "NetDll_XHttpDoWork",
+      "value_slots": [
+        "0x92000804"
+      ],
+      "thunk_slots": [
+        "0x9293B06C"
+      ],
+      "direct_call_sites": []
+    },
+    {
+      "ordinal": "0x00DB",
+      "name": "NetDll_XHttpCrackUrlW",
+      "value_slots": [
+        "0x92000628"
+      ],
+      "thunk_slots": [
+        "0x9293CD0C"
+      ],
+      "direct_call_sites": []
+    },
+    {
+      "ordinal": "0x00DC",
+      "name": "NetDll_XHttpCrackUrl",
+      "value_slots": [
+        "0x92000624"
+      ],
+      "thunk_slots": [
+        "0x9293CD1C"
+      ],
+      "direct_call_sites": []
+    }
+  ],
+  "limitations": [
+    "Only statically encoded direct branch-and-link calls to import thunks are counted; indirect dispatch, callbacks, and dynamically resolved APIs may be missed.",
+    "An imported API or call site is not itself a vulnerability.",
+    "This is static analysis; no DNS response is injected and no console behavior is tested."
+  ]
+}
