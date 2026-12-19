@@ -962,3 +962,12 @@ Focused report: [69 — XAM XML response vtable resolution](69-xam-xml-response-
 5. Keep the MP.Core Marketplace parser path distinct from the generic XAM XML download path unless a concrete call/data-flow link connects them.
 
 **Updated conclusion:** The project has established static Marketplace-related strings and pointer tables in MP.Core, a static XAM XML-download/XHTTP request setup path, and two XML-related object vtables. These are research leads, not a demonstrated vulnerability. No DNS-only exploit, parser flaw, or code execution has been established.
+
+
+## 18. Vtable address correction (2026-12-19)
+
+A re-check of PPC `lis`/`addi` arithmetic found that the XML object initializers construct `0x81600B1C` and `0x81600B78`, not `0x815F0B1C` and `0x815F0B78`. The earlier vtable extraction read locations 0x10000 bytes too low. Its apparent export-ordinal matches and ASCII-like second-table values are invalid and are withdrawn.
+
+Scanner correction commit `593139e3a02adfffc018b5a343473f9584243e85` now reads the two computed addresses. The corrected workflow output must be inspected before assigning meaning to any entries. The static XHTTP/XML transfer findings remain separate and are not invalidated by this address correction.
+
+See [69 — XAM XML response vtable resolution](69-xam-xml-response-vtable-resolution.md). No vtable method, callback role, parser reachability, or exploit has yet been demonstrated.
