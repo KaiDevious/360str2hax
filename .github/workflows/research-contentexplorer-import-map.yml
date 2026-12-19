@@ -36,7 +36,7 @@ jobs:
           set -euo pipefail
           git clone https://github.com/lizardpeter/x360-decomp.git upstream
           git -C upstream checkout --detach c215f68a50776f2fdeb081076ccd089677f47e79
-          python upstream/tools/fetch_originals.py --output upstream/originals --only dash --only system_online_dash_contentexplorer --only system_online_dash_mp_core
+          python upstream/tools/fetch_originals.py --output upstream/originals --only dash --only pirs --only system_online_dash_contentexplorer --only system_online_dash_mp_core
 
       - name: Build verified LZX adapter
         shell: bash
