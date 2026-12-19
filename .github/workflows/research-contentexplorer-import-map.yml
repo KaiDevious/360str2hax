@@ -10,6 +10,7 @@ on:
       - "research/tools/disassemble_dashboard_import_targets.py"
       - "research/tools/mp_core_string_xrefs.py"
       - "research/tools/dashboard_network_imports.py"
+      - "research/tools/dashboard_network_wrapper_callers.py"
   workflow_dispatch:
 
 permissions:
@@ -63,6 +64,7 @@ jobs:
           python research/tools/analyze_mp_core.py --upstream upstream --lzx build/lzx_adapter.so --kernel-table build/reference/xboxkrnl_table.inc --xam-table build/reference/xam_table.inc --output research/62-mp-core
           python research/tools/mp_core_string_xrefs.py --upstream upstream --lzx build/lzx_adapter.so --output research/63-mp-core-xrefs
           python research/tools/dashboard_network_imports.py --upstream upstream --lzx build/lzx_adapter.so --output research/68-dashboard-network-imports/dashboard-network-imports.json
+          python research/tools/dashboard_network_wrapper_callers.py --upstream upstream --lzx build/lzx_adapter.so --output research/68-dashboard-network-imports/xhttp-wrapper-callers.json
 
       - name: Upload machine-readable result
         uses: actions/upload-artifact@v4
