@@ -10,6 +10,10 @@ This folder is the consolidated research archive for the **360str2hax** project.
 
 ## Latest focused reports
 
+- [69 — Retail 17559 XAM XML response vtable resolution](69-xam-xml-response-vtable-resolution.md)
+- [68 — Retail XHTTP wrapper callers](68-dashboard-network-imports/xhttp-wrapper-callers.md)
+- [63 — MP.Core string pointer table](63-mp-core-xrefs/mp-core-string-pointers.tsv)
+
 - [62 — Retail 17559 MP.Core import and string census](62-mp-core/mp-core-analysis.md)
 
 - [61 — ContentExplorer startup UI/resource imports](61-contentexplorer-startup-ui-imports.md)
