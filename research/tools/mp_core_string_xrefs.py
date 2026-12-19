@@ -191,6 +191,7 @@ def main():
     (a.output/"mp-core-helper-address-windows.json").write_text(json.dumps(address_windows,indent=2)+"\\n",encoding="utf-8")
     # Trace the four imported dashboard routines and enumerate their MP.Core callers.
     dashboard_traces=[]
+    dashboard_internal_targets=set()
     for item in resolved:
         stub=int(item["mp_core_import_stub"],16)
         target=int(item["dashboard_target"],16)
@@ -199,6 +200,10 @@ def main():
         start,size,packed=fn
         off=start-dash_meta["image_base"]
         ins=list(md.disasm(dash_image[off:off+size],start))
+        for i in ins:
+            if i.mnemonic=="bl":
+                m=re.match(r"0x([0-9a-fA-F]+)",i.op_str)
+                if m: dashboard_internal_targets.add(int(m.group(1),16))
         mp_callers=[]
         for caller,insns in disasm_cache.items():
             for i in insns:
@@ -209,6 +214,19 @@ def main():
         dashboard_traces.append({**item,"dashboard_function_disassembly":[
           {"address":f"0x{i.address:08X}","bytes":i.bytes.hex().upper(),"mnemonic":i.mnemonic,"operands":i.op_str} for i in ins],
           "mp_core_direct_callers":mp_callers})
+    dashboard_internal=[]
+    for target in sorted(dashboard_internal_targets):
+        idx=bisect.bisect_right(dash_function_starts,target)-1
+        if idx<0: continue
+        fs,fz,fp=dash_funcs[idx]
+        if not (fs<=target<fs+fz): continue
+        off=fs-dash_meta["image_base"]
+        ins=list(md.disasm(dash_image[off:off+fz],fs))
+        dashboard_internal.append({"target":f"0x{target:08X}","containing_function":f"0x{fs:08X}",
+          "function_size":fz,"target_offset":target-fs,
+          "disassembly":[{"address":f"0x{i.address:08X}","bytes":i.bytes.hex().upper(),"mnemonic":i.mnemonic,"operands":i.op_str} for i in ins]})
+    (a.output/"mp-core-dashboard-internal-callees.json").write_text(
+      json.dumps(dashboard_internal,indent=2)+"\n",encoding="utf-8")
     (a.output/"mp-core-dashboard-import-trace.json").write_text(
       json.dumps(dashboard_traces,indent=2)+"\n",encoding="utf-8")
     candidate_functions=[]
