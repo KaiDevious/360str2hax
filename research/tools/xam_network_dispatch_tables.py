@@ -27,6 +27,10 @@ HELPERS = {
     0x81772978: "XHTTP caller-buffer initialization helper",
     0x81773170: "XHTTP session/handle lookup helper",
     0x81769C28: "XHTTP handle-state helper",
+    0x817782F0: "XML download response / object setup helper",
+    0x81778408: "XML download request initialization helper",
+    0x81778378: "XML download object cleanup helper",
+    0x81778448: "XML download object stop helper",
 }
 TABLE_BASE = 0x81AC7C38
 DASHBOARD_WRAPPER_INDEX = 1
