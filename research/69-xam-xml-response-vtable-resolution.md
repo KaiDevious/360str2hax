@@ -16,9 +16,9 @@ The XAM analysis uses the pinned retail 17559 system update input:
 
 ## XML object construction
 
-Function `0x81777AF8` (PDATA size 88) writes `0x815F0B1C` as the object's first word, consistent with installing a vtable pointer. It also stores caller-supplied values at object offsets `+0x42C`, `+0x430`, and `+0x434`, and initializes fields at `+0x428`, `+0x438`, `+0x8FC`, and `+0x900`.
+Function `0x81777AF8` (PDATA size 88) constructs `0x81600B1C` as the object's first word, consistent with installing a vtable pointer. It also stores caller-supplied values at object offsets `+0x42C`, `+0x430`, and `+0x434`, and initializes fields at `+0x428`, `+0x438`, `+0x8FC`, and `+0x900`.
 
-Function `0x81778658` initializes a distinct object with vtable pointer `0x815F0B78`, stores values at offsets `+4`, `+0x10`, and `+0x14`, and initializes fields at `+8` and `+0xC`.
+Function `0x81778658` initializes a distinct object with vtable pointer `0x81600B78`, stores values at offsets `+4`, `+0x10`, and `+0x14`, and initializes fields at `+8` and `+0xC`.
 
 These observations establish two XML-related object vtable addresses in static XAM data. They do **not** establish the semantic role of every slot or prove that a particular slot is a network callback.
 
@@ -36,37 +36,21 @@ Function `0x81778768` (PDATA size 464) sets up an XML download transfer and call
 
 It stores request/transfer handles in object fields `+0x18`, `+0x1C`, and `+0x20`, with cleanup paths on failure. This is evidence of an XML-download-to-XHTTP request setup chain. It is not yet proof that the object vtable receives the HTTP response body or that the body reaches a particular parser.
 
-## Vtable contents and ordinal interpretation
+## Vtable address correction — previous extraction invalid
 
-The first table begins at `0x815F0B1C`. The previously extracted first 16 words include:
+A manual re-check of the PowerPC address construction in the two initializers exposed an arithmetic error in the earlier report and scanner.
 
-| Slot | Stored word |
-|---:|---:|
-| 0 | `0x0000016C` |
-| 1 | `0x00000119` |
-| 2 | `0x0000034D` |
-| 3 | `0x00000355` |
-| 4 | `0x00000353` |
-| 5 | `0x00000350` |
-| 6 | `0x00000357` |
-| 7 | `0x00000351` |
-| 8 | `0x00000000` |
-| 9 | `0x00000000` |
-| 10 | `0xA192AA5D` |
-| 11 | `0x00000000` |
-| 12 | `0x02000000` |
-| 13 | `0x62000000` |
-| 14 | `0xC0380600` |
-| 15 | `0xC0380600` |
+Both routines use `lis r10, -0x7ea0`, followed by `addi` with the low offset:
 
-Several small values match keys in the XAM export-ordinal map. In particular, the previously mapped values `0x034D`, `0x0355`, `0x0353`, `0x0350`, `0x0357`, and `0x0351` resolve to XAM export addresses. The small stored words must not be disassembled as code addresses.
+- `0x81777B28` uses `addi r10, r10, 0x0B1C`, so the constructed address is **`0x81600B1C`**.
+- `0x81778668` uses `addi r10, r10, 0x0B78`, so the constructed address is **`0x81600B78`**.
 
-**Important scanner correction:** the earlier script compared vtable words against the export map but generated disassembly windows from the original word. Commit `67aeccef39c33266c99ebaaeb6667ce69f995a8b` changes this: matching entries now carry the resolved export address, its PDATA function boundary (when available), and disassembly from that resolved address. It also extracts the second vtable at `0x815F0B78`.
+The prior extraction scanned `0x815F0B1C` and `0x815F0B78`, each 0x10000 below the actual constructed address. The apparent small export-ordinal values at the first wrong location and the ASCII-like words at the second wrong location are therefore **not valid evidence about these object's vtables**. All previous slot interpretations based on those wrong locations are withdrawn.
 
-The commit is visible at:
-https://github.com/KaiDevious/360str2hax/commit/67aeccef39c33266c99ebaaeb6667ce69f995a8b
+The scanner was corrected in commit `593139e3a02adfffc018b5a343473f9584243e85` to extract `0x81600B1C` and `0x81600B78`. The new workflow artifact has not yet been retrieved and inspected. Until that output is checked, the actual table contents and any export-ordinal matches are unknown.
 
-At the time this report was written, the workflow run for that commit had not yet appeared in the GitHub commit-run lookup. Therefore the new report artifact and resolved disassemblies are **pending verification**. Do not treat the anticipated output as a completed result.
+Commit:
+https://github.com/KaiDevious/360str2hax/commit/593139e3a02adfffc018b5a343473f9584243e85
 
 ## Related XHTTP findings
 
@@ -113,6 +97,6 @@ This DNS resolver path is separate from the Marketplace HTTP/XML response path. 
 
 ## Evidence conclusion
 
-The work has established a static XML-download/XHTTP request setup chain and two XML-related object vtable locations. The vtable export-ordinal resolution is a useful lead, and the scanner has been corrected to inspect the resolved functions. However, virtual dispatch, object reachability, response-body delivery to the object, parser acceptance, and any memory-safety flaw remain unproven.
+The work has established a static XML-download/XHTTP request setup chain and two candidate object-vtable addresses computed from PPC instructions. The first extraction used addresses 0x10000 too low and is invalid; the scanner now targets the corrected addresses, but the new output is pending. Virtual dispatch, object reachability, response-body delivery to the object, parser acceptance, and any memory-safety flaw remain unproven.
 
 **No DNS-only exploit or code execution has been demonstrated.** No console test, production endpoint rewrite, malformed response, or network injection is justified by the current evidence.
