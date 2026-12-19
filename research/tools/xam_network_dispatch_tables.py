@@ -81,6 +81,33 @@ def main():
         return [{"address": f"0x{ins.address:08X}", "mnemonic": ins.mnemonic,
                  "operands": ins.op_str} for ins in md.disasm(data, address)]
 
+    # Find every PDATA function that materializes the dispatch-table base.
+    table_xrefs = []
+    for start, size, packed in functions:
+        code = image[start-base:start-base+size]
+        insns = list(md.disasm(code, start))
+        upper = {}
+        hits = []
+        for ins in insns:
+            parts = [x.strip() for x in ins.op_str.split(",")]
+            try:
+                if ins.mnemonic == "lis" and len(parts) == 2:
+                    upper[parts[0]] = (int(parts[1], 0) & 0xFFFF) << 16
+                elif ins.mnemonic == "addi" and len(parts) == 3 and parts[1] in upper:
+                    value = (upper[parts[1]] + int(parts[2], 0)) & 0xFFFFFFFF
+                    if TABLE_BASE - 0x100 <= value <= TABLE_BASE + 0x100:
+                        hits.append({"address": f"0x{ins.address:08X}",
+                                     "mnemonic": ins.mnemonic, "operands": ins.op_str,
+                                     "computed_address": f"0x{value:08X}"})
+            except (ValueError, IndexError):
+                pass
+        if hits:
+            table_xrefs.append({"function": f"0x{start:08X}", "size": size,
+                                "references": hits,
+                                "disassembly": [{"address": f"0x{x.address:08X}",
+                                                 "mnemonic": x.mnemonic,
+                                                 "operands": x.op_str} for x in insns]})
+
     api_records = []
     for ordinal, name in TARGET_ORDINALS.items():
         address = exports.get(ordinal)
@@ -127,7 +154,7 @@ def main():
         "table_base": f"0x{TABLE_BASE:08X}",
         "dashboard_wrapper_dispatch_index": DASHBOARD_WRAPPER_INDEX,
         "dashboard_wrapper_selected_entry": selected,
-        "dispatch_table_entries": table_entries,
+        "dispatch_table_entries": table_entries,\n        "dispatch_table_xrefs": table_xrefs,
         "api_windows": api_records,
         "helper_windows": helper_records,
         "limitations": [
@@ -152,6 +179,17 @@ def main():
     for item in table_entries:
         fn = item["function"]
         lines.append(f"| {item['dispatch_index']} | {item['entry_address']} | {item['value'] or '—'} | {fn['start'] if fn else 'not in PDATA'} |")
+    lines += ["", "## Dispatch-table base references", ""]
+    for xref in table_xrefs:
+        lines.append(f"### {xref['function']} (size {xref['size']})")
+        for ref in xref["references"]:
+            lines.append(f"- {ref['address']} computes {ref['computed_address']}")
+        lines.append("")
+        lines.append("~~~asm")
+        for ins in xref["disassembly"]:
+            lines.append(f"{ins['address']}  {ins['mnemonic']:<8} {ins['operands']}")
+        lines.append("~~~")
+        lines.append("")
     for item in api_records:
         if not item.get("disassembly"): continue
         lines += ["", f"## {item['name']} ({item['ordinal']})",
