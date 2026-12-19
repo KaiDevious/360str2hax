@@ -163,3 +163,15 @@ The artifact was uploaded successfully, but the workflow's final Git push failed
 
 
 The full-method disassembly confirms the principal methods are available for offline tracing; it does not establish a parser flaw or code execution. The next task is to find call sites and prove whether network response bytes reach this object.
+
+## New confirmed static XAM XML-download data flow (2026-12-19)
+
+Report 70 closes an important transport gap. The retail XAM `NetDll_XmlDownloadStart` path opens an XHTTP session, explicitly registers callback `0x817786A8`, and sends the nested XML response object as the request context. XHTTP retains that context and the registered callback. The response-read path invokes the callback with status `0x00080000`, a read buffer pointer, and byte count; the value matches WinHTTP `READ_COMPLETE` and its callback contract.
+
+`NetDll_XmlDownloadContinue` forwards to `0x817784E0`, which calls `0x81778A48`. This 692-byte state machine calls XHTTP receive, header-query, and read APIs and tracks received/remaining byte counts and a capacity boundary. The callback records the read count/status; the continuation state machine handles subsequent response processing.
+
+**Evidence update:** XAM XML-download response delivery is now statically established. The missing link is no longer "does XAM XmlDownload read response bytes?" It is "does the Marketplace flow use this API, and do these bytes reach MP.Core's separate `xParseXml` path?"
+
+No DNS-only exploit, parser flaw, or code execution is demonstrated. Do not redirect production Marketplace endpoints or inject malformed responses.
+
+See [70 — XAM XML download HTTP callback and continuation data flow](70-xam-xml-http-callback-dataflow.md).
