@@ -20872,7 +20872,7 @@
 0x81769C94  blr      
 ~~~
 
-## XML download response / object setup helper (0x817782F0)
+## XML response setup and callback registration chain (0x817782F0)
 - PDATA function: 0x817782F0
 
 ~~~asm
@@ -24229,6 +24229,206 @@
 0x8176DBE4  blr      
 ~~~
 
+## XML response object size/state validation helper (0x817786A8)
+- PDATA function: not in PDATA
+
+~~~asm
+0x817786A8  lis      r11, 2
+0x817786AC  cmplw    cr6, r5, r11
+0x817786B0  beq      cr6, 0x817786f0
+0x817786B4  lis      r11, 8
+0x817786B8  cmplw    cr6, r5, r11
+0x817786BC  beq      cr6, 0x817786f0
+0x817786C0  lis      r11, 0x10
+0x817786C4  cmplw    cr6, r5, r11
+0x817786C8  beq      cr6, 0x817786f0
+0x817786CC  lis      r11, 0x20
+0x817786D0  cmplw    cr6, r5, r11
+0x817786D4  bne      cr6, 0x817786f0
+0x817786D8  lwz      r11, 4(r6)
+0x817786DC  cmpwi    cr6, r11, 0
+0x817786E0  ble      cr6, 0x817786f8
+0x817786E4  clrlwi   r11, r11, 0x10
+0x817786E8  oris     r11, r11, 0x8007
+0x817786EC  b        0x817786f8
+0x817786F0  li       r11, 0
+0x817786F4  stw      r7, 0x28(r4)
+0x817786F8  stw      r11, 0xc(r4)
+0x817786FC  blr      
+0x81778700  lwz      r11, 0(r5)
+0x81778704  li       r3, 0
+0x81778708  add      r11, r11, r4
+0x8177870C  stw      r11, 0(r5)
+0x81778710  blr      
+~~~
+
+## XML response callback setup callsite (0x8177831C)
+- PDATA function: 0x817782F0
+
+~~~asm
+0x8177831C  bl       0x81777af8
+0x81778320  addi     r3, r31, 0x904
+0x81778324  lwz      r7, 0xd4(r1)
+0x81778328  mr       r6, r28
+0x8177832C  mr       r5, r29
+0x81778330  mr       r4, r30
+0x81778334  bl       0x81778658
+0x81778338  lis      r10, -0x7ea0
+0x8177833C  lis      r9, -0x7ea0
+0x81778340  stw      r27, 0x94c(r31)
+0x81778344  li       r11, 0
+0x81778348  addi     r10, r10, 0xb5c
+0x8177834C  addi     r9, r9, 0xb54
+0x81778350  stw      r11, 0x950(r31)
+0x81778354  li       r8, 1
+0x81778358  stw      r10, 0(r31)
+0x8177835C  stw      r9, 0x904(r31)
+0x81778360  mr       r3, r31
+0x81778364  stw      r8, 0x948(r31)
+0x81778368  stw      r11, 0x954(r31)
+0x8177836C  stw      r11, 0x958(r31)
+0x81778370  addi     r1, r1, 0x80
+0x81778374  b        0x8172d414
+0x81778378  mflr     r12
+0x8177837C  stw      r12, -8(r1)
+0x81778380  std      r31, -0x10(r1)
+0x81778384  stwu     r1, -0x60(r1)
+0x81778388  mr       r31, r3
+0x8177838C  lis      r11, -0x7ea0
+0x81778390  lis      r10, -0x7ea0
+0x81778394  addi     r11, r11, 0xb5c
+0x81778398  addi     r10, r10, 0xb54
+0x8177839C  stw      r11, 0(r3)
+0x817783A0  addi     r3, r3, 0x904
+~~~
+
+## XML response object initialization callsite (0x81778334)
+- PDATA function: 0x817782F0
+
+~~~asm
+0x81778334  bl       0x81778658
+0x81778338  lis      r10, -0x7ea0
+0x8177833C  lis      r9, -0x7ea0
+0x81778340  stw      r27, 0x94c(r31)
+0x81778344  li       r11, 0
+0x81778348  addi     r10, r10, 0xb5c
+0x8177834C  addi     r9, r9, 0xb54
+0x81778350  stw      r11, 0x950(r31)
+0x81778354  li       r8, 1
+0x81778358  stw      r10, 0(r31)
+0x8177835C  stw      r9, 0x904(r31)
+0x81778360  mr       r3, r31
+0x81778364  stw      r8, 0x948(r31)
+0x81778368  stw      r11, 0x954(r31)
+0x8177836C  stw      r11, 0x958(r31)
+0x81778370  addi     r1, r1, 0x80
+0x81778374  b        0x8172d414
+0x81778378  mflr     r12
+0x8177837C  stw      r12, -8(r1)
+0x81778380  std      r31, -0x10(r1)
+0x81778384  stwu     r1, -0x60(r1)
+0x81778388  mr       r31, r3
+0x8177838C  lis      r11, -0x7ea0
+0x81778390  lis      r10, -0x7ea0
+0x81778394  addi     r11, r11, 0xb5c
+0x81778398  addi     r10, r10, 0xb54
+0x8177839C  stw      r11, 0(r3)
+0x817783A0  addi     r3, r3, 0x904
+0x817783A4  stw      r10, 0x904(r31)
+0x817783A8  bl       0x81778718
+0x817783AC  mr       r3, r31
+0x817783B0  bl       0x81777b50
+0x817783B4  addi     r1, r1, 0x60
+0x817783B8  lwz      r12, -8(r1)
+~~~
+
+## XML transfer start callsite (0x81778438)
+- PDATA function: 0x81778408
+
+~~~asm
+0x81778438  bl       0x81778768
+0x8177843C  addi     r1, r1, 0x90
+0x81778440  b        0x8172d41c
+~~~
+
+## XML response transfer callback body (0x81777B60)
+- PDATA function: 0x81777B60
+
+~~~asm
+0x81777B60  mflr     r12
+0x81777B64  bl       0x8172d3bc
+0x81777B68  stwu     r1, -0x90(r1)
+0x81777B6C  mr       r31, r3
+0x81777B70  mr       r30, r4
+0x81777B74  mr       r29, r5
+0x81777B78  mr       r28, r6
+0x81777B7C  mr       r27, r7
+0x81777B80  mr       r26, r8
+0x81777B84  mr       r25, r9
+0x81777B88  bl       0x81777ab0
+0x81777B8C  addi     r9, r31, 0x928
+0x81777B90  stw      r30, 0x930(r31)
+0x81777B94  lis      r6, -0x7ea0
+0x81777B98  stw      r29, 0x934(r31)
+0x81777B9C  stw      r9, 0x94c(r31)
+0x81777BA0  li       r11, 0
+0x81777BA4  addi     r9, r6, 0xb38
+0x81777BA8  stw      r28, 0x938(r31)
+0x81777BAC  li       r10, -1
+0x81777BB0  stw      r30, 0x90c(r31)
+0x81777BB4  addi     r8, r31, 0x94c
+0x81777BB8  stw      r11, 0x928(r31)
+0x81777BBC  addi     r7, r31, 0x904
+0x81777BC0  stw      r11, 0x92c(r31)
+0x81777BC4  li       r6, 1
+0x81777BC8  stw      r9, 0(r31)
+0x81777BCC  stw      r11, 0x93c(r31)
+0x81777BD0  mr       r3, r31
+0x81777BD4  stw      r11, 0x940(r31)
+0x81777BD8  stw      r10, 0x944(r31)
+0x81777BDC  stw      r11, 0x948(r31)
+0x81777BE0  stw      r11, 0x904(r31)
+0x81777BE4  stw      r11, 0x908(r31)
+0x81777BE8  stw      r29, 0x910(r31)
+0x81777BEC  stw      r28, 0x914(r31)
+0x81777BF0  stw      r6, 0x918(r31)
+0x81777BF4  stw      r8, 0x91c(r31)
+0x81777BF8  stw      r10, 0x920(r31)
+0x81777BFC  stw      r11, 0x924(r31)
+0x81777C00  stw      r11, 0x428(r31)
+0x81777C04  stw      r7, 0x42c(r31)
+0x81777C08  stw      r27, 0x430(r31)
+0x81777C0C  stw      r26, 0x434(r31)
+0x81777C10  stw      r25, 0x900(r31)
+0x81777C14  stw      r11, 0x438(r31)
+0x81777C18  stw      r11, 0x8fc(r31)
+0x81777C1C  addi     r1, r1, 0x90
+0x81777C20  b        0x8172d40c
+~~~
+
+## XML download secondary object constructor (0x81777AB0)
+- PDATA function: 0x81777AB0
+
+~~~asm
+0x81777AB0  mflr     r12
+0x81777AB4  stw      r12, -8(r1)
+0x81777AB8  std      r31, -0x10(r1)
+0x81777ABC  stwu     r1, -0x60(r1)
+0x81777AC0  mr       r31, r3
+0x81777AC4  bl       0x81776b48
+0x81777AC8  lis      r11, -0x7ea0
+0x81777ACC  li       r10, 0
+0x81777AD0  addi     r11, r11, 0xb1c
+0x81777AD4  stw      r10, 0x900(r31)
+0x81777AD8  mr       r3, r31
+0x81777ADC  stw      r11, 0(r31)
+0x81777AE0  addi     r1, r1, 0x60
+0x81777AE4  lwz      r12, -8(r1)
+0x81777AE8  mtlr     r12
+0x81777AEC  ld       r31, -0x10(r1)
+0x81777AF0  blr      
+~~~
+
 ## XML download response callback setup helper (0x81777AF8)
 - PDATA function: 0x81777AF8
 
@@ -24622,29 +24822,6 @@
 0x8176C0A8  bl       0x81722020
 0x8176C0AC  addi     r1, r1, 0x70
 0x8176C0B0  b        0x8172d41c
-~~~
-
-## XML download secondary object constructor (0x81777AB0)
-- PDATA function: 0x81777AB0
-
-~~~asm
-0x81777AB0  mflr     r12
-0x81777AB4  stw      r12, -8(r1)
-0x81777AB8  std      r31, -0x10(r1)
-0x81777ABC  stwu     r1, -0x60(r1)
-0x81777AC0  mr       r31, r3
-0x81777AC4  bl       0x81776b48
-0x81777AC8  lis      r11, -0x7ea0
-0x81777ACC  li       r10, 0
-0x81777AD0  addi     r11, r11, 0xb1c
-0x81777AD4  stw      r10, 0x900(r31)
-0x81777AD8  mr       r3, r31
-0x81777ADC  stw      r11, 0(r31)
-0x81777AE0  addi     r1, r1, 0x60
-0x81777AE4  lwz      r12, -8(r1)
-0x81777AE8  mtlr     r12
-0x81777AEC  ld       r31, -0x10(r1)
-0x81777AF0  blr      
 ~~~
 
 ## Limits
