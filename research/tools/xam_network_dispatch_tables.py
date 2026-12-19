@@ -116,8 +116,8 @@ HELPERS = {
 TABLE_BASE = 0x81AC7C38
 DASHBOARD_WRAPPER_INDEX = 1
 XML_RESPONSE_VTABLES = {
-    0x815F0B1C: "XML response/download object vtable",
-    0x815F0B78: "secondary XML response object vtable",
+    0x81600B1C: "XML response/download object vtable",
+    0x81600B78: "secondary XML response object vtable",
 }
 
 def digest(data):
@@ -258,7 +258,7 @@ def main():
                 "disassembly": window(value, 160) if value is not None and base <= value < base + len(image) else []
             })
         xml_vtables[f"0x{vtable_base:08X}"] = {"label": vtable_label, "entries": entries}
-    xml_vtable_entries = xml_vtables["0x815F0B1C"]["entries"]
+    xml_vtable_entries = xml_vtables["0x81600B1C"]["entries"]
 
     selected = next((x for x in table_entries if x["dispatch_index"] == DASHBOARD_WRAPPER_INDEX), None)
     helper_records = []
@@ -280,7 +280,7 @@ def main():
         "dashboard_wrapper_selected_entry": selected,
         "dispatch_table_entries": table_entries,
         "xml_response_vtables": xml_vtables,
-        "xml_response_vtable": "0x815F0B1C",
+        "xml_response_vtable": "0x81600B1C",
         "xml_response_vtable_entries": xml_vtable_entries,
         "dispatch_table_xrefs": table_xrefs,
         "api_windows": api_records,
