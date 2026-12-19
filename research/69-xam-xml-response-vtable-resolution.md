@@ -152,3 +152,25 @@ Slots 2–5 are zero. Later words decode as ASCII path-like data, including `\\D
 ### Remaining gap
 
 The scanner now has the correct addresses, but its current vtable-method windows are limited for some targets. Commit `e4b64a8391bb55f455d6cd43acaa3afe00648e4d` changes the output to include the complete PDATA body for each target where a boundary exists. That run is pending. A separate scan for virtual call sites and object reachability is still required.
+
+
+## Full-method artifact verification (run 50517496891)
+
+The expanded scanner run completed the analysis and uploaded artifact `17320854780` (run: https://github.com/KaiDevious/360str2hax/actions/runs/50517496891). As with the preceding run, the workflow's final report-commit step failed because another workflow pushed to `main` concurrently; the disassembly and artifact upload steps succeeded.
+
+The artifact confirms complete PDATA disassembly was captured for the main vtable targets:
+
+| Target | PDATA bytes | Instructions |
+|---|---:|---:|
+| `0x81777C78` | 596 | 149 |
+| `0x81777ED0` | 308 | 77 |
+| `0x81778008` | 348 | 87 |
+| `0x81778168` | 88 | 22 |
+| `0x81778210` | 224 | 56 |
+| `0x817781C0` | 76 | 19 |
+| `0x81778570` | 232 | 58 |
+| `0x81778D68` | 76 | 19 |
+
+This verifies that the scanner's full-PDATA expansion worked. It does not add a virtual-call-site trace: the vtable's runtime callers, owning object reachability, and linkage to the Marketplace catalog request are still unresolved.
+
+The strongest static interpretation remains that the `0x81600B1C` object methods process spans and manage an internal buffer/offset structure. The exact data format and whether those bytes are network response content remain unknown.
