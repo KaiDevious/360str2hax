@@ -10,6 +10,8 @@ This folder is the consolidated research archive for the **360str2hax** project.
 
 ## Latest focused reports
 
+- [70 — XAM XML download HTTP callback and continuation data flow](70-xam-xml-http-callback-dataflow.md)
+
 - [69 — Retail 17559 XAM XML response vtable resolution](69-xam-xml-response-vtable-resolution.md)
 - [68 — Retail XHTTP wrapper callers](68-dashboard-network-imports/xhttp-wrapper-callers.md)
 - [68 — XAM network API trace](68-dashboard-network-imports/xam-network-api-trace.md)
