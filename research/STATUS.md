@@ -159,4 +159,7 @@ The corrected scan uses the actual initializer-computed addresses `0x81600B1C` a
 
 The second region begins with two code pointers (`0x81778D68`, `0x81778700`), followed by zero entries and path-like ASCII data; it should not be treated as a 16-method vtable.
 
-The artifact was uploaded successfully, but the workflow's final Git push failed due to a concurrent workflow commit. A follow-up scanner change [e4b64a8](https://github.com/KaiDevious/360str2hax/commit/e4b64a8391bb55f455d6cd43acaa3afe00648e4d) now captures full PDATA method bodies; its run is pending. No live Marketplace response linkage or parser flaw is proven.
+The artifact was uploaded successfully, but the workflow's final Git push failed due to a concurrent workflow commit. A follow-up scanner run [50517496891](https://github.com/KaiDevious/360str2hax/actions/runs/50517496891) uploaded artifact 17320854780 with complete PDATA bodies for the principal vtable methods. The analysis and artifact upload succeeded, although the final Git commit step failed due to a concurrent push. Virtual call sites and object reachability remain untraced. No live Marketplace response linkage or parser flaw is proven.
+
+
+The full-method disassembly confirms the principal methods are available for offline tracing; it does not establish a parser flaw or code execution. The next task is to find call sites and prove whether network response bytes reach this object.
