@@ -24828,4 +24828,5 @@
 
 - The table base and dashboard index are derived from the verified XAM and dashboard disassemblies; table entries are static pointers, not proof of runtime selection.
 - Some exports have no PDATA record, so bounded windows are shown rather than claiming a full function boundary.
+- The XML response vtable entries are static image pointers; virtual call sites and runtime object reachability must still be confirmed.
 - No request or response is injected; no vulnerability is established by a dispatcher or function pointer alone.

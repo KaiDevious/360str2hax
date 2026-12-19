@@ -110,6 +110,121 @@
       "function": null
     }
   ],
+  "xml_response_vtable": "0x815F0B1C",
+  "xml_response_vtable_entries": [
+    {
+      "slot": 0,
+      "entry_address": "0x815F0B1C",
+      "value": "0x0000016C",
+      "function": null,
+      "disassembly": []
+    },
+    {
+      "slot": 1,
+      "entry_address": "0x815F0B20",
+      "value": "0x00000119",
+      "function": null,
+      "disassembly": []
+    },
+    {
+      "slot": 2,
+      "entry_address": "0x815F0B24",
+      "value": "0x0000034D",
+      "function": null,
+      "disassembly": []
+    },
+    {
+      "slot": 3,
+      "entry_address": "0x815F0B28",
+      "value": "0x00000355",
+      "function": null,
+      "disassembly": []
+    },
+    {
+      "slot": 4,
+      "entry_address": "0x815F0B2C",
+      "value": "0x00000353",
+      "function": null,
+      "disassembly": []
+    },
+    {
+      "slot": 5,
+      "entry_address": "0x815F0B30",
+      "value": "0x00000350",
+      "function": null,
+      "disassembly": []
+    },
+    {
+      "slot": 6,
+      "entry_address": "0x815F0B34",
+      "value": "0x00000357",
+      "function": null,
+      "disassembly": []
+    },
+    {
+      "slot": 7,
+      "entry_address": "0x815F0B38",
+      "value": "0x00000351",
+      "function": null,
+      "disassembly": []
+    },
+    {
+      "slot": 8,
+      "entry_address": "0x815F0B3C",
+      "value": "0x00000000",
+      "function": null,
+      "disassembly": []
+    },
+    {
+      "slot": 9,
+      "entry_address": "0x815F0B40",
+      "value": "0x00000000",
+      "function": null,
+      "disassembly": []
+    },
+    {
+      "slot": 10,
+      "entry_address": "0x815F0B44",
+      "value": "0xA192AA5D",
+      "function": null,
+      "disassembly": []
+    },
+    {
+      "slot": 11,
+      "entry_address": "0x815F0B48",
+      "value": "0x00000000",
+      "function": null,
+      "disassembly": []
+    },
+    {
+      "slot": 12,
+      "entry_address": "0x815F0B4C",
+      "value": "0x02000000",
+      "function": null,
+      "disassembly": []
+    },
+    {
+      "slot": 13,
+      "entry_address": "0x815F0B50",
+      "value": "0x62000000",
+      "function": null,
+      "disassembly": []
+    },
+    {
+      "slot": 14,
+      "entry_address": "0x815F0B54",
+      "value": "0xC0380600",
+      "function": null,
+      "disassembly": []
+    },
+    {
+      "slot": 15,
+      "entry_address": "0x815F0B58",
+      "value": "0xC0380600",
+      "function": null,
+      "disassembly": []
+    }
+  ],
   "dispatch_table_xrefs": [
     {
       "function": "0x8173AA18",
@@ -119410,6 +119525,7 @@
   "limitations": [
     "The table base and dashboard index are derived from the verified XAM and dashboard disassemblies; table entries are static pointers, not proof of runtime selection.",
     "Some exports have no PDATA record, so bounded windows are shown rather than claiming a full function boundary.",
+    "The XML response vtable entries are static image pointers; virtual call sites and runtime object reachability must still be confirmed.",
     "No request or response is injected; no vulnerability is established by a dispatcher or function pointer alone."
   ]
 }
