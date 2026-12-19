@@ -991,3 +991,21 @@ See [69 — XAM XML response vtable resolution](69-xam-xml-response-vtable-resol
 The follow-up scanner run `50517496891` uploaded artifact `17320854780`. It contains complete PDATA disassembly for the main vtable targets: `0x81777C78` (596 bytes), `0x81777ED0` (308), `0x81778008` (348), `0x81778168` (88), `0x81778210` (224), `0x817781C0` (76), `0x81778570` (232), and `0x81778D68` (76). The analysis and artifact upload succeeded; the workflow's final commit failed due to a concurrent push.
 
 This confirms the full-method extraction, not the runtime call graph. Virtual call sites, object reachability, and a link to Marketplace response bytes remain to be established. See report 69.
+
+
+## 21. XAM XML-download response data flow confirmed (Report 70)
+
+The retail 17559 XAM XML-download API is now traced from setup through response reads:
+
+- `NetDll_XmlDownloadStart` (`0x0097`) calls `0x81776A18`, which allocates a `0x95C` `XXML` object and initializes a primary object at vtable `0x81600B1C` plus a nested response object at `+0x904`, vtable `0x81600B78`.
+- `0x81778768` opens an XHTTP session, registers callback `0x817786A8` through `NetDll_XHttpSetStatusCallback` (`0x00CE`), connects, opens a request, queries metadata, and sends the request with the nested object as request context.
+- The XHTTP request initializer copies the session callback pointer and flags into the request object. The send path retains the supplied context at request offset `+0xDC`.
+- The XHTTP response-read path `0x817726A8` invokes `0x81770E70`, which calls the registered callback with the context, status `0x00080000`, the read buffer, and the byte count. The status value matches the standard WinHTTP `READ_COMPLETE` constant and callback argument contract; the Microsoft API docs and public header mapping are linked in Report 70.
+- The XML callback stores the read count and status in the nested object. `NetDll_XmlDownloadContinue` (`0x0098`) forwards to `0x817784E0`, which calls the 692-byte state machine at `0x81778A48`. That function performs XHTTP receive, header-query, and read operations and tracks cumulative/remaining bytes plus a capacity boundary.
+- The public accessors return parse time from `+0x958` and received size from `+0x944`.
+
+This establishes a static XHTTP response-data path for the XAM XML-download API. It does **not** establish that Marketplace or `marketplace-xb.xboxlive.com` uses this API, nor that the bytes reach MP.Core's separate `xParseXml` association. No parser vulnerability or code execution is demonstrated.
+
+Next: trace callers of `NetDll_XmlDownloadStart` across dashboard modules, identify the consumer of the continuation buffer, connect or separate this API from MP.Core's parser, and continue auditing buffer ownership/state transitions.
+
+See [70 — XAM XML download HTTP callback and continuation data flow](70-xam-xml-http-callback-dataflow.md).
