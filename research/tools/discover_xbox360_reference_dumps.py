@@ -6,15 +6,37 @@ from urllib.request import Request, urlopen
 from datetime import datetime, timezone
 
 QUERIES = [
-    "Xbox 360 NAND dump",
-    "Xbox 360 full flash dump",
-    "Xbox 360 dashboard 17559",
-    "Xbox 360 system update 17559",
-    "Xbox 360 filesystem dump",
-    "Xbox 360 17559 XAM XEX disassembly",
-    "Xbox 360 17559 retail dashboard reverse engineering",
-]
-UA = "360str2hax-reference-discovery/1.0 (research metadata only)"
+    # Exact retail inputs and adjacent builds
+    "Xbox 360 17559 retail XAM XEX",
+    "Xbox 360 17559 default.xex dashboard dump",
+    "Xbox 360 17559 xam.xex",
+    "Xbox 360 17559 system update PIRS files",
+    "Xbox 360 17559 retail filesystem",
+    "Xbox 360 17559 kernel xam symbols",
+    # Current blocker: XML / HTTP response path
+    "Xbox 360 XAM XmlDownloadStart",
+    "Xbox 360 XmlDownloadContinue XmlDownloadStop",
+    "Xbox 360 XHttpReadData XHttpReceiveResponse",
+    "Xbox 360 XHTTP response callback implementation",
+    "Xbox 360 XAM XML parser xParseXml",
+    "Xbox 360 XHttpOpenRequestUsingMemory",
+    # Current blocker: DNS path and resolver
+    "Xbox 360 XNetDnsLookup implementation",
+    "Xbox 360 XNetDnsRelease XNetDnsLookup",
+    "Xbox 360 XAM DNS resolver reverse engineering",
+    "Xbox 360 DNS network stack symbols",
+    # Current blocker: callback tables / ABI / symbols
+    "Xbox 360 XAM vtable symbols 17559",
+    "Xbox 360 XAM ordinal export table",
+    "Xbox 360 XAM public symbols PDB",
+    "Xbox 360 PPC XEX function database",
+    # Wider reference material
+    "Xbox 360 retail dashboard reverse engineering",
+    "Xbox 360 XEX disassembly database",
+    "Xbox 360 system update filesystem dump",
+    "Xbox 360 kernel XAM source headers",
+    "Xbox 360 networking SDK headers XHTTP XML",
+]UA = "360str2hax-reference-discovery/1.0 (research metadata only)"
 
 def get_json(url, token=None):
     headers = {"User-Agent": UA, "Accept": "application/vnd.github+json"}
@@ -77,8 +99,8 @@ def main():
     archive_candidates = [
         r for r in results
         if r.get("identifier") and any(term in (r.get("title", "") + " " + r.get("description", "")).lower()
-            for term in ("17559", "retail files pack", "system update", "nand dump", "flash dump"))
-    ][:12]
+            for term in ("17559", "retail files pack", "system update", "nand dump", "flash dump", "xam", "xhttp", "xml", "dns"))
+    ][:30]
     inventories = []
     for item in archive_candidates:
         ident = item["identifier"]
@@ -118,7 +140,9 @@ def main():
         f"- Domains found: {', '.join(domains) if domains else 'None'}",
         "- Search scope: public metadata for NAND/flash dumps, dashboard 17559, system updates, and filesystem dumps.",
         "- Safety: this workflow does not download, unpack, execute, or redistribute dump payloads.",
-        "- File inventory: selected Internet Archive entries are expanded using metadata JSON only; payload files are never downloaded.",
+        "- File inventory: up to 30 relevant Archive entries are expanded using metadata JSON only; payload files are never downloaded.",
+        "- Research gaps covered: XML/HTTP response callback and parser path; XNet DNS resolver; XAM vtable/ordinal/symbol mapping; exact 17559 retail files.",
+        "- Search quality: targeted query labels are retained per result so repeated broad matches can be distinguished from gap-specific evidence.",
         "- Important: console-specific NAND images may contain unique keys and account/device secrets. Do not upload a personal NAND or KeyVault to this repository or a public workflow.",
         "",
         "## Results",
