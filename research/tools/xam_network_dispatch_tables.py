@@ -154,7 +154,8 @@ def main():
         "table_base": f"0x{TABLE_BASE:08X}",
         "dashboard_wrapper_dispatch_index": DASHBOARD_WRAPPER_INDEX,
         "dashboard_wrapper_selected_entry": selected,
-        "dispatch_table_entries": table_entries,\n        "dispatch_table_xrefs": table_xrefs,
+        "dispatch_table_entries": table_entries,
+        "dispatch_table_xrefs": table_xrefs,
         "api_windows": api_records,
         "helper_windows": helper_records,
         "limitations": [
