@@ -81,3 +81,17 @@ This is a normal UI observation only. Do not inject malformed XML, substitute ar
 **Result:** report 62 confirms the pinned binary contains Marketplace catalog/HTTP-related strings, including /marketplacecatalog/v1/product, /Catalog/Catalog.asmx/Query, FindGames, HttpGet, and HttpPost. The import census found 2,549 direct imported-thunk call sites but no named HTTP/XML parser import. The 11 calls labeled “network-related” by a broad keyword filter include background-download/content APIs; only NetDll_WSAStartup is an obvious socket-init import. This pass does not prove which endpoint is used, that response bytes are received from the DNS-observed host, or how XML is parsed.
 
 **Safety:** no console request or response was modified. Do not redirect the production Marketplace hostname or send malformed responses. Continue with offline cross-reference and disassembly first.
+
+## Phase 9 — Marketplace hostname dependency observation (2026-12-19)
+
+- [x] Observe Marketplace behavior while the candidate hostname is temporarily denied in NextDNS.
+- [x] Restore normal resolution by removing the denylist entry.
+- [x] Confirm the user-visible behavior after restoring the hostname.
+
+**User-reported result:** denying `marketplace-xb.xboxlive.com` prevented clicking/opening games in Marketplace. The deny rule was removed. The user identified this hostname as the current Marketplace catalog host/replacement for the older `catalog` hostname.
+
+**What this establishes:** the hostname is functionally relevant to the tested Marketplace game-selection flow. Together with the earlier fresh NextDNS lookup observed when opening a listing, this strengthens the DNS-dependency evidence.
+
+**What it does not establish:** the exact HTTP method/path, response format received by the console, which retail module consumes the response, whether the response is parsed by the candidate XML code, or any parser flaw/code execution. A DNS query/deny effect is not proof of attacker-controlled response delivery.
+
+**Safety:** the deny rule was removed. Do not redirect this production hostname or inject malformed content. Continue static tracing until the request, response, and parser boundary are established.
