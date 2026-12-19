@@ -971,3 +971,16 @@ A re-check of PPC `lis`/`addi` arithmetic found that the XML object initializers
 Scanner correction commit `593139e3a02adfffc018b5a343473f9584243e85` now reads the two computed addresses. The corrected workflow output must be inspected before assigning meaning to any entries. The static XHTTP/XML transfer findings remain separate and are not invalidated by this address correction.
 
 See [69 — XAM XML response vtable resolution](69-xam-xml-response-vtable-resolution.md). No vtable method, callback role, parser reachability, or exploit has yet been demonstrated.
+
+
+## 19. Corrected XML vtable contents and response-buffer methods
+
+The corrected artifact from run `50517335957` was successfully generated and uploaded (artifact `17321576919`), although the workflow's final Git commit step failed because another workflow pushed to `main` concurrently. The artifact is still valid output from the completed analysis step.
+
+At the correctly computed `0x81600B1C`, the table contains absolute XAM code pointers. Notable targets include `0x81777C78`, `0x81777ED0`, `0x81778008`, `0x81778210`, and `0x81778570`. Their disassembly shows span processing, object-state checks, buffer allocation/copying at `+0x904), and range/offset accounting. This is a substantially stronger lead toward a structured response/download buffering object than the previous invalid extraction. It is not yet proof of Marketplace response delivery or an XML parser vulnerability.
+
+The second address `0x81600B78` begins with two code pointers (`0x81778D68`, `0x81778700`), then zero words and path-like ASCII data such as `\\Device\\CdRom0`. Treat it as a two-entry interface followed by adjacent strings, not a 16-entry function table.
+
+Scanner commit `e4b64a8391bb55f455d6cd43acaa3afe00648e4d` expands the vtable target disassembly to complete PDATA bodies. The new run must be checked. Virtual call sites and the network-to-object data flow remain unproven.
+
+See [69 — XAM XML response vtable resolution](69-xam-xml-response-vtable-resolution.md).
