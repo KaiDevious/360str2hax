@@ -9,6 +9,7 @@ on:
       - "research/tools/contentexplorer_import_map.py"
       - "research/tools/disassemble_dashboard_import_targets.py"
       - "research/tools/mp_core_string_xrefs.py"
+      - "research/tools/dashboard_network_imports.py"
   workflow_dispatch:
 
 permissions:
@@ -61,6 +62,7 @@ jobs:
           python research/tools/disassemble_dashboard_import_targets.py --upstream upstream --lzx build/lzx_adapter.so --output research/60-dashboard-import-targets.json
           python research/tools/analyze_mp_core.py --upstream upstream --lzx build/lzx_adapter.so --kernel-table build/reference/xboxkrnl_table.inc --xam-table build/reference/xam_table.inc --output research/62-mp-core
           python research/tools/mp_core_string_xrefs.py --upstream upstream --lzx build/lzx_adapter.so --output research/63-mp-core-xrefs
+          python research/tools/dashboard_network_imports.py --upstream upstream --lzx build/lzx_adapter.so --output research/68-dashboard-network-imports/dashboard-network-imports.json
 
       - name: Upload machine-readable result
         uses: actions/upload-artifact@v4
@@ -73,6 +75,7 @@ jobs:
             research/60-dashboard-import-targets.md
             research/62-mp-core/
             research/63-mp-core-xrefs/
+            research/68-dashboard-network-imports/
           retention-days: 30
 
       - name: Commit verified report
@@ -81,7 +84,7 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add research/59-contentexplorer-import-map.json research/59-contentexplorer-import-map.md research/60-dashboard-import-targets.json research/60-dashboard-import-targets.md research/62-mp-core/ research/63-mp-core-xrefs/
+          git add research/59-contentexplorer-import-map.json research/59-contentexplorer-import-map.md research/60-dashboard-import-targets.json research/60-dashboard-import-targets.md research/62-mp-core/ research/63-mp-core-xrefs/ research/68-dashboard-network-imports/
           if git diff --cached --quiet; then
             echo "No report changes."
             exit 0
