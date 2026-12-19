@@ -225,8 +225,27 @@ def main():
         dashboard_internal.append({"target":f"0x{target:08X}","containing_function":f"0x{fs:08X}",
           "function_size":fz,"target_offset":target-fs,
           "disassembly":[{"address":f"0x{i.address:08X}","bytes":i.bytes.hex().upper(),"mnemonic":i.mnemonic,"operands":i.op_str} for i in ins]})
+    second_targets=set()
+    for entry in dashboard_internal:
+        for insn in entry["disassembly"]:
+            if insn["mnemonic"]=="bl":
+                m=re.match(r"0x([0-9a-fA-F]+)",insn["operands"])
+                if m: second_targets.add(int(m.group(1),16))
+    second_internal=[]
+    for target in sorted(second_targets):
+        idx=bisect.bisect_right(dash_function_starts,target)-1
+        if idx<0: continue
+        fs,fz,fp=dash_funcs[idx]
+        if not (fs<=target<fs+fz): continue
+        off=fs-dash_meta["image_base"]
+        ins=list(md.disasm(dash_image[off:off+fz],fs))
+        second_internal.append({"target":f"0x{target:08X}","containing_function":f"0x{fs:08X}",
+          "function_size":fz,"target_offset":target-fs,
+          "disassembly":[{"address":f"0x{i.address:08X}","bytes":i.bytes.hex().upper(),"mnemonic":i.mnemonic,"operands":i.op_str} for i in ins]})
     (a.output/"mp-core-dashboard-internal-callees.json").write_text(
       json.dumps(dashboard_internal,indent=2)+"\n",encoding="utf-8")
+    (a.output/"mp-core-dashboard-second-level-callees.json").write_text(
+      json.dumps(second_internal,indent=2)+"\n",encoding="utf-8")
     (a.output/"mp-core-dashboard-import-trace.json").write_text(
       json.dumps(dashboard_traces,indent=2)+"\n",encoding="utf-8")
     candidate_functions=[]
