@@ -146,6 +146,740 @@ Static scan of vtable address construction, direct callers and indirect call sit
 ### 0x81777C78
 - caller 0x81778210 at 0x817782E4 (function size 224)
 
+## Direct caller disassembly
+
+### 0x81697948 (size 272)
+~~~asm
+0x81697948 mflr     r12
+0x8169794C bl       0x8172d3cc
+0x81697950 stwu     r1, -0xa90(r1)
+0x81697954 lis      r11, -0x8000
+0x81697958 mr       r31, r3
+0x8169795C lwz      r3, 4(r3)
+0x81697960 ori      r11, r11, 0xa
+0x81697964 cmpw     cr6, r3, r11
+0x81697968 bne      cr6, 0x81697a50
+0x8169796C lwz      r11, 0x1c(r31)
+0x81697970 addi     r30, r31, 0x1c
+0x81697974 cmplwi   cr6, r11, 0x3e5
+0x81697978 beq      cr6, 0x81697a4c
+0x8169797C li       r5, 1
+0x81697980 li       r4, 0
+0x81697984 mr       r3, r30
+0x81697988 bl       0x817223b8
+0x8169798C cmplwi   r3, 0
+0x81697990 bne      0x81697a10
+0x81697994 lis      r11, -0x7ea1
+0x81697998 ld       r10, 0x10(r31)
+0x8169799C li       r6, 0x101
+0x816979A0 addi     r4, r11, 0x4cfc
+0x816979A4 addi     r5, r1, 0x50
+0x816979A8 addi     r3, r1, 0x160
+0x816979AC slwi     r30, r10, 0
+0x816979B0 bl       0x81777af8
+0x816979B4 stw      r31, 0x588(r1)
+0x816979B8 li       r8, 0
+0x816979BC lwz      r4, 8(r31)
+0x816979C0 li       r7, 0
+0x816979C4 li       r6, 1
+0x816979C8 mr       r5, r30
+0x816979CC addi     r3, r1, 0x160
+0x816979D0 bl       0x81777a48
+0x816979D4 cmpwi    r3, 0
+0x816979D8 blt      0x816979fc
+0x816979DC lis      r11, -0x7e97
+0x816979E0 lwz      r4, 0x1500(r31)
+0x816979E4 li       r5, 0x30
+0x816979E8 addi     r6, r11, 0x6c58
+0x816979EC addi     r3, r31, 0x240
+0x816979F0 bl       0x8172ee88
+0x816979F4 li       r30, 0
+0x816979F8 b        0x81697a04
+0x816979FC lis      r30, -0x7f84
+0x81697A00 ori      r30, r30, 4
+0x81697A04 addi     r3, r1, 0x160
+0x81697A08 bl       0x81777b50
+0x81697A0C b        0x81697a1c
+0x81697A10 mr       r3, r30
+0x81697A14 bl       0x81722390
+0x81697A18 mr       r30, r3
+0x81697A1C bl       0x81a722d4
+0x81697A20 addi     r29, r31, 0x1504
+0x81697A24 mr       r3, r29
+0x81697A28 bl       0x81a72384
+0x81697A2C stw      r30, 4(r31)
+0x81697A30 mr       r3, r29
+0x81697A34 bl       0x81a72394
+0x81697A38 bl       0x81a722c4
+0x81697A3C cmpwi    cr6, r30, 0
+0x81697A40 blt      cr6, 0x81697a4c
+0x81697A44 mr       r3, r31
+0x81697A48 bl       0x81696d28
+0x81697A4C lwz      r3, 4(r31)
+0x81697A50 addi     r1, r1, 0xa90
+0x81697A54 b        0x8172d41c
+~~~
+
+### 0x8173DE30 (size 100)
+~~~asm
+0x8173DE30 mflr     r12
+0x8173DE34 bl       0x8172d3cc
+0x8173DE38 stwu     r1, -0x70(r1)
+0x8173DE3C mr       r31, r3
+0x8173DE40 lis      r11, -0x7ea0
+0x8173DE44 lis      r10, -0x7ea0
+0x8173DE48 lis      r9, -0x7ea0
+0x8173DE4C addi     r11, r11, -4
+0x8173DE50 addi     r10, r10, -0xc
+0x8173DE54 addi     r9, r9, -0x28
+0x8173DE58 stw      r11, 0(r3)
+0x8173DE5C stw      r10, 0x64f0(r3)
+0x8173DE60 addi     r3, r3, 0x6e38
+0x8173DE64 stw      r9, 0x6534(r31)
+0x8173DE68 addi     r30, r31, 0x64f0
+0x8173DE6C addi     r29, r31, 0x6534
+0x8173DE70 bl       0x81909780
+0x8173DE74 mr       r3, r29
+0x8173DE78 bl       0x81777b50
+0x8173DE7C mr       r3, r30
+0x8173DE80 bl       0x81778718
+0x8173DE84 mr       r3, r31
+0x8173DE88 bl       0x81860510
+0x8173DE8C addi     r1, r1, 0x70
+0x8173DE90 b        0x8172d41c
+~~~
+
+### 0x8173E248 (size 196)
+~~~asm
+0x8173E248 mflr     r12
+0x8173E24C bl       0x8172d3c8
+0x8173E250 stwu     r1, -0x80(r1)
+0x8173E254 li       r11, 4
+0x8173E258 mr       r31, r3
+0x8173E25C stw      r11, 0x50(r1)
+0x8173E260 mr       r30, r4
+0x8173E264 mr       r3, r5
+0x8173E268 addi     r7, r1, 0x50
+0x8173E26C addi     r6, r31, 0x6e70
+0x8173E270 lis      r5, 0x2000
+0x8173E274 li       r4, 0x1f
+0x8173E278 mr       r29, r8
+0x8173E27C mr       r28, r9
+0x8173E280 bl       0x8176c368
+0x8173E284 li       r8, 0
+0x8173E288 li       r7, 0
+0x8173E28C li       r6, 1
+0x8173E290 mr       r5, r28
+0x8173E294 mr       r4, r29
+0x8173E298 addi     r3, r31, 0x6534
+0x8173E29C bl       0x81777a48
+0x8173E2A0 cmpwi    r3, 0
+0x8173E2A4 bne      0x8173e2f8
+0x8173E2A8 lwz      r9, 0x6e54(r31)
+0x8173E2AC addi     r10, r31, 0x6e78
+0x8173E2B0 li       r11, 0
+0x8173E2B4 cmplwi   cr6, r9, 0
+0x8173E2B8 beq      cr6, 0x8173e2dc
+0x8173E2BC addi     r10, r10, 0xc
+0x8173E2C0 lwz      r8, 0(r10)
+0x8173E2C4 cmplwi   cr6, r8, 0
+0x8173E2C8 beq      cr6, 0x8173e300
+0x8173E2CC addi     r11, r11, 1
+0x8173E2D0 addi     r10, r10, 0x14
+0x8173E2D4 cmplw    cr6, r11, r9
+0x8173E2D8 blt      cr6, 0x8173e2c0
+0x8173E2DC lis      r11, -0x7ea0
+0x8173E2E0 li       r7, 1
+0x8173E2E4 addi     r5, r11, -0x88
+0x8173E2E8 li       r6, 0x26
+0x8173E2EC mr       r4, r30
+0x8173E2F0 mr       r3, r31
+0x8173E2F4 bl       0x8173f740
+0x8173E2F8 addi     r1, r1, 0x80
+0x8173E2FC b        0x8172d418
+0x8173E300 lis      r3, -0x7ff9
+0x8173E304 ori      r3, r3, 0x45d
+0x8173E308 b        0x8173e2f8
+~~~
+
+### 0x8173E480 (size 276)
+~~~asm
+0x8173E480 mflr     r12
+0x8173E484 bl       0x8172d3b8
+0x8173E488 stwu     r1, -0xa0(r1)
+0x8173E48C mr       r31, r3
+0x8173E490 mr       r29, r4
+0x8173E494 mr       r28, r5
+0x8173E498 mr       r30, r6
+0x8173E49C mr       r27, r7
+0x8173E4A0 mr       r26, r8
+0x8173E4A4 mr       r25, r9
+0x8173E4A8 mr       r24, r10
+0x8173E4AC bl       0x8173f378
+0x8173E4B0 addi     r3, r31, 0x64f0
+0x8173E4B4 li       r7, 0
+0x8173E4B8 li       r6, 0
+0x8173E4BC li       r5, 0
+0x8173E4C0 mr       r4, r29
+0x8173E4C4 bl       0x81778658
+0x8173E4C8 lis      r11, -0x7ea0
+0x8173E4CC addi     r3, r31, 0x6534
+0x8173E4D0 li       r6, 0
+0x8173E4D4 addi     r4, r11, -0x118
+0x8173E4D8 li       r5, 0
+0x8173E4DC bl       0x81777af8
+0x8173E4E0 addi     r3, r31, 0x6e38
+0x8173E4E4 li       r4, 4
+0x8173E4E8 bl       0x8173ee60
+0x8173E4EC lis      r11, -0x7ea0
+0x8173E4F0 lis      r8, -0x7ea0
+0x8173E4F4 lwz      r9, 0xf4(r1)
+0x8173E4F8 addi     r11, r11, -4
+0x8173E4FC addi     r8, r8, -0x28
+0x8173E500 lis      r7, -0x8000
+0x8173E504 stw      r11, 0(r31)
+0x8173E508 stw      r8, 0x6534(r31)
+0x8173E50C lis      r10, -0x7ea0
+0x8173E510 ori      r11, r7, 0x4005
+0x8173E514 addi     r8, r30, 0x586
+0x8173E518 stw      r11, 0x6e3c(r31)
+0x8173E51C addi     r10, r10, -0xc
+0x8173E520 mulli    r11, r8, 0x14
+0x8173E524 stw      r10, 0x64f0(r31)
+0x8173E528 lwz      r6, 0(r28)
+0x8173E52C stw      r6, 0x6e40(r31)
+0x8173E530 add      r7, r11, r31
+0x8173E534 addi     r11, r31, 0x6e40
+0x8173E538 lwz      r11, 4(r28)
+0x8173E53C stw      r11, 0x6e44(r31)
+0x8173E540 li       r10, 0
+0x8173E544 lwz      r11, 8(r28)
+0x8173E548 li       r8, -1
+0x8173E54C stw      r11, 0x6e48(r31)
+0x8173E550 mr       r3, r31
+0x8173E554 lwz      r11, 0xc(r28)
+0x8173E558 stw      r11, 0x6e4c(r31)
+0x8173E55C stw      r9, 0x6e50(r31)
+0x8173E560 stw      r30, 0x6e54(r31)
+0x8173E564 stw      r27, 0x6e58(r31)
+0x8173E568 stw      r26, 0x6e5c(r31)
+0x8173E56C stw      r25, 0x6e60(r31)
+0x8173E570 stw      r24, 0x6e64(r31)
+0x8173E574 stw      r10, 0x6e68(r31)
+0x8173E578 stw      r10, 0x6e6c(r31)
+0x8173E57C stw      r8, 0x6e70(r31)
+0x8173E580 stw      r31, 0x695c(r31)
+0x8173E584 stw      r7, 0x6964(r31)
+0x8173E588 stw      r27, 0x6968(r31)
+0x8173E58C addi     r1, r1, 0xa0
+0x8173E590 b        0x8172d408
+~~~
+
+### 0x81777B60 (size 196)
+~~~asm
+0x81777B60 mflr     r12
+0x81777B64 bl       0x8172d3bc
+0x81777B68 stwu     r1, -0x90(r1)
+0x81777B6C mr       r31, r3
+0x81777B70 mr       r30, r4
+0x81777B74 mr       r29, r5
+0x81777B78 mr       r28, r6
+0x81777B7C mr       r27, r7
+0x81777B80 mr       r26, r8
+0x81777B84 mr       r25, r9
+0x81777B88 bl       0x81777ab0
+0x81777B8C addi     r9, r31, 0x928
+0x81777B90 stw      r30, 0x930(r31)
+0x81777B94 lis      r6, -0x7ea0
+0x81777B98 stw      r29, 0x934(r31)
+0x81777B9C stw      r9, 0x94c(r31)
+0x81777BA0 li       r11, 0
+0x81777BA4 addi     r9, r6, 0xb38
+0x81777BA8 stw      r28, 0x938(r31)
+0x81777BAC li       r10, -1
+0x81777BB0 stw      r30, 0x90c(r31)
+0x81777BB4 addi     r8, r31, 0x94c
+0x81777BB8 stw      r11, 0x928(r31)
+0x81777BBC addi     r7, r31, 0x904
+0x81777BC0 stw      r11, 0x92c(r31)
+0x81777BC4 li       r6, 1
+0x81777BC8 stw      r9, 0(r31)
+0x81777BCC stw      r11, 0x93c(r31)
+0x81777BD0 mr       r3, r31
+0x81777BD4 stw      r11, 0x940(r31)
+0x81777BD8 stw      r10, 0x944(r31)
+0x81777BDC stw      r11, 0x948(r31)
+0x81777BE0 stw      r11, 0x904(r31)
+0x81777BE4 stw      r11, 0x908(r31)
+0x81777BE8 stw      r29, 0x910(r31)
+0x81777BEC stw      r28, 0x914(r31)
+0x81777BF0 stw      r6, 0x918(r31)
+0x81777BF4 stw      r8, 0x91c(r31)
+0x81777BF8 stw      r10, 0x920(r31)
+0x81777BFC stw      r11, 0x924(r31)
+0x81777C00 stw      r11, 0x428(r31)
+0x81777C04 stw      r7, 0x42c(r31)
+0x81777C08 stw      r27, 0x430(r31)
+0x81777C0C stw      r26, 0x434(r31)
+0x81777C10 stw      r25, 0x900(r31)
+0x81777C14 stw      r11, 0x438(r31)
+0x81777C18 stw      r11, 0x8fc(r31)
+0x81777C1C addi     r1, r1, 0x90
+0x81777C20 b        0x8172d40c
+~~~
+
+### 0x817781C0 (size 76)
+~~~asm
+0x817781C0 mflr     r12
+0x817781C4 stw      r12, -8(r1)
+0x817781C8 std      r30, -0x18(r1)
+0x817781CC std      r31, -0x10(r1)
+0x817781D0 stwu     r1, -0x70(r1)
+0x817781D4 mr       r31, r3
+0x817781D8 mr       r30, r4
+0x817781DC bl       0x81777c28
+0x817781E0 clrlwi.  r11, r30, 0x1f
+0x817781E4 beq      0x817781f0
+0x817781E8 mr       r3, r31
+0x817781EC bl       0x816e6b10
+0x817781F0 mr       r3, r31
+0x817781F4 addi     r1, r1, 0x70
+0x817781F8 lwz      r12, -8(r1)
+0x817781FC mtlr     r12
+0x81778200 ld       r30, -0x18(r1)
+0x81778204 ld       r31, -0x10(r1)
+0x81778208 blr      
+~~~
+
+### 0x81778210 (size 224)
+~~~asm
+0x81778210 mflr     r12
+0x81778214 bl       0x8172d3b4
+0x81778218 stwu     r1, -0xa0(r1)
+0x8177821C lwz      r11, 0x8fc(r3)
+0x81778220 mr       r31, r3
+0x81778224 mr       r27, r4
+0x81778228 mr       r25, r5
+0x8177822C mr       r24, r6
+0x81778230 mr       r23, r7
+0x81778234 cmplwi   cr6, r11, 0
+0x81778238 bne      cr6, 0x817782d0
+0x8177823C add      r28, r4, r5
+0x81778240 li       r26, 0
+0x81778244 cmplw    cr6, r28, r4
+0x81778248 mr       r30, r26
+0x8177824C ble      cr6, 0x81778270
+0x81778250 lbz      r10, -1(r28)
+0x81778254 addi     r11, r28, -1
+0x81778258 cmplwi   cr6, r10, 0x3a
+0x8177825C beq      cr6, 0x81778270
+0x81778260 mr       r28, r11
+0x81778264 addi     r30, r30, 1
+0x81778268 cmplw    cr6, r11, r27
+0x8177826C bgt      cr6, 0x81778250
+0x81778270 lwz      r3, 0x904(r31)
+0x81778274 cmplwi   cr6, r3, 0
+0x81778278 beq      cr6, 0x81778284
+0x8177827C bl       0x816e6b10
+0x81778280 stw      r26, 0x904(r31)
+0x81778284 stw      r30, 0x908(r31)
+0x81778288 addi     r29, r30, 1
+0x8177828C mr       r3, r29
+0x81778290 bl       0x816e6b18
+0x81778294 stw      r3, 0x904(r31)
+0x81778298 cmplwi   r3, 0
+0x8177829C bne      0x817782ac
+0x817782A0 lis      r3, -0x7ff9
+0x817782A4 ori      r3, r3, 0xe
+0x817782A8 b        0x817782e8
+0x817782AC mr       r5, r29
+0x817782B0 li       r4, 0
+0x817782B4 bl       0x8172d4f0
+0x817782B8 mr       r5, r30
+0x817782BC mr       r4, r28
+0x817782C0 lwz      r3, 0x904(r31)
+0x817782C4 bl       0x8172d590
+0x817782C8 lwz      r11, 0x904(r31)
+0x817782CC stbx     r26, r11, r30
+0x817782D0 mr       r7, r23
+0x817782D4 mr       r6, r24
+0x817782D8 mr       r5, r25
+0x817782DC mr       r4, r27
+0x817782E0 mr       r3, r31
+0x817782E4 bl       0x81777c78
+0x817782E8 addi     r1, r1, 0xa0
+0x817782EC b        0x8172d404
+~~~
+
+### 0x817782F0 (size 136)
+~~~asm
+0x817782F0 mflr     r12
+0x817782F4 bl       0x8172d3c4
+0x817782F8 stwu     r1, -0x80(r1)
+0x817782FC mr       r30, r4
+0x81778300 mr       r4, r5
+0x81778304 mr       r5, r6
+0x81778308 mr       r6, r7
+0x8177830C mr       r31, r3
+0x81778310 mr       r29, r8
+0x81778314 mr       r28, r9
+0x81778318 mr       r27, r10
+0x8177831C bl       0x81777af8
+0x81778320 addi     r3, r31, 0x904
+0x81778324 lwz      r7, 0xd4(r1)
+0x81778328 mr       r6, r28
+0x8177832C mr       r5, r29
+0x81778330 mr       r4, r30
+0x81778334 bl       0x81778658
+0x81778338 lis      r10, -0x7ea0
+0x8177833C lis      r9, -0x7ea0
+0x81778340 stw      r27, 0x94c(r31)
+0x81778344 li       r11, 0
+0x81778348 addi     r10, r10, 0xb5c
+0x8177834C addi     r9, r9, 0xb54
+0x81778350 stw      r11, 0x950(r31)
+0x81778354 li       r8, 1
+0x81778358 stw      r10, 0(r31)
+0x8177835C stw      r9, 0x904(r31)
+0x81778360 mr       r3, r31
+0x81778364 stw      r8, 0x948(r31)
+0x81778368 stw      r11, 0x954(r31)
+0x8177836C stw      r11, 0x958(r31)
+0x81778370 addi     r1, r1, 0x80
+0x81778374 b        0x8172d414
+~~~
+
+### 0x81778378 (size 80)
+~~~asm
+0x81778378 mflr     r12
+0x8177837C stw      r12, -8(r1)
+0x81778380 std      r31, -0x10(r1)
+0x81778384 stwu     r1, -0x60(r1)
+0x81778388 mr       r31, r3
+0x8177838C lis      r11, -0x7ea0
+0x81778390 lis      r10, -0x7ea0
+0x81778394 addi     r11, r11, 0xb5c
+0x81778398 addi     r10, r10, 0xb54
+0x8177839C stw      r11, 0(r3)
+0x817783A0 addi     r3, r3, 0x904
+0x817783A4 stw      r10, 0x904(r31)
+0x817783A8 bl       0x81778718
+0x817783AC mr       r3, r31
+0x817783B0 bl       0x81777b50
+0x817783B4 addi     r1, r1, 0x60
+0x817783B8 lwz      r12, -8(r1)
+0x817783BC mtlr     r12
+0x817783C0 ld       r31, -0x10(r1)
+0x817783C4 blr      
+~~~
+
+### 0x81778408 (size 60)
+~~~asm
+0x81778408 mflr     r12
+0x8177840C bl       0x8172d3cc
+0x81778410 stwu     r1, -0x90(r1)
+0x81778414 lhz      r11, 0xfe(r1)
+0x81778418 addi     r3, r3, 0x904
+0x8177841C lwz      r31, 0xf4(r1)
+0x81778420 lwz      r30, 0xec(r1)
+0x81778424 lwz      r29, 0xe4(r1)
+0x81778428 sth      r11, 0x6e(r1)
+0x8177842C stw      r31, 0x64(r1)
+0x81778430 stw      r30, 0x5c(r1)
+0x81778434 stw      r29, 0x54(r1)
+0x81778438 bl       0x81778768
+0x8177843C addi     r1, r1, 0x90
+0x81778440 b        0x8172d41c
+~~~
+
+### 0x81778570 (size 232)
+~~~asm
+0x81778570 mflr     r12
+0x81778574 bl       0x8172d3bc
+0x81778578 stwu     r1, -0xa0(r1)
+0x8177857C mr       r31, r3
+0x81778580 mr       r30, r4
+0x81778584 mr       r27, r5
+0x81778588 mr       r25, r6
+0x8177858C bl       0x8171ca98
+0x81778590 li       r9, 0
+0x81778594 lwz      r10, 0x4c(r31)
+0x81778598 lwz      r29, 0x10(r31)
+0x8177859C addi     r11, r31, -0x904
+0x817785A0 stw      r9, 0x50(r1)
+0x817785A4 add      r28, r30, r10
+0x817785A8 mr       r26, r3
+0x817785AC li       r8, 0
+0x817785B0 addi     r7, r1, 0x50
+0x817785B4 mr       r6, r25
+0x817785B8 mr       r4, r29
+0x817785BC mr       r3, r11
+0x817785C0 mr       r5, r28
+0x817785C4 bl       0x81777a48
+0x817785C8 lis      r11, -0x7ff9
+0x817785CC mr       r30, r3
+0x817785D0 ori      r11, r11, 0xb
+0x817785D4 cmpw     cr6, r3, r11
+0x817785D8 beq      cr6, 0x81778638
+0x817785DC lwz      r11, 0x50(r1)
+0x817785E0 lwz      r10, 0x14(r31)
+0x817785E4 cmplwi   cr6, r11, 0
+0x817785E8 bne      cr6, 0x81778600
+0x817785EC cmplw    cr6, r28, r10
+0x817785F0 blt      cr6, 0x81778600
+0x817785F4 lis      r30, -0x7ff9
+0x817785F8 ori      r30, r30, 0xd
+0x817785FC b        0x81778638
+0x81778600 subf.    r5, r11, r28
+0x81778604 stw      r5, 0x4c(r31)
+0x81778608 beq      0x8177861c
+0x8177860C add      r4, r29, r11
+0x81778610 mr       r3, r29
+0x81778614 bl       0x8172df80
+0x81778618 lwz      r11, 0x50(r1)
+0x8177861C lwz      r10, 0x4c(r31)
+0x81778620 li       r30, 0
+0x81778624 add      r10, r29, r10
+0x81778628 stw      r10, 0(r27)
+0x8177862C lwz      r10, 0x50(r31)
+0x81778630 add      r11, r10, r11
+0x81778634 stw      r11, 0x50(r31)
+0x81778638 bl       0x8171ca98
+0x8177863C lwz      r11, 0x54(r31)
+0x81778640 subf     r11, r26, r11
+0x81778644 add      r11, r3, r11
+0x81778648 mr       r3, r30
+0x8177864C stw      r11, 0x54(r31)
+0x81778650 addi     r1, r1, 0xa0
+0x81778654 b        0x8172d40c
+~~~
+
+### 0x81778DB8 (size 148)
+~~~asm
+0x81778DB8 mflr     r12
+0x81778DBC bl       0x8172d3b8
+0x81778DC0 stwu     r1, -0xd0(r1)
+0x81778DC4 lis      r11, -0x7ea1
+0x81778DC8 mr       r31, r3
+0x81778DCC mr       r30, r4
+0x81778DD0 mr       r28, r6
+0x81778DD4 lbz      r6, 5(r5)
+0x81778DD8 mr       r27, r7
+0x81778DDC lbz      r7, 6(r5)
+0x81778DE0 mr       r26, r8
+0x81778DE4 lbz      r8, 7(r5)
+0x81778DE8 addi     r3, r1, 0x70
+0x81778DEC addi     r4, r11, 0x5308
+0x81778DF0 mr       r29, r5
+0x81778DF4 lbz      r5, 4(r5)
+0x81778DF8 mr       r25, r9
+0x81778DFC mr       r24, r10
+0x81778E00 bl       0x81a723e4
+0x81778E04 lwz      r4, 0x124(r1)
+0x81778E08 li       r8, 0
+0x81778E0C lwz      r11, 0x12c(r1)
+0x81778E10 mr       r10, r25
+0x81778E14 sth      r8, 0x6e(r1)
+0x81778E18 mr       r9, r26
+0x81778E1C mr       r8, r27
+0x81778E20 lhz      r6, 2(r29)
+0x81778E24 mr       r7, r28
+0x81778E28 stw      r24, 0x54(r1)
+0x81778E2C stw      r4, 0x5c(r1)
+0x81778E30 addi     r5, r1, 0x70
+0x81778E34 mr       r4, r30
+0x81778E38 stw      r11, 0x64(r1)
+0x81778E3C mr       r3, r31
+0x81778E40 bl       0x81778768
+0x81778E44 addi     r1, r1, 0xd0
+0x81778E48 b        0x8172d408
+~~~
+
+### 0x817F20D0 (size 196)
+~~~asm
+0x817F20D0 mflr     r12
+0x817F20D4 bl       0x8172d3cc
+0x817F20D8 stwu     r1, -0x70(r1)
+0x817F20DC lwz      r11, 8(r3)
+0x817F20E0 addi     r30, r3, 8
+0x817F20E4 mr       r31, r3
+0x817F20E8 mr       r3, r30
+0x817F20EC lwz      r11, 0xc(r11)
+0x817F20F0 mtctr    r11
+0x817F20F4 bctrl    
+0x817F20F8 cmpwi    r3, 0
+0x817F20FC bne      0x817f218c
+0x817F2100 lwz      r11, 4(r31)
+0x817F2104 cmplwi   cr6, r11, 2
+0x817F2108 bge      cr6, 0x817f218c
+0x817F210C lwz      r11, 0x880(r31)
+0x817F2110 mr       r3, r30
+0x817F2114 lwz      r29, 0(r11)
+0x817F2118 bl       0x817f37c8
+0x817F211C lwz      r11, 0x10(r29)
+0x817F2120 lwz      r5, 0x2c(r3)
+0x817F2124 lwz      r4, 0x884(r31)
+0x817F2128 lwz      r3, 0x880(r31)
+0x817F212C mtctr    r11
+0x817F2130 bctrl    
+0x817F2134 lwz      r11, 0x880(r31)
+0x817F2138 mr       r3, r30
+0x817F213C lwz      r29, 0(r11)
+0x817F2140 bl       0x817f37c8
+0x817F2144 lwz      r11, 0xc(r29)
+0x817F2148 lwz      r5, 0x1c(r3)
+0x817F214C lwz      r4, 0x884(r31)
+0x817F2150 lwz      r3, 0x880(r31)
+0x817F2154 mtctr    r11
+0x817F2158 bctrl    
+0x817F215C mr       r3, r30
+0x817F2160 bl       0x817f37c8
+0x817F2164 lwz      r29, 8(r3)
+0x817F2168 mr       r3, r30
+0x817F216C bl       0x817f37c8
+0x817F2170 lwz      r4, 0xc(r3)
+0x817F2174 addi     r3, r31, 0x18
+0x817F2178 mr       r5, r29
+0x817F217C li       r6, 1
+0x817F2180 li       r7, 0
+0x817F2184 li       r8, 0
+0x817F2188 bl       0x81777a48
+0x817F218C addi     r1, r1, 0x70
+0x817F2190 b        0x8172d41c
+~~~
+
+### 0x818C9138 (size 128)
+~~~asm
+0x818C9138 mflr     r12
+0x818C913C bl       0x8172d3cc
+0x818C9140 ld       r12, -0x1000(r1)
+0x818C9144 stwu     r1, -0x11c0(r1)
+0x818C9148 mr       r30, r4
+0x818C914C lis      r11, -0x7e73
+0x818C9150 lis      r10, -0x7e73
+0x818C9154 lis      r4, -0x7e73
+0x818C9158 mr       r31, r3
+0x818C915C mr       r29, r5
+0x818C9160 li       r9, 0
+0x818C9164 li       r8, 0x800
+0x818C9168 addi     r7, r1, 0x9a0
+0x818C916C addi     r6, r11, -0x7490
+0x818C9170 addi     r5, r10, -0x74a8
+0x818C9174 addi     r4, r4, -0x6ed0
+0x818C9178 addi     r3, r1, 0x50
+0x818C917C bl       0x81777b60
+0x818C9180 stw      r31, 0x478(r1)
+0x818C9184 li       r8, 0
+0x818C9188 li       r7, 0
+0x818C918C li       r6, 1
+0x818C9190 mr       r5, r29
+0x818C9194 mr       r4, r30
+0x818C9198 addi     r3, r1, 0x50
+0x818C919C bl       0x81777a48
+0x818C91A0 mr       r31, r3
+0x818C91A4 addi     r3, r1, 0x50
+0x818C91A8 bl       0x81777c28
+0x818C91AC mr       r3, r31
+0x818C91B0 addi     r1, r1, 0x11c0
+0x818C91B4 b        0x8172d41c
+~~~
+
+### 0x818FDCA8 (size 132)
+~~~asm
+0x818FDCA8 mflr     r12
+0x818FDCAC stw      r12, -8(r1)
+0x818FDCB0 std      r31, -0x10(r1)
+0x818FDCB4 stwu     r1, -0x60(r1)
+0x818FDCB8 lis      r11, -0x7e70
+0x818FDCBC lis      r10, -0x7e70
+0x818FDCC0 lis      r4, -0x7e70
+0x818FDCC4 addi     r7, r3, 0x958
+0x818FDCC8 li       r9, 1
+0x818FDCCC li       r8, 0x800
+0x818FDCD0 addi     r6, r11, -0x24f0
+0x818FDCD4 addi     r5, r10, -0x24c0
+0x818FDCD8 addi     r4, r4, -0x2468
+0x818FDCDC mr       r31, r3
+0x818FDCE0 bl       0x81777b60
+0x818FDCE4 lis      r11, -0x7e9d
+0x818FDCE8 lis      r10, -0x7e9d
+0x818FDCEC addi     r11, r11, 0x3b50
+0x818FDCF0 lis      r9, -0x7e9d
+0x818FDCF4 stw      r11, 0x950(r31)
+0x818FDCF8 addi     r10, r10, -0x3d0c
+0x818FDCFC addi     r9, r9, -0x3d14
+0x818FDD00 stw      r31, 0x428(r31)
+0x818FDD04 li       r11, 0
+0x818FDD08 stw      r10, 0(r31)
+0x818FDD0C stw      r9, 0x950(r31)
+0x818FDD10 mr       r3, r31
+0x818FDD14 stw      r11, 0x954(r31)
+0x818FDD18 addi     r1, r1, 0x60
+0x818FDD1C lwz      r12, -8(r1)
+0x818FDD20 mtlr     r12
+0x818FDD24 ld       r31, -0x10(r1)
+0x818FDD28 blr      
+~~~
+
+### 0x818FDD30 (size 100)
+~~~asm
+0x818FDD30 mflr     r12
+0x818FDD34 stw      r12, -8(r1)
+0x818FDD38 std      r30, -0x18(r1)
+0x818FDD3C std      r31, -0x10(r1)
+0x818FDD40 stwu     r1, -0x70(r1)
+0x818FDD44 lis      r11, -0x7e9d
+0x818FDD48 lis      r10, -0x7e9d
+0x818FDD4C addi     r11, r11, -0x3d0c
+0x818FDD50 addi     r10, r10, -0x3d14
+0x818FDD54 stw      r11, 0(r3)
+0x818FDD58 mr       r31, r3
+0x818FDD5C stw      r10, 0x950(r3)
+0x818FDD60 mr       r30, r4
+0x818FDD64 bl       0x81777c28
+0x818FDD68 clrlwi.  r11, r30, 0x1f
+0x818FDD6C beq      0x818fdd78
+0x818FDD70 mr       r3, r31
+0x818FDD74 bl       0x816e6b10
+0x818FDD78 mr       r3, r31
+0x818FDD7C addi     r1, r1, 0x70
+0x818FDD80 lwz      r12, -8(r1)
+0x818FDD84 mtlr     r12
+0x818FDD88 ld       r30, -0x18(r1)
+0x818FDD8C ld       r31, -0x10(r1)
+0x818FDD90 blr      
+~~~
+
+### 0x818FDD98 (size 100)
+~~~asm
+0x818FDD98 mflr     r12
+0x818FDD9C stw      r12, -8(r1)
+0x818FDDA0 std      r30, -0x18(r1)
+0x818FDDA4 std      r31, -0x10(r1)
+0x818FDDA8 stwu     r1, -0x70(r1)
+0x818FDDAC li       r8, 0
+0x818FDDB0 addi     r3, r3, -0x950
+0x818FDDB4 mr       r31, r5
+0x818FDDB8 mr       r30, r7
+0x818FDDBC bl       0x81777a48
+0x818FDDC0 lwz      r11, 0(r30)
+0x818FDDC4 cmplw    cr6, r11, r31
+0x818FDDC8 beq      cr6, 0x818fdde4
+0x818FDDCC lis      r11, -0x7ff9
+0x818FDDD0 ori      r11, r11, 0x103
+0x818FDDD4 subf     r11, r3, r11
+0x818FDDD8 subfic   r11, r11, 0
+0x818FDDDC subfe    r11, r11, r11
+0x818FDDE0 and      r3, r11, r3
+0x818FDDE4 addi     r1, r1, 0x70
+0x818FDDE8 lwz      r12, -8(r1)
+0x818FDDEC mtlr     r12
+0x818FDDF0 ld       r30, -0x18(r1)
+0x818FDDF4 ld       r31, -0x10(r1)
+0x818FDDF8 blr      
+~~~
+
+
 ## Indirect calls
 
 ### 0x81673260 at 0x81673278 — callback/indirect
