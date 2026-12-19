@@ -255,7 +255,7 @@ def main():
                 "value": f"0x{value:08X}" if value is not None else None,
                 "function": containing(value) if value is not None else None,
                 "xam_export_ordinal_match": match,
-                "disassembly": window(value, 160) if value is not None and base <= value < base + len(image) else []
+                "disassembly": window(value, (containing(value)["size"] if containing(value) else 192)) if value is not None and base <= value < base + len(image) else []
             })
         xml_vtables[f"0x{vtable_base:08X}"] = {"label": vtable_label, "entries": entries}
     xml_vtable_entries = xml_vtables["0x81600B1C"]["entries"]
