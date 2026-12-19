@@ -11,6 +11,8 @@ QUERIES = [
     "Xbox 360 dashboard 17559",
     "Xbox 360 system update 17559",
     "Xbox 360 filesystem dump",
+    "Xbox 360 17559 XAM XEX disassembly",
+    "Xbox 360 17559 retail dashboard reverse engineering",
 ]
 UA = "360str2hax-reference-discovery/1.0 (research metadata only)"
 
@@ -70,6 +72,38 @@ def main():
             results.append({"query": query, "site": "GitHub", "error": clean(exc, 250)})
         time.sleep(1)
 
+    # Expand selected Internet Archive entries into file inventories. This requests
+    # metadata JSON only; no XEX, NAND, ZIP, or other payload is downloaded.
+    archive_candidates = [
+        r for r in results
+        if r.get("identifier") and any(term in (r.get("title", "") + " " + r.get("description", "")).lower()
+            for term in ("17559", "retail files pack", "system update", "nand dump", "flash dump"))
+    ][:12]
+    inventories = []
+    for item in archive_candidates:
+        ident = item["identifier"]
+        try:
+            meta = get_json("https://archive.org/metadata/" + ident)
+            files = []
+            for f in meta.get("files", []):
+                name = clean(f.get("name"), 300)
+                if not name:
+                    continue
+                low = name.lower()
+                relevant = (low.endswith((".xex", ".xexp", ".xttp", ".bin", ".elf", ".map", ".ini", ".zip", ".7z", ".rar"))
+                            or any(t in low for t in ("17559", "kernel", "xam", "dash", "flash", "nand", "systemupdate")))
+                if relevant:
+                    files.append({"name": name, "size": clean(f.get("size"), 40),
+                                  "format": clean(f.get("format"), 80),
+                                  "sha1": clean(f.get("sha1"), 80),
+                                  "md5": clean(f.get("md5"), 80)})
+            inventories.append({"identifier": ident, "url": item["url"], "metadata_ok": True,
+                                "file_count": len(meta.get("files", [])), "relevant_files": files[:250]})
+        except Exception as exc:
+            inventories.append({"identifier": ident, "url": item["url"], "metadata_ok": False,
+                                "error": clean(exc, 250), "relevant_files": []})
+        time.sleep(0.2)
+
     sources = sorted({r.get("site") for r in results if r.get("title")})
     domains = sorted({r.get("domain") for r in results if r.get("title")})
     lines = [
@@ -84,6 +118,7 @@ def main():
         f"- Domains found: {', '.join(domains) if domains else 'None'}",
         "- Search scope: public metadata for NAND/flash dumps, dashboard 17559, system updates, and filesystem dumps.",
         "- Safety: this workflow does not download, unpack, execute, or redistribute dump payloads.",
+        "- File inventory: selected Internet Archive entries are expanded using metadata JSON only; payload files are never downloaded.",
         "- Important: console-specific NAND images may contain unique keys and account/device secrets. Do not upload a personal NAND or KeyVault to this repository or a public workflow.",
         "",
         "## Results",
@@ -101,9 +136,22 @@ def main():
         if r.get("stars") is not None: lines.append(f"- GitHub stars: {r['stars']}")
         lines.append("- Payload downloaded: no")
         lines.append("")
+    lines += ["## Archive file inventories", ""]
+    for inv in inventories:
+        lines += [f"### {inv['identifier']}", f"- URL: {inv['url']}",
+                  f"- Metadata retrieved: {'yes' if inv['metadata_ok'] else 'no'}",
+                  f"- Archive file count: {inv.get('file_count', 'unknown')}"]
+        if inv.get("error"):
+            lines.append(f"- Error: {inv['error']}")
+        for f in inv.get("relevant_files", []):
+            detail = f"- {f['name']} (size={f.get('size') or 'unknown'}, format={f.get('format') or 'unknown'}"
+            if f.get("sha1"): detail += f", sha1={f['sha1']}"
+            detail += ")"
+            lines.append(detail)
+        lines.append("")
     os.makedirs("research/discovery", exist_ok=True)
     with open("research/discovery/xbox360-reference-dumps.json", "w", encoding="utf-8") as f:
-        json.dump({"generated_utc": datetime.now(timezone.utc).isoformat(), "queries": QUERIES, "results": results}, f, indent=2)
+        json.dump({"generated_utc": datetime.now(timezone.utc).isoformat(), "queries": QUERIES, "results": results, "archive_inventories": inventories}, f, indent=2)
     with open("research/discovery/xbox360-reference-dumps.md", "w", encoding="utf-8") as f:
         f.write("\n".join(lines) + "\n")
     print("\n".join(lines[:14]))
