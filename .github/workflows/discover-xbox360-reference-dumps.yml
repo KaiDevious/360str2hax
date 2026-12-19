@@ -1,6 +1,11 @@
 name: Discover Xbox 360 reference dumps
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/discover-xbox360-reference-dumps.yml"
+      - "research/tools/discover_xbox360_reference_dumps.py"
   workflow_dispatch:
   schedule:
     - cron: "23 9 * * 1"
