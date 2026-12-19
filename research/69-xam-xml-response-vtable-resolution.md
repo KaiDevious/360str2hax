@@ -100,3 +100,55 @@ This DNS resolver path is separate from the Marketplace HTTP/XML response path. 
 The work has established a static XML-download/XHTTP request setup chain and two candidate object-vtable addresses computed from PPC instructions. The first extraction used addresses 0x10000 too low and is invalid; the scanner now targets the corrected addresses, but the new output is pending. Virtual dispatch, object reachability, response-body delivery to the object, parser acceptance, and any memory-safety flaw remain unproven.
 
 **No DNS-only exploit or code execution has been demonstrated.** No console test, production endpoint rewrite, malformed response, or network injection is justified by the current evidence.
+
+
+## Corrected vtable artifact results (run 50517335957)
+
+The corrected scanner successfully generated and uploaded its artifact (artifact ID `17321576919`; run page: https://github.com/KaiDevious/360str2hax/actions/runs/50517335957). The overall job ended in failure only at the final report-commit step because a concurrent workflow push made the Git push non-fast-forward. The analysis step and artifact upload completed successfully. The artifact is therefore usable evidence even though the workflow conclusion is not green.
+
+### Vtable at 0x81600B1C
+
+The corrected table contains absolute XAM code pointers, not the ordinal-like words previously observed at the wrong address:
+
+| Slot | Target | PDATA size / note |
+|---:|---:|---|
+| 0 | `0x81777C78` | 596 bytes |
+| 1 | `0x81777ED0` | 308 bytes |
+| 2 | `0x81778008` | 348 bytes |
+| 3 | `0x81964638` | short zero-return stub; no PDATA record |
+| 4 | `0x81777AA0` | adjustor/virtual thunk |
+| 5 | `0x81964638` | same short stub |
+| 6 | `0x81778168` | 88 bytes |
+| 7 | `0x81778210` | 224 bytes |
+| 8 | `0x81777ED0` | repeated target |
+| 9 | `0x81778008` | repeated target |
+| 10 | `0x81964638` | same short stub |
+| 11 | `0x81777AA0` | repeated thunk |
+| 12 | `0x81964638` | same short stub |
+| 13 | `0x817781C0` | 76 bytes |
+| 14 | `0x81778488` | adjustor thunk into `0x81778490` |
+| 15 | `0x81778570` | 232 bytes |
+
+The first three methods and slots 7/15 are particularly relevant to the response-data path:
+
+- `0x81777C78` reads a caller-provided span using `r4`/`r5`, tracks an object counter at `+0x8FC`, scans backward for a colon byte (`0x3A`), and uses per-entry state around `+0x43C). This is consistent with structured/chunk processing, but its exact semantic role remains unconfirmed.
+- `0x81777ED0` checks object state and per-entry fields, then compares a requested length with the available range derived from `+0x438` and `+0x434`.
+- `0x81778008` also scans the supplied span for a colon byte, updates the object counter, and can dispatch through the object's first virtual method.
+- `0x81778210` manages a buffer at `+0x904), records its length at `+0x908), allocates/replaces storage, and copies data into it.
+- `0x81778570` uses `0x81777A48` to consume/copy a range from the associated object buffer, updates an offset at `+0x4C`, and checks it against a stored length at `+0x14`.
+- `0x81778168` installs `0x81600B1C` and performs object/base initialization. `0x817781C0` calls `0x81777C28` and performs conditional cleanup. `0x81778488` is a thunk adjusting the object pointer by `-0x904` before entering `0x81778490`.
+
+These methods materially narrow the object toward a structured response/download buffering and consumption role. They do not yet prove that the bytes are the Marketplace catalog response, that a specific XML parser accepts them, or that a virtual method is reachable from the live network completion path.
+
+### Secondary table at 0x81600B78
+
+The first two words are code pointers:
+
+- Slot 0: `0x81778D68` (76-byte PDATA function), which calls `0x81778718` and conditionally frees the object.
+- Slot 1: `0x81778700`, a short helper that advances the pointer stored at `*r5` by `r4`.
+
+Slots 2–5 are zero. Later words decode as ASCII path-like data, including `\\Device\\CdRom0` and a following default-file path fragment. Therefore this region appears to contain a short two-entry interface followed by adjacent string data; do not treat all 16 words as vtable slots.
+
+### Remaining gap
+
+The scanner now has the correct addresses, but its current vtable-method windows are limited for some targets. Commit `e4b64a8391bb55f455d6cd43acaa3afe00648e4d` changes the output to include the complete PDATA body for each target where a boundary exists. That run is pending. A separate scan for virtual call sites and object reachability is still required.
