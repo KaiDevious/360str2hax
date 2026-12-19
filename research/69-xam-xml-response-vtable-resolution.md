@@ -63,7 +63,7 @@ The XAM HTTP wrapper analysis identifies:
 
 The request builder `0x8176F8D0` builds request strings in a bounded internal buffer with a stated cap of `0x8100` bytes and length/capacity checks observed in the current static trace. No overflow has been confirmed.
 
-The response-body helper path includes `0x817726A8`, which uses buffered and stream-transfer paths. Existing notes describe bounds/copy checks in the inspected paths, but a full end-to-end audit of every asynchronous callback and stream-buffer state transition remains incomplete.
+The response-body path is now traced through the XHTTP callback and `XmlDownloadContinue` API. See [Report 70](70-xam-xml-http-callback-dataflow.md) for the full static chain from `XmlDownloadStart` to XHTTP `READ_COMPLETE`, callback context, `XHttpReadData`, and the continuation state machine. This establishes response delivery for the XAM XML-download API, but not a link to Marketplace or MP.Core.
 
 ## Related MP.Core findings
 
@@ -174,3 +174,12 @@ The artifact confirms complete PDATA disassembly was captured for the main vtabl
 This verifies that the scanner's full-PDATA expansion worked. It does not add a virtual-call-site trace: the vtable's runtime callers, owning object reachability, and linkage to the Marketplace catalog request are still unresolved.
 
 The strongest static interpretation remains that the `0x81600B1C` object methods process spans and manage an internal buffer/offset structure. The exact data format and whether those bytes are network response content remain unknown.
+
+
+## Follow-up: XML-download HTTP callback and continuation traced
+
+Report 70 establishes that the XAM XML-download API explicitly registers callback `0x817786A8`, passes the nested response object as XHTTP request context, and reads response data through `NetDll_XHttpReadData`. `NetDll_XmlDownloadContinue` forwards to `0x817784E0`, which calls the 692-byte state machine at `0x81778A48`. That state machine calls XHTTP receive, header-query, and read operations, tracks received/remaining byte counts, and checks a stored capacity boundary.
+
+This resolves the earlier uncertainty about whether XAM's XML-download API has a response-data path: it does. It does **not** prove that Marketplace catalog traffic uses this API or that the MP.Core `xParseXml` path consumes the same bytes.
+
+See [70 — XAM XML download HTTP callback and continuation data flow](70-xam-xml-http-callback-dataflow.md).
