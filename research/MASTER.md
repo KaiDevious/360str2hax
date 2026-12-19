@@ -984,3 +984,10 @@ The second address `0x81600B78` begins with two code pointers (`0x81778D68`, `0x
 Scanner commit `e4b64a8391bb55f455d6cd43acaa3afe00648e4d` expands the vtable target disassembly to complete PDATA bodies. The new run must be checked. Virtual call sites and the network-to-object data flow remain unproven.
 
 See [69 — XAM XML response vtable resolution](69-xam-xml-response-vtable-resolution.md).
+
+
+## 20. Full XML vtable method disassembly captured
+
+The follow-up scanner run `50517496891` uploaded artifact `17320854780`. It contains complete PDATA disassembly for the main vtable targets: `0x81777C78` (596 bytes), `0x81777ED0` (308), `0x81778008` (348), `0x81778168` (88), `0x81778210` (224), `0x817781C0` (76), `0x81778570` (232), and `0x81778D68` (76). The analysis and artifact upload succeeded; the workflow's final commit failed due to a concurrent push.
+
+This confirms the full-method extraction, not the runtime call graph. Virtual call sites, object reachability, and a link to Marketplace response bytes remain to be established. See report 69.
