@@ -33,7 +33,7 @@ def main():
     results = []
     seen = set()
     for query in QUERIES:
-        params = urlencode({"q": query, "fl[]": ["identifier", "title", "description", "mediatype"], "rows": 12, "page": 1, "output": "json"})
+        params = urlencode({"q": query, "fl[]": ["identifier", "title", "description", "mediatype"], "rows": 12, "page": 1, "output": "json"}, doseq=True)
         # Internet Archive advancedsearch returns metadata only; no file payload is fetched.
         url = "https://archive.org/advancedsearch.php?" + params
         try:
