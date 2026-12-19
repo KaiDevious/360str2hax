@@ -204,9 +204,20 @@ def main():
             if candidate[0]<=target<candidate[0]+candidate[1]:
                 fn=candidate
         if fn is None:
-            raise SystemExit(f"resolved dashboard target is outside PDATA: {target:08X}")
-        start,size,packed=fn
-        off=start-dash_meta["image_base"]
+            # Some exported dashboard ordinals resolve into executable image
+            # regions omitted from the PDATA table. Preserve the exact target
+            # and inspect a bounded window instead of treating that as fatal.
+            start=target
+            off=start-dash_meta["image_base"]
+            if off<0 or off>=len(dash_image):
+                raise SystemExit(f"resolved dashboard target outside image: {target:08X}")
+            size=min(128,len(dash_image)-off)
+            packed=None
+            target_mode="bounded_window_no_pdata"
+        else:
+            start,size,packed=fn
+            off=start-dash_meta["image_base"]
+            target_mode="pdata_function"
         ins=list(md.disasm(dash_image[off:off+size],start))
         for i in ins:
             if i.mnemonic=="bl":
@@ -219,7 +230,7 @@ def main():
                     m=re.match(r"0x([0-9a-fA-F]+)",i.op_str)
                     if m and int(m.group(1),16)==stub:
                         mp_callers.append({"caller":f"0x{caller:08X}","instruction":f"0x{i.address:08X}"})
-        dashboard_traces.append({**item,"dashboard_function_start":f"0x{start:08X}","dashboard_function_offset":target-start,"dashboard_function_disassembly":[
+        dashboard_traces.append({**item,"dashboard_target_mode":target_mode,"dashboard_function_start":f"0x{start:08X}","dashboard_function_offset":target-start,"dashboard_function_disassembly":[
           {"address":f"0x{i.address:08X}","bytes":i.bytes.hex().upper(),"mnemonic":i.mnemonic,"operands":i.op_str} for i in ins],
           "mp_core_direct_callers":mp_callers})
     dashboard_internal=[]
