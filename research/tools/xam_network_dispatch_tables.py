@@ -31,6 +31,12 @@ HELPERS = {
     0x81778408: "XML download request initialization helper",
     0x81778378: "XML download object cleanup helper",
     0x81778448: "XML download object stop helper",
+    0x81777AF8: "XML download response callback setup helper",
+    0x81778658: "XML download response object initializer",
+    0x81778768: "XML download transfer/parser start helper",
+    0x81778718: "XML download response object release helper",
+    0x81777B50: "XML download object release helper",
+    0x817789C8: "XML download transfer stop helper",
 }
 TABLE_BASE = 0x81AC7C38
 DASHBOARD_WRAPPER_INDEX = 1
