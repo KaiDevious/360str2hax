@@ -144,7 +144,7 @@ Report 68 traces retail XAM HTTP/XML setup:
 - Request construction uses a bounded `0x8100` internal request-string buffer in the inspected path. No overflow has been confirmed.
 - Response-body/stream helpers have some observed length and buffer checks; the full asynchronous response path still needs audit.
 
-Report 69 records XML-related vtables at `0x815F0B1C` and `0x815F0B78`. Several first-table words match XAM export ordinals. Scanner commit [67aeccef](https://github.com/KaiDevious/360str2hax/commit/67aeccef39c33266c99ebaaeb6667ce69f995a8b) fixes the prior issue by disassembling resolved export addresses and adds the second table. Its generated workflow output remains pending verification.
+A follow-up arithmetic check found that the XML object initializers construct candidate vtable addresses `0x81600B1C` and `0x81600B78`, not `0x815F0B1C` / `0x815F0B78`. The earlier extraction read addresses 0x10000 too low; its apparent ordinal matches are withdrawn. Scanner commit [593139e3](https://github.com/KaiDevious/360str2hax/commit/593139e3a02adfffc018b5a343473f9584243e85) corrects the addresses. The new artifact still needs inspection before any vtable slot interpretation.
 
 The XAM DNS resolver remains a separate target: `NetDll_XNetDnsLookup` at `0x81741150`, with global pointer `0x81AC7C04` and helper branches `0x81756F00` / `0x81759E70`.
 
