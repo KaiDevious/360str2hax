@@ -1,4 +1,4 @@
-name: Discover Xbox 360 reference dumps
+name: Search for Xbox 360 File Dumps
 
 on:
   push:
@@ -21,7 +21,7 @@ jobs:
       - name: Check out research repository
         uses: actions/checkout@v4
 
-      - name: Set up Python
+      - name: Start up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
