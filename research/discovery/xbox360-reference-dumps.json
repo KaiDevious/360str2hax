@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-19T16:50:48.285597+00:00",
+  "generated_utc": "2026-12-19T17:05:18.141540+00:00",
   "queries": [
     "Xbox 360 NAND dump",
     "Xbox 360 full flash dump",
@@ -10,6 +10,17 @@
     "Xbox 360 17559 retail dashboard reverse engineering"
   ],
   "results": [
+    {
+      "query": "Xbox 360 NAND dump",
+      "site": "Internet Archive",
+      "domain": "archive.org",
+      "title": "Xbox 360 2.0.17700.0 XDK Dump",
+      "identifier": "xbox-360-2.0.17700.0-xdk-dump",
+      "url": "https://archive.org/details/xbox-360-2.0.17700.0-xdk-dump",
+      "description": "This is a dump of an Xbox 360 TED XDK console that was sent to me. It had a Tonasket motherboard and 2.0.17700.0 kernel. There are two bad blocks seemingly. The CPU key is included. The nand is patched with a bogus KeyVault at the request of the owner.",
+      "media_type": "software",
+      "payload_downloaded": false
+    },
     {
       "query": "Xbox 360 NAND dump",
       "site": "Internet Archive",
@@ -33,14 +44,14 @@
       "payload_downloaded": false
     },
     {
-      "query": "Xbox 360 NAND dump",
+      "query": "Xbox 360 full flash dump",
       "site": "Internet Archive",
       "domain": "archive.org",
-      "title": "Xbox 360 2.0.17700.0 XDK Dump",
-      "identifier": "xbox-360-2.0.17700.0-xdk-dump",
-      "url": "https://archive.org/details/xbox-360-2.0.17700.0-xdk-dump",
-      "description": "This is a dump of an Xbox 360 TED XDK console that was sent to me. It had a Tonasket motherboard and 2.0.17700.0 kernel. There are two bad blocks seemingly. The CPU key is included. The nand is patched with a bogus KeyVault at the request of the owner.",
-      "media_type": "software",
+      "title": "ABSOLUTE MASTERPEICES FINALE MASTER LIST",
+      "identifier": "screenshot-20260714-171335-gallery",
+      "url": "https://archive.org/details/screenshot-20260714-171335-gallery",
+      "description": "For thumbnails: https://www.tunemymusic.com/share/JpWn3RDqXc Master List #,title,videoUrl,videoId,publishedAt,position 1,'zellig overdose,https://www.youtube.com/watch?v=fy0joUInAkA&list=PLYYP2WOYUFTQ&index=1,fy0joUInAkA,2024-08-01T23:07:59Z,0 2,Poggers,https://www.youtube.com/watch?v=ncA_dDgHlHI&list=PLYYP2WOYUFTQ&index=2,ncA_dDgHlHI,2020-11-27T20:55:36Z,1 3,[SFM] Wah,https://www.youtube.com/watch?v=guUwst-d2P4&list=PLYYP2WOYUFTQ&index=3,guUwst-d2P4,2025-09-26T15:13:02Z,2 4,\"No Drank, No Coke\",",
+      "media_type": "image",
       "payload_downloaded": false
     },
     {
@@ -58,10 +69,10 @@
       "query": "Xbox 360 full flash dump",
       "site": "Internet Archive",
       "domain": "archive.org",
-      "title": "ABSOLUTE MASTERPEICES FINALE MASTER LIST",
-      "identifier": "screenshot-20260714-171335-gallery",
-      "url": "https://archive.org/details/screenshot-20260714-171335-gallery",
-      "description": "For thumbnails: https://www.tunemymusic.com/share/JpWn3RDqXc Master List #,title,videoUrl,videoId,publishedAt,position 1,'zellig overdose,https://www.youtube.com/watch?v=fy0joUInAkA&list=PLYYP2WOYUFTQ&index=1,fy0joUInAkA,2024-08-01T23:07:59Z,0 2,Poggers,https://www.youtube.com/watch?v=ncA_dDgHlHI&list=PLYYP2WOYUFTQ&index=2,ncA_dDgHlHI,2020-11-27T20:55:36Z,1 3,[SFM] Wah,https://www.youtube.com/watch?v=guUwst-d2P4&list=PLYYP2WOYUFTQ&index=3,guUwst-d2P4,2025-09-26T15:13:02Z,2 4,\"No Drank, No Coke\",",
+      "title": "My Little Pony and fedora data",
+      "identifier": "DnWa59Y7DnnQcQyu",
+      "url": "https://archive.org/details/DnWa59Y7DnnQcQyu",
+      "description": "Probably from http://pbooru.com/index.php?page=post&s=view&id=171168 > http://*.ext This file was stored at \"Volume in drive H is My Passport \\ Volume Serial Number is 1093-F3E8\" > \"H:\\pb\\ponibooru\\171001-172000\\171168 - bronycon fedora_invasion shitstorm so_many_wonders so_much_butthurt sorry.jpg\" File found via dir and findstr: H:\\pb>dir /s/b|findstr /c:\"fedora_\" H:\\pb\\ponibooru\\171001-172000\\171168 - bronycon fedora_invasion shitstorm so_many_wonders so_much_butthurt sorry.jpg H:\\pb> I think ",
       "media_type": "image",
       "payload_downloaded": false
     },
@@ -73,28 +84,6 @@
       "identifier": "audio_cd_part1",
       "url": "https://archive.org/details/audio_cd_part1",
       "description": "Dat: Audio CD - Datfile (5603) (2024-08-09 19-32-55) Updated: 2024-08-10 21:12:41 MIA: Age of Empires III (Poland) (Plyta audio z muzyka z gry) (PC Game Bundle) Akasen Gairo - Shokai Tokuten Original Soundtrack - Gekichuu Gakkyokushuu (Japan) (PC Game Bundle) Akumajou Dracula - MIDI Collection (Japan) Alan Wake (Japan) (Audio Disc) (Xbox 360 Game Bundle) Alice Gear Aegis EDM Arrange Album - Electric Dance DE Narukozaka 2.5 After Party (Japan) Alice Gear Aegis EDM Arrange Album - Electric-Dance D",
-      "media_type": "software",
-      "payload_downloaded": false
-    },
-    {
-      "query": "Xbox 360 full flash dump",
-      "site": "Internet Archive",
-      "domain": "archive.org",
-      "title": "My Little Pony and fedora data",
-      "identifier": "DnWa59Y7DnnQcQyu",
-      "url": "https://archive.org/details/DnWa59Y7DnnQcQyu",
-      "description": "Probably from http://pbooru.com/index.php?page=post&s=view&id=171168 > http://*.ext This file was stored at \"Volume in drive H is My Passport \\ Volume Serial Number is 1093-F3E8\" > \"H:\\pb\\ponibooru\\171001-172000\\171168 - bronycon fedora_invasion shitstorm so_many_wonders so_much_butthurt sorry.jpg\" File found via dir and findstr: H:\\pb>dir /s/b|findstr /c:\"fedora_\" H:\\pb\\ponibooru\\171001-172000\\171168 - bronycon fedora_invasion shitstorm so_many_wonders so_much_butthurt sorry.jpg H:\\pb> I think ",
-      "media_type": "image",
-      "payload_downloaded": false
-    },
-    {
-      "query": "Xbox 360 dashboard 17559",
-      "site": "Internet Archive",
-      "domain": "archive.org",
-      "title": "github.com-kmx360-Xbox360BadUpdate_-_2025-08-05_21-32-34",
-      "identifier": "github.com-kmx360-Xbox360BadUpdate_-_2025-08-05_21-32-34",
-      "url": "https://archive.org/details/github.com-kmx360-Xbox360BadUpdate_-_2025-08-05_21-32-34",
-      "description": "Software only hypervisor exploit for Xbox 360 Bad Update is a non-persistent software only hypervisor exploit for Xbox 360 that works on the latest (17559) software version. This repository contains the exploit files that can be used on an Xbox 360 console to run unsigned code. This exploit can be triggered using one of the following games:- Tony Hawk's American Wasteland (NTSC/PAL/RF see here for how to identify your version/region)- Rock Band Blitz (trial or full game, see here for more inform",
       "media_type": "software",
       "payload_downloaded": false
     },
@@ -113,11 +102,11 @@
       "query": "Xbox 360 dashboard 17559",
       "site": "Internet Archive",
       "domain": "archive.org",
-      "title": "Xbox 360 - System Updates - su20076000_00000000",
-      "identifier": "su20076000_00000000",
-      "url": "https://archive.org/details/su20076000_00000000",
-      "description": "All known Xbox 360 System Update files (su20076000_00000000, signed for retail consoles). Obtained from Xbox Live, Online PC downloads, Game Discs, Microsoft CDN, Dashboard Betas, and more. When there are two variants, this repo stores the PIRS-signed variant of the SU (but stores LIVE-signed files if they are the only build available). For the LIVE-signed variants, see\u00a0https://archive.org/details/xbox-360-system-update-live-files WANTED: 2808, 2857 build size crc32 md5 sha1 2241 1675264 e13ca65",
-      "media_type": "data",
+      "title": "github.com-kmx360-Xbox360BadUpdate_-_2025-08-05_21-32-34",
+      "identifier": "github.com-kmx360-Xbox360BadUpdate_-_2025-08-05_21-32-34",
+      "url": "https://archive.org/details/github.com-kmx360-Xbox360BadUpdate_-_2025-08-05_21-32-34",
+      "description": "Software only hypervisor exploit for Xbox 360 Bad Update is a non-persistent software only hypervisor exploit for Xbox 360 that works on the latest (17559) software version. This repository contains the exploit files that can be used on an Xbox 360 console to run unsigned code. This exploit can be triggered using one of the following games:- Tony Hawk's American Wasteland (NTSC/PAL/RF see here for how to identify your version/region)- Rock Band Blitz (trial or full game, see here for more inform",
+      "media_type": "software",
       "payload_downloaded": false
     },
     {
@@ -146,65 +135,21 @@
       "query": "Xbox 360 dashboard 17559",
       "site": "Internet Archive",
       "domain": "archive.org",
+      "title": "Xbox 360 - System Updates - su20076000_00000000",
+      "identifier": "su20076000_00000000",
+      "url": "https://archive.org/details/su20076000_00000000",
+      "description": "All known Xbox 360 System Update files (su20076000_00000000, signed for retail consoles). Obtained from Xbox Live, Online PC downloads, Game Discs, Microsoft CDN, Dashboard Betas, and more. When there are two variants, this repo stores the PIRS-signed variant of the SU (but stores LIVE-signed files if they are the only build available). For the LIVE-signed variants, see\u00a0https://archive.org/details/xbox-360-system-update-live-files WANTED: 2808, 2857 build size crc32 md5 sha1 2241 1675264 e13ca65",
+      "media_type": "data",
+      "payload_downloaded": false
+    },
+    {
+      "query": "Xbox 360 dashboard 17559",
+      "site": "Internet Archive",
+      "domain": "archive.org",
       "title": "COD XBOGS FREESIXTY NX 1",
       "identifier": "cod-xbogs-freesixty-nx-1",
       "url": "https://archive.org/details/cod-xbogs-freesixty-nx-1",
       "description": "Call of Duty Xbox 360 NX1",
-      "media_type": "software",
-      "payload_downloaded": false
-    },
-    {
-      "query": "Xbox 360 system update 17559",
-      "site": "Internet Archive",
-      "domain": "archive.org",
-      "title": "Xbox 360 System Update 17559 USB",
-      "identifier": "system-update-17559-usb_202609",
-      "url": "https://archive.org/details/system-update-17559-usb_202609",
-      "description": "Xbox 360 System Update 17559 with Avatars",
-      "media_type": "software",
-      "payload_downloaded": false
-    },
-    {
-      "query": "Xbox 360 system update 17559",
-      "site": "Internet Archive",
-      "domain": "archive.org",
-      "title": "Xbox 360 System Update 2.0.17559.0",
-      "identifier": "xbox-360-system-update-17559",
-      "url": "https://archive.org/details/xbox-360-system-update-17559",
-      "description": "Xbox 360 System Update 2.0.17559.0 (November 12th, 2019) USB Install Plug your USB flash drive into a USB port on your computer. Format USB to FAT32 Unzip \"SystemUpdate_17559_USB.zip\" Copy the contents of the .zip file to the root directory of your USB flash drive (for example, E:\\). Unplug the USB flash drive from your computer. Plug the flash drive into a USB port on your Xbox 360 console. Restart the console. When the console restarts, the installation program starts automatically. When promp",
-      "media_type": "software",
-      "payload_downloaded": false
-    },
-    {
-      "query": "Xbox 360 system update 17559",
-      "site": "Internet Archive",
-      "domain": "archive.org",
-      "title": "Xbox 360 - System Update CDs",
-      "identifier": "xbox-360-system-update-cd",
-      "url": "https://archive.org/details/xbox-360-system-update-cd",
-      "description": "PIRS-format system update files for Xbox 360 distributed by Microsoft for burning onto a CD to update a console offline. The CD zip for build 13604 is missing, but the files (other than default.xex) should match the corresponding USB zip here: https://archive.org/details/xbox-360-system-update-zip The default.xex file for 13604 may match 13599 or 14699, or may be unique. The CD zip for build 14719 is also missing, but the files will match the corresponding USB zip, and the default.xex file will ",
-      "media_type": "software",
-      "payload_downloaded": false
-    },
-    {
-      "query": "Xbox 360 system update 17559",
-      "site": "Internet Archive",
-      "domain": "archive.org",
-      "title": "Xbox 360 System Update 2.0.17559.0 (USB)",
-      "identifier": "xbox-360-system-update-17559-usb",
-      "url": "https://archive.org/details/xbox-360-system-update-17559-usb",
-      "description": "Xbox 360 System Update 2.0.17559.0 (USB)",
-      "media_type": "software",
-      "payload_downloaded": false
-    },
-    {
-      "query": "Xbox 360 system update 17559",
-      "site": "Internet Archive",
-      "domain": "archive.org",
-      "title": "Xbox 360 - System Update ZIPs",
-      "identifier": "xbox-360-system-update-zip",
-      "url": "https://archive.org/details/xbox-360-system-update-zip",
-      "description": "PIRS-format system update files for Xbox 360 distributed by Microsoft for running from a USB. The below URLs (some are still live) are the origin of these files: http://download.microsoft.com/download/8/f/4/8f456817-e264-4207-9b95-6efc990fee98/SystemUpdate_17559_USB.zip http://download.microsoft.com/download/2/e/4/2e457a41-d7d5-4403-888e-07d9a3a914aa/SystemUpdate_17544_USB.zip http://download.microsoft.com/download/F/F/4/FF41F147-CE31-4665-A71B-83F00C0940B8/SystemUpdate_17526_USB.zip http://down",
       "media_type": "software",
       "payload_downloaded": false
     },
@@ -223,10 +168,32 @@
       "query": "Xbox 360 system update 17559",
       "site": "Internet Archive",
       "domain": "archive.org",
-      "title": "Xbox 360 System Update 2.0.17559.0 (CD or DVD)",
-      "identifier": "xbox-360-system-update-17559-cd-or-dvd",
-      "url": "https://archive.org/details/xbox-360-system-update-17559-cd-or-dvd",
-      "description": "Xbox 360 System Update 2.0.17559.0 (CD or DVD)",
+      "title": "Xbox 360 System Update 17559 USB",
+      "identifier": "system-update-17559-usb_202609",
+      "url": "https://archive.org/details/system-update-17559-usb_202609",
+      "description": "Xbox 360 System Update 17559 with Avatars",
+      "media_type": "software",
+      "payload_downloaded": false
+    },
+    {
+      "query": "Xbox 360 system update 17559",
+      "site": "Internet Archive",
+      "domain": "archive.org",
+      "title": "System Update 17559 for Xbox 360 (offline USB)",
+      "identifier": "system-update-17559-usb_202404",
+      "url": "https://archive.org/details/system-update-17559-usb_202404",
+      "description": "The latest public version of the Xbox 360 system software is 2.0.17559.0, which was released on November 12, 2019",
+      "media_type": "software",
+      "payload_downloaded": false
+    },
+    {
+      "query": "Xbox 360 system update 17559",
+      "site": "Internet Archive",
+      "domain": "archive.org",
+      "title": "Xbox 360 - System Update ZIPs",
+      "identifier": "xbox-360-system-update-zip",
+      "url": "https://archive.org/details/xbox-360-system-update-zip",
+      "description": "PIRS-format system update files for Xbox 360 distributed by Microsoft for running from a USB. The below URLs (some are still live) are the origin of these files: http://download.microsoft.com/download/8/f/4/8f456817-e264-4207-9b95-6efc990fee98/SystemUpdate_17559_USB.zip http://download.microsoft.com/download/2/e/4/2e457a41-d7d5-4403-888e-07d9a3a914aa/SystemUpdate_17544_USB.zip http://download.microsoft.com/download/F/F/4/FF41F147-CE31-4665-A71B-83F00C0940B8/SystemUpdate_17526_USB.zip http://down",
       "media_type": "software",
       "payload_downloaded": false
     },
@@ -245,10 +212,43 @@
       "query": "Xbox 360 system update 17559",
       "site": "Internet Archive",
       "domain": "archive.org",
-      "title": "System Update 17559 for Xbox 360 (offline USB)",
-      "identifier": "system-update-17559-usb_202404",
-      "url": "https://archive.org/details/system-update-17559-usb_202404",
-      "description": "The latest public version of the Xbox 360 system software is 2.0.17559.0, which was released on November 12, 2019",
+      "title": "Xbox 360 System Update 2.0.17559.0",
+      "identifier": "xbox-360-system-update-17559",
+      "url": "https://archive.org/details/xbox-360-system-update-17559",
+      "description": "Xbox 360 System Update 2.0.17559.0 (November 12th, 2019) USB Install Plug your USB flash drive into a USB port on your computer. Format USB to FAT32 Unzip \"SystemUpdate_17559_USB.zip\" Copy the contents of the .zip file to the root directory of your USB flash drive (for example, E:\\). Unplug the USB flash drive from your computer. Plug the flash drive into a USB port on your Xbox 360 console. Restart the console. When the console restarts, the installation program starts automatically. When promp",
+      "media_type": "software",
+      "payload_downloaded": false
+    },
+    {
+      "query": "Xbox 360 system update 17559",
+      "site": "Internet Archive",
+      "domain": "archive.org",
+      "title": "Xbox 360 System Update 2.0.17559.0 (USB)",
+      "identifier": "xbox-360-system-update-17559-usb",
+      "url": "https://archive.org/details/xbox-360-system-update-17559-usb",
+      "description": "Xbox 360 System Update 2.0.17559.0 (USB)",
+      "media_type": "software",
+      "payload_downloaded": false
+    },
+    {
+      "query": "Xbox 360 system update 17559",
+      "site": "Internet Archive",
+      "domain": "archive.org",
+      "title": "Xbox 360 System Update 2.0.17559.0 (CD or DVD)",
+      "identifier": "xbox-360-system-update-17559-cd-or-dvd",
+      "url": "https://archive.org/details/xbox-360-system-update-17559-cd-or-dvd",
+      "description": "Xbox 360 System Update 2.0.17559.0 (CD or DVD)",
+      "media_type": "software",
+      "payload_downloaded": false
+    },
+    {
+      "query": "Xbox 360 filesystem dump",
+      "site": "Internet Archive",
+      "domain": "archive.org",
+      "title": "github.com-aaru-dps-Aaru_-_2025-04-24_15-21-34",
+      "identifier": "github.com-aaru-dps-Aaru_-_2025-04-24_15-21-34",
+      "url": "https://archive.org/details/github.com-aaru-dps-Aaru_-_2025-04-24_15-21-34",
+      "description": "Aaru Data Preservation Suite Aaru Data Preservation Suite v6.0.0-alpha10 Aaru Copyright \u00a9 2011-2025 Natalia Portillo claunia@claunia.com You can see user documentation here Aaru is a fully featured media dump management solution. You usually know media dumps as disc images, disk images, tapeimages, etc. With Aaru you can identify a media dump, extract files from it (for supported filesystems), compare two of them, createthem from real media using the appropriate drive, create a sidecar metadata ",
       "media_type": "software",
       "payload_downloaded": false
     },
@@ -271,17 +271,6 @@
       "identifier": "xbox-360-january-2010-version-.06-media-set-x16-75583-mte-retail-test-disk",
       "url": "https://archive.org/details/xbox-360-january-2010-version-.06-media-set-x16-75583-mte-retail-test-disk",
       "description": "Xbox 360 January 2010 Version .06 Media Set: X16-75583 MTE Retail Test Disk - FTP File Capture Total files: 5580 Total directories: 267 Total bytes: 6810420099 Capture method: The contents represented here are a logical file capture copied from the mounted disc over FTP. This is not a sector-level optical disc image and should not be described as an ISO, redump, or raw disc dump. Known limitations: - Physical sector layout, lead-in/lead-out data, security sectors, filesystem metadata outside the",
-      "media_type": "software",
-      "payload_downloaded": false
-    },
-    {
-      "query": "Xbox 360 filesystem dump",
-      "site": "Internet Archive",
-      "domain": "archive.org",
-      "title": "github.com-aaru-dps-Aaru_-_2025-04-24_15-21-34",
-      "identifier": "github.com-aaru-dps-Aaru_-_2025-04-24_15-21-34",
-      "url": "https://archive.org/details/github.com-aaru-dps-Aaru_-_2025-04-24_15-21-34",
-      "description": "Aaru Data Preservation Suite Aaru Data Preservation Suite v6.0.0-alpha10 Aaru Copyright \u00a9 2011-2025 Natalia Portillo claunia@claunia.com You can see user documentation here Aaru is a fully featured media dump management solution. You usually know media dumps as disc images, disk images, tapeimages, etc. With Aaru you can identify a media dump, extract files from it (for supported filesystems), compare two of them, createthem from real media using the appropriate drive, create a sidecar metadata ",
       "media_type": "software",
       "payload_downloaded": false
     },
@@ -485,13 +474,6 @@
       ]
     },
     {
-      "identifier": "github.com-kmx360-Xbox360BadUpdate_-_2025-08-05_21-32-34",
-      "url": "https://archive.org/details/github.com-kmx360-Xbox360BadUpdate_-_2025-08-05_21-32-34",
-      "metadata_ok": true,
-      "file_count": 8,
-      "relevant_files": []
-    },
-    {
       "identifier": "github.com-grimdoomer-Xbox360BadUpdate_-_2025-08-12_23-46-49",
       "url": "https://archive.org/details/github.com-grimdoomer-Xbox360BadUpdate_-_2025-08-12_23-46-49",
       "metadata_ok": true,
@@ -499,33 +481,11 @@
       "relevant_files": []
     },
     {
-      "identifier": "su20076000_00000000",
-      "url": "https://archive.org/details/su20076000_00000000",
+      "identifier": "github.com-kmx360-Xbox360BadUpdate_-_2025-08-05_21-32-34",
+      "url": "https://archive.org/details/github.com-kmx360-Xbox360BadUpdate_-_2025-08-05_21-32-34",
       "metadata_ok": true,
-      "file_count": 98,
-      "relevant_files": [
-        {
-          "name": "16525/su20076000_00000000.bin",
-          "size": "11751424",
-          "format": "Unknown",
-          "sha1": "f391b64cb1640066e5f211f2e7ca2888c5f1d53a",
-          "md5": "ba9080c3bf68cede0f69d4412adde38c"
-        },
-        {
-          "name": "17335/su20076000_00000000.bin",
-          "size": "11784192",
-          "format": "Unknown",
-          "sha1": "1c5e09ca4359282317d187f73562430c895c5e74",
-          "md5": "8dff16489569e123ca0ee86e240f8c1a"
-        },
-        {
-          "name": "17559/su20076000_00000000",
-          "size": "11862016",
-          "format": "Unknown",
-          "sha1": "dab521dfed2cb3d374b6feada4bcc8bfc74f093b",
-          "md5": "74f62f4174802d00e7f9933e247553fb"
-        }
-      ]
+      "file_count": 8,
+      "relevant_files": []
     },
     {
       "identifier": "x360xebuilds",
@@ -593,6 +553,78 @@
       ]
     },
     {
+      "identifier": "su20076000_00000000",
+      "url": "https://archive.org/details/su20076000_00000000",
+      "metadata_ok": true,
+      "file_count": 98,
+      "relevant_files": [
+        {
+          "name": "16525/su20076000_00000000.bin",
+          "size": "11751424",
+          "format": "Unknown",
+          "sha1": "f391b64cb1640066e5f211f2e7ca2888c5f1d53a",
+          "md5": "ba9080c3bf68cede0f69d4412adde38c"
+        },
+        {
+          "name": "17335/su20076000_00000000.bin",
+          "size": "11784192",
+          "format": "Unknown",
+          "sha1": "1c5e09ca4359282317d187f73562430c895c5e74",
+          "md5": "8dff16489569e123ca0ee86e240f8c1a"
+        },
+        {
+          "name": "17559/su20076000_00000000",
+          "size": "11862016",
+          "format": "Unknown",
+          "sha1": "dab521dfed2cb3d374b6feada4bcc8bfc74f093b",
+          "md5": "74f62f4174802d00e7f9933e247553fb"
+        }
+      ]
+    },
+    {
+      "identifier": "system-update-17559-usb_202507",
+      "url": "https://archive.org/details/system-update-17559-usb_202507",
+      "metadata_ok": true,
+      "file_count": 5,
+      "relevant_files": [
+        {
+          "name": "SystemUpdate_17559_USB.zip",
+          "size": "115992188",
+          "format": "ZIP",
+          "sha1": "3e3cf2908656adf666ddc771aceefc3496e39195",
+          "md5": "dae8d4c690304c23da5d62508eeeb373"
+        },
+        {
+          "name": "system-update-17559-usb_202507_archive.torrent",
+          "size": "6247",
+          "format": "Archive BitTorrent",
+          "sha1": "c7537eaeb67f543d4de51f620f35ad10aa825348",
+          "md5": "f8d796e600871ec2c8041f22ab6fb45d"
+        },
+        {
+          "name": "system-update-17559-usb_202507_files.xml",
+          "size": "",
+          "format": "Metadata",
+          "sha1": "",
+          "md5": "52eccaf4962ecff113f5f1ad5b988090"
+        },
+        {
+          "name": "system-update-17559-usb_202507_meta.sqlite",
+          "size": "20480",
+          "format": "Metadata",
+          "sha1": "3e4a56a954faede73c4a964d5632b8e1b67ea9a7",
+          "md5": "ada7fccc303489418d1d25b669fbc74f"
+        },
+        {
+          "name": "system-update-17559-usb_202507_meta.xml",
+          "size": "736",
+          "format": "Metadata",
+          "sha1": "e43fffa8700d2cf779943091bb744d817c0f8ad7",
+          "md5": "6f4346419b21bfebb1e0c911d97c716c"
+        }
+      ]
+    },
+    {
       "identifier": "system-update-17559-usb_202609",
       "url": "https://archive.org/details/system-update-17559-usb_202609",
       "metadata_ok": true,
@@ -636,285 +668,10 @@
       ]
     },
     {
-      "identifier": "xbox-360-system-update-17559",
-      "url": "https://archive.org/details/xbox-360-system-update-17559",
+      "identifier": "system-update-17559-usb_202404",
+      "url": "https://archive.org/details/system-update-17559-usb_202404",
       "metadata_ok": true,
-      "file_count": 6,
-      "relevant_files": [
-        {
-          "name": "SystemUpdate_17559_CD.zip",
-          "size": "116485962",
-          "format": "ZIP",
-          "sha1": "02da5078af44b5e78feca108a439c36ab6af1270",
-          "md5": "18a286e022f8d67051279336ce2817fc"
-        },
-        {
-          "name": "SystemUpdate_17559_USB.zip",
-          "size": "115992188",
-          "format": "ZIP",
-          "sha1": "3e3cf2908656adf666ddc771aceefc3496e39195",
-          "md5": "dae8d4c690304c23da5d62508eeeb373"
-        },
-        {
-          "name": "xbox-360-system-update-17559_archive.torrent",
-          "size": "10823",
-          "format": "Archive BitTorrent",
-          "sha1": "1abb90f403b39c43558a682939cab80c91342e41",
-          "md5": "395813f8ec1f6783a25e79d8fbcc17a1"
-        },
-        {
-          "name": "xbox-360-system-update-17559_files.xml",
-          "size": "",
-          "format": "Metadata",
-          "sha1": "",
-          "md5": "611e2df79c4d972c926c86f70c4936f6"
-        },
-        {
-          "name": "xbox-360-system-update-17559_meta.sqlite",
-          "size": "61440",
-          "format": "Metadata",
-          "sha1": "04ee3c3e1ebc804e5c5e1e96fe2c84f3fbe76a74",
-          "md5": "a1148c01ebb7c9c1d492fea3e983add2"
-        },
-        {
-          "name": "xbox-360-system-update-17559_meta.xml",
-          "size": "7400",
-          "format": "Metadata",
-          "sha1": "227595bda06772a4bf161c7847eafa06c723e450",
-          "md5": "620f236463d738db18fb4f402893e2e4"
-        }
-      ]
-    },
-    {
-      "identifier": "xbox-360-system-update-cd",
-      "url": "https://archive.org/details/xbox-360-system-update-cd",
-      "metadata_ok": true,
-      "file_count": 35,
-      "relevant_files": [
-        {
-          "name": "$SystemUpdate9199.zip",
-          "size": "87617727",
-          "format": "ZIP",
-          "sha1": "bc1439b3123925702cb72746d7873a87773d5c10",
-          "md5": "e8e54c8c7b4a7dd58fd666ac20373600"
-        },
-        {
-          "name": "$SystemUpdate_12-2007.zip",
-          "size": "7110438",
-          "format": "ZIP",
-          "sha1": "c662de371783ae0880dd1b624454f35f708149a2",
-          "md5": "f001ae7bcfa8a80df1cec459c00b1fa8"
-        },
-        {
-          "name": "$SystemUpdate_Fall08.zip",
-          "size": "78272532",
-          "format": "ZIP",
-          "sha1": "47b7d143d898fed8068f813c4187e96d908c6e4d",
-          "md5": "c718053a665cbcc702f75c5a4d7f735c"
-        },
-        {
-          "name": "$SystemUpdate_Fall08_7363.zip",
-          "size": "78271686",
-          "format": "ZIP",
-          "sha1": "ba0a22c84fcdf8ebd8917fd7e58376bf95d72b54",
-          "md5": "8b13464095578cb98c8e4e3289d0f570"
-        },
-        {
-          "name": "$SystemUpdate_Fall08_7371.zip",
-          "size": "78266123",
-          "format": "ZIP",
-          "sha1": "a974a1ae628815d7d921e6f3ca3fd3e67c05567b",
-          "md5": "3410f7a547b98d43a2e9c97f8f9c7d14"
-        },
-        {
-          "name": "$SystemUpdate_Fall09_8955.zip",
-          "size": "87602727",
-          "format": "ZIP",
-          "sha1": "e6b3c5c73b261578f3ca2bac3498752f75023190",
-          "md5": "2a2dc299d9b284ad4bc0461169fed61d"
-        },
-        {
-          "name": "SystemUpdate_11-2006.zip",
-          "size": "6375552",
-          "format": "ZIP",
-          "sha1": "1ddc759ca608b0da845c6dd8c1fecba031205a65",
-          "md5": "b2ff4700de1698f14f3a5f4bb08a2e48"
-        },
-        {
-          "name": "SystemUpdate_12625_CD.zip",
-          "size": "99799577",
-          "format": "ZIP",
-          "sha1": "5cb16914b98a9b26bc1161ba34e5feb1ab8f7a06",
-          "md5": "3dfb07b1cce63519295b870b34b6c3c3"
-        },
-        {
-          "name": "SystemUpdate_13146_CD.zip",
-          "size": "100449225",
-          "format": "ZIP",
-          "sha1": "82aa525e28019cabdc83105ad24e0a53d579e5ca",
-          "md5": "2dbccdb830c02b84df338ca7f3e8b87b"
-        },
-        {
-          "name": "SystemUpdate_13599_CD.zip",
-          "size": "100938651",
-          "format": "ZIP",
-          "sha1": "6afb1f46003b3f53eeab97bddc423ca93050c440",
-          "md5": "e0497b34977e2560eaab3a107e379642"
-        },
-        {
-          "name": "SystemUpdate_14699_CD.zip",
-          "size": "94335588",
-          "format": "ZIP",
-          "sha1": "742cd20d879957bc5d2ac4a430f9c7246ec0d4d6",
-          "md5": "f46db5e230f1153ff8e15aa75f0589a3"
-        },
-        {
-          "name": "SystemUpdate_14717_CD.zip",
-          "size": "94381093",
-          "format": "ZIP",
-          "sha1": "1a655e891924559f6f6f0df82efee491987e2870",
-          "md5": "259deef501b4ae37717ebb1940aff716"
-        },
-        {
-          "name": "SystemUpdate_15574_CD.zip",
-          "size": "94399420",
-          "format": "ZIP",
-          "sha1": "6c0bf5e4f7e69a8ce2c50fe628dcfe1f2c5ee7cc",
-          "md5": "67c22dccb3da45e98617be8ba2fc581a"
-        },
-        {
-          "name": "SystemUpdate_16197_CD.zip",
-          "size": "113520418",
-          "format": "ZIP",
-          "sha1": "69ad10a20f98d2135980540c683354d132dbf910",
-          "md5": "cd6514dcb857e2a4bf0f1b0515b933ae"
-        },
-        {
-          "name": "SystemUpdate_16202_CD.zip",
-          "size": "113524728",
-          "format": "ZIP",
-          "sha1": "4f1870967b149071a73cd0ceab545cb328278d64",
-          "md5": "3fa4bcbb318504a633206c1f2bfe6e98"
-        },
-        {
-          "name": "SystemUpdate_16203_CD.zip",
-          "size": "113522625",
-          "format": "ZIP",
-          "sha1": "1088f70dcba957a6d37b950665cbc2bcf85b02c7",
-          "md5": "1f7a5bc59d1e7b986fedaf5fb6005b71"
-        },
-        {
-          "name": "SystemUpdate_16537_CD.zip",
-          "size": "113646001",
-          "format": "ZIP",
-          "sha1": "5c0baf289d6b142eacc6f60918bd97eddd1b37ea",
-          "md5": "0b637d7f5b3ccfa88b6ad2f925f743fe"
-        },
-        {
-          "name": "SystemUpdate_16547_CD.zip",
-          "size": "113655514",
-          "format": "ZIP",
-          "sha1": "b6361821fa9d834820e453704a1bb18519bc5dae",
-          "md5": "cb89dc7fd0ff52078559dd82a9067e18"
-        },
-        {
-          "name": "SystemUpdate_16747_CD.zip",
-          "size": "115533289",
-          "format": "ZIP",
-          "sha1": "2c7e13bccdff4018dcdb0235b850f33483ab931f",
-          "md5": "3f33a687463aeaa973469437f72964ef"
-        },
-        {
-          "name": "SystemUpdate_16756_CD.zip",
-          "size": "115532046",
-          "format": "ZIP",
-          "sha1": "87450b23fb30b8fa0591261e68f8f6f5838d62a0",
-          "md5": "bad31b6d3d757a15320a8eaa673060f7"
-        },
-        {
-          "name": "SystemUpdate_16767_CD.zip",
-          "size": "115555345",
-          "format": "ZIP",
-          "sha1": "3be2915c29c7c580cecbcb34fd854116c3ca835f",
-          "md5": "b814af170496019a4fd81ca48276c851"
-        },
-        {
-          "name": "SystemUpdate_17148_CD.zip",
-          "size": "115555810",
-          "format": "ZIP",
-          "sha1": "76e53f06b682f8195f95c5a79d091d4ba27af2a8",
-          "md5": "a55e7c39e3fadeed7fd1606f978a7dbb"
-        },
-        {
-          "name": "SystemUpdate_17150_CD.zip",
-          "size": "115555036",
-          "format": "ZIP",
-          "sha1": "bb7398cf847a444f5ec7300a2279e6942d58b3ba",
-          "md5": "5bd8af1047f8aa24c880dd4a6964f85a"
-        },
-        {
-          "name": "SystemUpdate_17349_CD.zip",
-          "size": "115631558",
-          "format": "ZIP",
-          "sha1": "1321d5e2f9ffc9d13dae8943817fd2cd74082678",
-          "md5": "c4c30fdd238bcb2a9cc315d4238bcbb9"
-        },
-        {
-          "name": "SystemUpdate_17489_CD.zip",
-          "size": "116481109",
-          "format": "ZIP",
-          "sha1": "ac581f835aee9b1e54b212125677f7ece5708d6f",
-          "md5": "8dd16a27ccd825c9b515a1a81ecc4666"
-        },
-        {
-          "name": "SystemUpdate_17502_CD.zip",
-          "size": "116480811",
-          "format": "ZIP",
-          "sha1": "0f4f1b729f7eb32a60bebadc96406a4084ca6e55",
-          "md5": "9ee93a3458b939c222e1fc71a5a4b473"
-        },
-        {
-          "name": "SystemUpdate_17511_CD.zip",
-          "size": "116477860",
-          "format": "ZIP",
-          "sha1": "2514c94dfd11ca1882d3c2c65798358684d9acb3",
-          "md5": "1657f842efaf0d3100ab6c79aac479b7"
-        },
-        {
-          "name": "SystemUpdate_17526_CD.zip",
-          "size": "116476066",
-          "format": "ZIP",
-          "sha1": "2ab022024d8fc404397e80778ea3f54c267cb046",
-          "md5": "11ac4bd2f1baee2f25cf9fec91386239"
-        },
-        {
-          "name": "SystemUpdate_17544_CD.zip",
-          "size": "116484466",
-          "format": "ZIP",
-          "sha1": "19cf78701ca79dbe4e4f397e32c5da5405796f5c",
-          "md5": "71a7d9bf96a68dbe48feb34f034507cc"
-        },
-        {
-          "name": "SystemUpdate_17559_CD.zip",
-          "size": "116485962",
-          "format": "ZIP",
-          "sha1": "02da5078af44b5e78feca108a439c36ab6af1270",
-          "md5": "18a286e022f8d67051279336ce2817fc"
-        },
-        {
-          "name": "systemupdate.zip",
-          "size": "99783223",
-          "format": "ZIP",
-          "sha1": "8370a9d51d2eb59fc943969ba047e7c48a8a64cf",
-          "md5": "c49cd9667ba602addfd94f48005bcd63"
-        }
-      ]
-    },
-    {
-      "identifier": "xbox-360-system-update-17559-usb",
-      "url": "https://archive.org/details/xbox-360-system-update-17559-usb",
-      "metadata_ok": true,
-      "file_count": 6,
+      "file_count": 5,
       "relevant_files": [
         {
           "name": "SystemUpdate_17559_USB.zip",
@@ -924,39 +681,32 @@
           "md5": "dae8d4c690304c23da5d62508eeeb373"
         },
         {
-          "name": "xbox-360-system-update-17559-usb_archive.torrent",
-          "size": "6264",
+          "name": "system-update-17559-usb_202404_archive.torrent",
+          "size": "6247",
           "format": "Archive BitTorrent",
-          "sha1": "a695342941ce1d489edb13be71a92ad8e3bf9f10",
-          "md5": "6c8f541ab0ce596a2a30dfa7cf4cff03"
+          "sha1": "cbd3c0a68f3e01a8613c172f7a9f21fd3695f1b8",
+          "md5": "28ac59c3c07259564f41138234c6a3d2"
         },
         {
-          "name": "xbox-360-system-update-17559-usb_files.xml",
+          "name": "system-update-17559-usb_202404_files.xml",
           "size": "",
           "format": "Metadata",
           "sha1": "",
-          "md5": "b720fb991f853f6b1fd09f8117a6f838"
+          "md5": "d9d230913988aec0246221f39123c6c6"
         },
         {
-          "name": "xbox-360-system-update-17559-usb_meta.sqlite",
-          "size": "9216",
+          "name": "system-update-17559-usb_202404_meta.sqlite",
+          "size": "20480",
           "format": "Metadata",
-          "sha1": "4e0f82125c1d3873683c7450684911687f389e68",
-          "md5": "80b78ab1091e724425619fea506795fc"
+          "sha1": "0fd461683e0715c706ac10f5aebc7b3139d9c9cd",
+          "md5": "317482f5526c963871ef77af4c805ac2"
         },
         {
-          "name": "xbox-360-system-update-17559-usb_meta.xml",
-          "size": "797",
+          "name": "system-update-17559-usb_202404_meta.xml",
+          "size": "863",
           "format": "Metadata",
-          "sha1": "e8526b793220e0d7d81c3c350a10bad5d04e687e",
-          "md5": "24e614fa2eca07b87f2ed92d7bef2b79"
-        },
-        {
-          "name": "xbox-360-system-update-17559-usb_reviews.xml",
-          "size": "496",
-          "format": "Metadata",
-          "sha1": "f56696e2db9242d9e0c2a34f79b9a74b7d4a4d9a",
-          "md5": "cb23b46df5ef4de348e85bad61e9610e"
+          "sha1": "e56bb03a5fe00bb9e26c6b7aed969e22f5c3471c",
+          "md5": "0c916e851390e6a96cb56c86498753ac"
         }
       ]
     },
@@ -1151,11 +901,18 @@
       ]
     },
     {
-      "identifier": "system-update-17559-usb_202507",
-      "url": "https://archive.org/details/system-update-17559-usb_202507",
+      "identifier": "xbox-360-system-update-17559-cd-usb",
+      "url": "https://archive.org/details/xbox-360-system-update-17559-cd-usb",
       "metadata_ok": true,
-      "file_count": 5,
+      "file_count": 6,
       "relevant_files": [
+        {
+          "name": "SystemUpdate_17559_CD.zip",
+          "size": "116485962",
+          "format": "ZIP",
+          "sha1": "02da5078af44b5e78feca108a439c36ab6af1270",
+          "md5": "18a286e022f8d67051279336ce2817fc"
+        },
         {
           "name": "SystemUpdate_17559_USB.zip",
           "size": "115992188",
@@ -1164,32 +921,82 @@
           "md5": "dae8d4c690304c23da5d62508eeeb373"
         },
         {
-          "name": "system-update-17559-usb_202507_archive.torrent",
-          "size": "6247",
+          "name": "xbox-360-system-update-17559-cd-usb_archive.torrent",
+          "size": "10916",
           "format": "Archive BitTorrent",
-          "sha1": "c7537eaeb67f543d4de51f620f35ad10aa825348",
-          "md5": "f8d796e600871ec2c8041f22ab6fb45d"
+          "sha1": "802f595267d1e7df5b1f6ff3d64cc4bd714e81ad",
+          "md5": "cb6cd5af122945e0d83aaea076e605f1"
         },
         {
-          "name": "system-update-17559-usb_202507_files.xml",
+          "name": "xbox-360-system-update-17559-cd-usb_files.xml",
           "size": "",
           "format": "Metadata",
           "sha1": "",
-          "md5": "52eccaf4962ecff113f5f1ad5b988090"
+          "md5": "27d0db37b042f47da78a30799d285f38"
         },
         {
-          "name": "system-update-17559-usb_202507_meta.sqlite",
+          "name": "xbox-360-system-update-17559-cd-usb_meta.sqlite",
           "size": "20480",
           "format": "Metadata",
-          "sha1": "3e4a56a954faede73c4a964d5632b8e1b67ea9a7",
-          "md5": "ada7fccc303489418d1d25b669fbc74f"
+          "sha1": "00c9c1199a28871b8433c6c4bd3b7ec8efae77d2",
+          "md5": "eb1d92ab6f34087fd01d281125a97ed4"
         },
         {
-          "name": "system-update-17559-usb_202507_meta.xml",
-          "size": "736",
+          "name": "xbox-360-system-update-17559-cd-usb_meta.xml",
+          "size": "2220",
           "format": "Metadata",
-          "sha1": "e43fffa8700d2cf779943091bb744d817c0f8ad7",
-          "md5": "6f4346419b21bfebb1e0c911d97c716c"
+          "sha1": "a6ea6230b88a383f0e9a2ffcd73309f881df08da",
+          "md5": "45873290d1fe0ce338a4af6799bf2b1f"
+        }
+      ]
+    },
+    {
+      "identifier": "xbox-360-system-update-17559",
+      "url": "https://archive.org/details/xbox-360-system-update-17559",
+      "metadata_ok": true,
+      "file_count": 6,
+      "relevant_files": [
+        {
+          "name": "SystemUpdate_17559_CD.zip",
+          "size": "116485962",
+          "format": "ZIP",
+          "sha1": "02da5078af44b5e78feca108a439c36ab6af1270",
+          "md5": "18a286e022f8d67051279336ce2817fc"
+        },
+        {
+          "name": "SystemUpdate_17559_USB.zip",
+          "size": "115992188",
+          "format": "ZIP",
+          "sha1": "3e3cf2908656adf666ddc771aceefc3496e39195",
+          "md5": "dae8d4c690304c23da5d62508eeeb373"
+        },
+        {
+          "name": "xbox-360-system-update-17559_archive.torrent",
+          "size": "10823",
+          "format": "Archive BitTorrent",
+          "sha1": "1abb90f403b39c43558a682939cab80c91342e41",
+          "md5": "395813f8ec1f6783a25e79d8fbcc17a1"
+        },
+        {
+          "name": "xbox-360-system-update-17559_files.xml",
+          "size": "",
+          "format": "Metadata",
+          "sha1": "",
+          "md5": "611e2df79c4d972c926c86f70c4936f6"
+        },
+        {
+          "name": "xbox-360-system-update-17559_meta.sqlite",
+          "size": "61440",
+          "format": "Metadata",
+          "sha1": "04ee3c3e1ebc804e5c5e1e96fe2c84f3fbe76a74",
+          "md5": "a1148c01ebb7c9c1d492fea3e983add2"
+        },
+        {
+          "name": "xbox-360-system-update-17559_meta.xml",
+          "size": "7400",
+          "format": "Metadata",
+          "sha1": "227595bda06772a4bf161c7847eafa06c723e450",
+          "md5": "620f236463d738db18fb4f402893e2e4"
         }
       ]
     }
