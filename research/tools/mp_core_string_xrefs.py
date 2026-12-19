@@ -36,6 +36,44 @@ def main():
     image,meta=decode(raw,a.lzx)
     if meta["image_base"]!=BASE or meta["sha256"]!=IMAGE_SHA or len(image)!=SIZE:
         raise SystemExit("MP.Core decoded identity mismatch")
+
+    # Resolve imported dashboard ordinals against the exact retail 17559
+    # dashboard export directory. These are import ordinals, not guessed APIs.
+    from analyze_decoded import ordinal_exports, pe_info
+    from xex import parse as parse_xex
+    dash_path=a.upstream/"originals/x360/Xbox360-Metro-V2-17559/dashboard-archive/dash.xex"
+    dash_raw=dash_path.read_bytes()
+    DASH_SHA="3ad8f38d070eaf63cadac0697e3e8802c565cbfd0825a485347c5d718014f927"
+    if sha(dash_raw)!=DASH_SHA:
+        raise SystemExit("dashboard source SHA-256 mismatch")
+    dash_image,dash_meta=decode(dash_raw,a.lzx)
+    if dash_meta["image_base"]!=0x92000000 or dash_meta["sha256"]!="06a8446849184331dc1b513a894c08ad3f160dcec8473f70cdcae9f54b7c86f9":
+        raise SystemExit("dashboard decoded identity mismatch")
+    dash_exports=dict(ordinal_exports(dash_image,dash_meta["image_base"],dash_raw))
+    dash_pe=pe_info(dash_image,dash_meta["image_base"])
+    dash_funcs=dash_pe.pop("functions")
+    requested_imports={
+        0x9EC48938:0x2C87, 0x9EC48688:0x2C28,
+        0x9EC48678:0x2C51, 0x9EC48978:0x2C32
+    }
+    dash_function_starts=[f[0] for f in dash_funcs]
+    resolved=[]
+    for stub,ordinal in requested_imports.items():
+        if ordinal not in dash_exports:
+            raise SystemExit(f"dashboard export ordinal 0x{ordinal:04X} missing")
+        target=dash_exports[ordinal]
+        idx=bisect.bisect_right(dash_function_starts,target)-1
+        containing=None
+        if idx>=0:
+            fs,fz,fp=dash_funcs[idx]
+            if fs<=target<fs+fz:
+                containing={"start":f"0x{fs:08X}","size":fz,"offset":target-fs}
+        resolved.append({"mp_core_import_stub":f"0x{stub:08X}",
+          "dashboard_ordinal":f"0x{ordinal:04X}","dashboard_target":f"0x{target:08X}",
+          "containing_pdata_function":containing})
+    (a.output/"mp-core-dashboard-imports.json").write_text(json.dumps({
+      "dashboard_source_sha256":sha(dash_raw),"dashboard_decoded_sha256":dash_meta["sha256"],
+      "dashboard_image_base":f"0x{dash_meta['image_base']:08X}","imports":resolved},indent=2)+"\\n",encoding="utf-8")
     pe=pe_info(image,BASE); funcs=pe.pop("functions")
     md=Cs(CS_ARCH_PPC,CS_MODE_32|CS_MODE_BIG_ENDIAN); md.detail=True; md.skipdata=True
 
