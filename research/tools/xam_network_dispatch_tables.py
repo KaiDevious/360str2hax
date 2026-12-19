@@ -115,7 +115,10 @@ HELPERS = {
 }
 TABLE_BASE = 0x81AC7C38
 DASHBOARD_WRAPPER_INDEX = 1
-XML_RESPONSE_VTABLE = 0x815F0B1C
+XML_RESPONSE_VTABLES = {
+    0x815F0B1C: "XML response/download object vtable",
+    0x815F0B78: "secondary XML response object vtable",
+}
 
 def digest(data):
     return hashlib.sha256(data).hexdigest()
@@ -227,25 +230,35 @@ def main():
             "function": containing(value) if value is not None else None
         })
 
-    # The XML response object's initializer installs this vtable at +0.
-    # Resolve its static entries separately from the runtime HTTP handle registry.
-    xml_vtable_entries = []
-    for index in range(16):
-        address = XML_RESPONSE_VTABLE + index * 4
-        offset = address - base
-        value = int.from_bytes(image[offset:offset+4], "big") if 0 <= offset <= len(image)-4 else None
-        xml_vtable_entries.append({
-            "slot": index,
-            "entry_address": f"0x{address:08X}",
-            "value": f"0x{value:08X}" if value is not None else None,
-            "function": containing(value) if value is not None else None,
-            "xam_export_ordinal_match": (
-                {"ordinal": f"0x{value:04X}", "address": f"0x{exports[value]:08X}",
-                 "function": containing(exports[value])}
-                if value is not None and value in exports else None
-            ),
-            "disassembly": window(value, 160) if value is not None and base <= value < base + len(image) else []
-        })
+    # Resolve both XML-related vtables. Disassemble resolved export addresses,
+    # not the small ordinal values stored in the vtable.
+    xml_vtables = {}
+    for vtable_base, vtable_label in XML_RESPONSE_VTABLES.items():
+        entries = []
+        for index in range(16):
+            address = vtable_base + index * 4
+            offset = address - base
+            value = int.from_bytes(image[offset:offset+4], "big") if 0 <= offset <= len(image)-4 else None
+            match = None
+            if value is not None and value in exports:
+                resolved = exports[value]
+                resolved_fn = containing(resolved)
+                match = {
+                    "ordinal": f"0x{value:04X}",
+                    "address": f"0x{resolved:08X}",
+                    "function": resolved_fn,
+                    "disassembly": window(resolved, resolved_fn["size"] if resolved_fn else 192)
+                }
+            entries.append({
+                "slot": index,
+                "entry_address": f"0x{address:08X}",
+                "value": f"0x{value:08X}" if value is not None else None,
+                "function": containing(value) if value is not None else None,
+                "xam_export_ordinal_match": match,
+                "disassembly": window(value, 160) if value is not None and base <= value < base + len(image) else []
+            })
+        xml_vtables[f"0x{vtable_base:08X}"] = {"label": vtable_label, "entries": entries}
+    xml_vtable_entries = xml_vtables["0x815F0B1C"]["entries"]
 
     selected = next((x for x in table_entries if x["dispatch_index"] == DASHBOARD_WRAPPER_INDEX), None)
     helper_records = []
@@ -266,7 +279,8 @@ def main():
         "dashboard_wrapper_dispatch_index": DASHBOARD_WRAPPER_INDEX,
         "dashboard_wrapper_selected_entry": selected,
         "dispatch_table_entries": table_entries,
-        "xml_response_vtable": f"0x{XML_RESPONSE_VTABLE:08X}",
+        "xml_response_vtables": xml_vtables,
+        "xml_response_vtable": "0x815F0B1C",
         "xml_response_vtable_entries": xml_vtable_entries,
         "dispatch_table_xrefs": table_xrefs,
         "api_windows": api_records,
@@ -274,7 +288,7 @@ def main():
         "limitations": [
             "The table base and dashboard index are derived from the verified XAM and dashboard disassemblies; table entries are static pointers, not proof of runtime selection.",
             "Some exports have no PDATA record, so bounded windows are shown rather than claiming a full function boundary.",
-            "The XML response vtable entries are static image pointers; virtual call sites and runtime object reachability must still be confirmed.",
+            "The XML-related vtable entries are static image data; ordinal matches are disassembled at resolved export addresses, but virtual call sites and runtime object reachability must still be confirmed.",
             "No request or response is injected; no vulnerability is established by a dispatcher or function pointer alone."
         ]
     }
@@ -314,6 +328,21 @@ def main():
         for ins in item["disassembly"]:
             lines.append(f"{ins['address']}  {ins['mnemonic']:<8} {ins['operands']}")
         lines.append("~~~")
+    for vtable_address, vtable_data in xml_vtables.items():
+        lines += ["", f"## {vtable_data['label']} ({vtable_address})", "",
+                  "| Slot | Stored value | Resolved export | PDATA function |",
+                  "|---:|---:|---:|---|"]
+        for entry in vtable_data["entries"]:
+            match = entry.get("xam_export_ordinal_match")
+            fn = match.get("function") if match else None
+            resolved_address = match["address"] if match else "—"
+            fn_start = fn["start"] if fn else ("not in PDATA" if match else "—")
+            lines.append(f"| {entry['slot']} | {entry['value'] or '—'} | {resolved_address} | {fn_start} |")
+            if match:
+                lines += ["", "~~~asm"]
+                for ins in match["disassembly"]:
+                    lines.append(f"{ins['address']}  {ins['mnemonic']:<8} {ins['operands']}")
+                lines.append("~~~")
     for item in helper_records:
         if not item["disassembly"]: continue
         lines += ["", f"## {item['label']} ({item['address']})",
