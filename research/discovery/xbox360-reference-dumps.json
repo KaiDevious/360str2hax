@@ -1,0 +1,357 @@
+{
+  "generated_utc": "2026-12-19T16:46:26.300118+00:00",
+  "queries": [
+    "Xbox 360 NAND dump",
+    "Xbox 360 full flash dump",
+    "Xbox 360 dashboard 17559",
+    "Xbox 360 system update 17559",
+    "Xbox 360 filesystem dump"
+  ],
+  "results": [
+    {
+      "query": "Xbox 360 NAND dump",
+      "site": "Internet Archive",
+      "domain": "archive.org",
+      "title": "github.com-Byrom90-XeUnshackle_-_2025-04-04_21-50-19",
+      "identifier": "github.com-Byrom90-XeUnshackle_-_2025-04-04_21-50-19",
+      "url": "https://archive.org/details/github.com-Byrom90-XeUnshackle_-_2025-04-04_21-50-19",
+      "description": "Custom Xbox 360 app designed to be used with the Xbox360BadUpdate exploit. Applies a set of HV/Kernel patches & loads the Dashlaunch system module (launch.xex). XeUnshackle Custom Xbox 360 application designed to be used with the Xbox360BadUpdate exploit. [!IMPORTANT] THIS APP IS RELEASED AS IS. YOU ARE RESPONSIBLE FOR WHAT YOU CHOOSE TO LOAD AND ANY NEGATIVE EFFECTS THAT MAY COME AS A RESULT. THIS IS NOT A PERMANENT SOFTMOD! Your console will return to an unmodified state when powered off or re",
+      "media_type": "software",
+      "payload_downloaded": false
+    },
+    {
+      "query": "Xbox 360 NAND dump",
+      "site": "Internet Archive",
+      "domain": "archive.org",
+      "title": "(RARE) NXE 2.0.7342.0 Dashboard NAND Dump",
+      "identifier": "nxe7342-nand",
+      "url": "https://archive.org/details/nxe7342-nand",
+      "description": "Dumped from an XDK Remote Recovery EXE. I've tried to research a lot about this version of the dashboard (2.0.7342.0), but no results at all about it, except 2 of them, one being from TCRF (The Cutting Room Floor), and another being from OGXbox.com, where it just showed all Xbox 360 Kernel Revisions. There are no downloads for it available. It is apparently a pre-release dashboard. Also compatible with Xenia!",
+      "media_type": "software",
+      "payload_downloaded": false
+    },
+    {
+      "query": "Xbox 360 NAND dump",
+      "site": "Internet Archive",
+      "domain": "archive.org",
+      "title": "Xbox 360 2.0.17700.0 XDK Dump",
+      "identifier": "xbox-360-2.0.17700.0-xdk-dump",
+      "url": "https://archive.org/details/xbox-360-2.0.17700.0-xdk-dump",
+      "description": "This is a dump of an Xbox 360 TED XDK console that was sent to me. It had a Tonasket motherboard and 2.0.17700.0 kernel. There are two bad blocks seemingly. The CPU key is included. The nand is patched with a bogus KeyVault at the request of the owner.",
+      "media_type": "software",
+      "payload_downloaded": false
+    },
+    {
+      "query": "Xbox 360 full flash dump",
+      "site": "Internet Archive",
+      "domain": "archive.org",
+      "title": "Starwars Battlefront III fixes by the FreeRadicalArchive Discord + save for xbox360",
+      "identifier": "starwars-battlefront-iii-fixes-by-the-freeradicalarchive-discord",
+      "url": "https://archive.org/details/starwars-battlefront-iii-fixes-by-the-freeradicalarchive-discord",
+      "description": "The Folder called Data is the fix for varius functions of the game, and was posted by cocco1960 on the https://discord.gg/4gJZTtB8HR\u00a0 Here are the release notes for the DATA fix: BFIII Fix Pack and AI Patch (Experimental) Hotfix A dump of in progress tweaks and patches regarding gameplay and maps. Being a dump from the git repo, it includes also stuff not intended to be in a release as well although most of it is completely harmless. Following gameplay has been tweaked: - Fixed AI (Meaning they ",
+      "media_type": "software",
+      "payload_downloaded": false
+    },
+    {
+      "query": "Xbox 360 full flash dump",
+      "site": "Internet Archive",
+      "domain": "archive.org",
+      "title": "ABSOLUTE MASTERPEICES FINALE MASTER LIST",
+      "identifier": "screenshot-20260714-171335-gallery",
+      "url": "https://archive.org/details/screenshot-20260714-171335-gallery",
+      "description": "For thumbnails: https://www.tunemymusic.com/share/JpWn3RDqXc Master List #,title,videoUrl,videoId,publishedAt,position 1,'zellig overdose,https://www.youtube.com/watch?v=fy0joUInAkA&list=PLYYP2WOYUFTQ&index=1,fy0joUInAkA,2024-08-01T23:07:59Z,0 2,Poggers,https://www.youtube.com/watch?v=ncA_dDgHlHI&list=PLYYP2WOYUFTQ&index=2,ncA_dDgHlHI,2020-11-27T20:55:36Z,1 3,[SFM] Wah,https://www.youtube.com/watch?v=guUwst-d2P4&list=PLYYP2WOYUFTQ&index=3,guUwst-d2P4,2025-09-26T15:13:02Z,2 4,\"No Drank, No Coke\",",
+      "media_type": "image",
+      "payload_downloaded": false
+    },
+    {
+      "query": "Xbox 360 full flash dump",
+      "site": "Internet Archive",
+      "domain": "archive.org",
+      "title": "Audio CD (Part 1) - Redump.info",
+      "identifier": "audio_cd_part1",
+      "url": "https://archive.org/details/audio_cd_part1",
+      "description": "Dat: Audio CD - Datfile (5603) (2024-08-09 19-32-55) Updated: 2024-08-10 21:12:41 MIA: Age of Empires III (Poland) (Plyta audio z muzyka z gry) (PC Game Bundle) Akasen Gairo - Shokai Tokuten Original Soundtrack - Gekichuu Gakkyokushuu (Japan) (PC Game Bundle) Akumajou Dracula - MIDI Collection (Japan) Alan Wake (Japan) (Audio Disc) (Xbox 360 Game Bundle) Alice Gear Aegis EDM Arrange Album - Electric Dance DE Narukozaka 2.5 After Party (Japan) Alice Gear Aegis EDM Arrange Album - Electric-Dance D",
+      "media_type": "software",
+      "payload_downloaded": false
+    },
+    {
+      "query": "Xbox 360 full flash dump",
+      "site": "Internet Archive",
+      "domain": "archive.org",
+      "title": "My Little Pony and fedora data",
+      "identifier": "DnWa59Y7DnnQcQyu",
+      "url": "https://archive.org/details/DnWa59Y7DnnQcQyu",
+      "description": "Probably from http://pbooru.com/index.php?page=post&s=view&id=171168 > http://*.ext This file was stored at \"Volume in drive H is My Passport \\ Volume Serial Number is 1093-F3E8\" > \"H:\\pb\\ponibooru\\171001-172000\\171168 - bronycon fedora_invasion shitstorm so_many_wonders so_much_butthurt sorry.jpg\" File found via dir and findstr: H:\\pb>dir /s/b|findstr /c:\"fedora_\" H:\\pb\\ponibooru\\171001-172000\\171168 - bronycon fedora_invasion shitstorm so_many_wonders so_much_butthurt sorry.jpg H:\\pb> I think ",
+      "media_type": "image",
+      "payload_downloaded": false
+    },
+    {
+      "query": "Xbox 360 dashboard 17559",
+      "site": "Internet Archive",
+      "domain": "archive.org",
+      "title": "github.com-kmx360-Xbox360BadUpdate_-_2025-08-05_21-32-34",
+      "identifier": "github.com-kmx360-Xbox360BadUpdate_-_2025-08-05_21-32-34",
+      "url": "https://archive.org/details/github.com-kmx360-Xbox360BadUpdate_-_2025-08-05_21-32-34",
+      "description": "Software only hypervisor exploit for Xbox 360 Bad Update is a non-persistent software only hypervisor exploit for Xbox 360 that works on the latest (17559) software version. This repository contains the exploit files that can be used on an Xbox 360 console to run unsigned code. This exploit can be triggered using one of the following games:- Tony Hawk's American Wasteland (NTSC/PAL/RF see here for how to identify your version/region)- Rock Band Blitz (trial or full game, see here for more inform",
+      "media_type": "software",
+      "payload_downloaded": false
+    },
+    {
+      "query": "Xbox 360 dashboard 17559",
+      "site": "Internet Archive",
+      "domain": "archive.org",
+      "title": "github.com-grimdoomer-Xbox360BadUpdate_-_2025-08-12_23-46-49",
+      "identifier": "github.com-grimdoomer-Xbox360BadUpdate_-_2025-08-12_23-46-49",
+      "url": "https://archive.org/details/github.com-grimdoomer-Xbox360BadUpdate_-_2025-08-12_23-46-49",
+      "description": "Software only hypervisor exploit for Xbox 360 Bad Update is a non-persistent software only hypervisor exploit for Xbox 360 that works on the latest (17559) software version. This repository contains the exploit files that can be used on an Xbox 360 console to run unsigned code. This exploit can be triggered using one of the following games:- Tony Hawk's American Wasteland (NTSC/PAL/RF see here for how to identify your version/region)- Rock Band Blitz (trial or full game, see here for more inform",
+      "media_type": "software",
+      "payload_downloaded": false
+    },
+    {
+      "query": "Xbox 360 dashboard 17559",
+      "site": "Internet Archive",
+      "domain": "archive.org",
+      "title": "Xbox 360 - System Updates - su20076000_00000000",
+      "identifier": "su20076000_00000000",
+      "url": "https://archive.org/details/su20076000_00000000",
+      "description": "All known Xbox 360 System Update files (su20076000_00000000, signed for retail consoles). Obtained from Xbox Live, Online PC downloads, Game Discs, Microsoft CDN, Dashboard Betas, and more. When there are two variants, this repo stores the PIRS-signed variant of the SU (but stores LIVE-signed files if they are the only build available). For the LIVE-signed variants, see\u00a0https://archive.org/details/xbox-360-system-update-live-files WANTED: 2808, 2857 build size crc32 md5 sha1 2241 1675264 e13ca65",
+      "media_type": "data",
+      "payload_downloaded": false
+    },
+    {
+      "query": "Xbox 360 dashboard 17559",
+      "site": "Internet Archive",
+      "domain": "archive.org",
+      "title": "xeBuild Retail Files Pack (Dash Builds 6683 - 17559)",
+      "identifier": "x360xebuilds",
+      "url": "https://archive.org/details/x360xebuilds",
+      "description": "Collection of 41 xeBuild dashboard folders ready to be placed in your J-Runner These builds contain only Retail.ini Included Dashboards (41 Builds): Late Blades: \u00a0 6683, 6690, 6717, 6770\u00a0 NXE / Kinect Era: 7258, 7356, 7357, 7363, 7371, 8495, 8496, 8498, 8507, 8955, 9199, 12611, 12625, 13146, 13599, 13604 Metro V1 & V2: 14699, 14717, 14719, 15574, 16197, 16202, 16203, 16537, 16547, 16747, 16756, 16767, 17148, 17150, 17349, 17489, 17502, 17511, 17526, 17544, 17559",
+      "media_type": "data",
+      "payload_downloaded": false
+    },
+    {
+      "query": "Xbox 360 dashboard 17559",
+      "site": "Internet Archive",
+      "domain": "archive.org",
+      "title": "Xbox 360 Dashboard 2.0.17559.0 USB",
+      "identifier": "system-update-17559-usb",
+      "url": "https://archive.org/details/system-update-17559-usb",
+      "description": "Ultima actualizaci\u00f3n del dashboard para la consola XBOX 360 descargada de la pagina oficial. Pueden tambi\u00e9n descargarla desde la p\u00e1gina oficial de Microsoft. https://support.xbox.com/en-US/help/xbox-360/console/system-updates-info",
+      "media_type": "software",
+      "payload_downloaded": false
+    },
+    {
+      "query": "Xbox 360 dashboard 17559",
+      "site": "Internet Archive",
+      "domain": "archive.org",
+      "title": "COD XBOGS FREESIXTY NX 1",
+      "identifier": "cod-xbogs-freesixty-nx-1",
+      "url": "https://archive.org/details/cod-xbogs-freesixty-nx-1",
+      "description": "Call of Duty Xbox 360 NX1",
+      "media_type": "software",
+      "payload_downloaded": false
+    },
+    {
+      "query": "Xbox 360 system update 17559",
+      "site": "Internet Archive",
+      "domain": "archive.org",
+      "title": "Xbox 360 System Update 17559 USB",
+      "identifier": "system-update-17559-usb_202609",
+      "url": "https://archive.org/details/system-update-17559-usb_202609",
+      "description": "Xbox 360 System Update 17559 with Avatars",
+      "media_type": "software",
+      "payload_downloaded": false
+    },
+    {
+      "query": "Xbox 360 system update 17559",
+      "site": "Internet Archive",
+      "domain": "archive.org",
+      "title": "Xbox 360 System Update 2.0.17559.0",
+      "identifier": "xbox-360-system-update-17559",
+      "url": "https://archive.org/details/xbox-360-system-update-17559",
+      "description": "Xbox 360 System Update 2.0.17559.0 (November 12th, 2019) USB Install Plug your USB flash drive into a USB port on your computer. Format USB to FAT32 Unzip \"SystemUpdate_17559_USB.zip\" Copy the contents of the .zip file to the root directory of your USB flash drive (for example, E:\\). Unplug the USB flash drive from your computer. Plug the flash drive into a USB port on your Xbox 360 console. Restart the console. When the console restarts, the installation program starts automatically. When promp",
+      "media_type": "software",
+      "payload_downloaded": false
+    },
+    {
+      "query": "Xbox 360 system update 17559",
+      "site": "Internet Archive",
+      "domain": "archive.org",
+      "title": "Xbox 360 - System Update CDs",
+      "identifier": "xbox-360-system-update-cd",
+      "url": "https://archive.org/details/xbox-360-system-update-cd",
+      "description": "PIRS-format system update files for Xbox 360 distributed by Microsoft for burning onto a CD to update a console offline. The CD zip for build 13604 is missing, but the files (other than default.xex) should match the corresponding USB zip here: https://archive.org/details/xbox-360-system-update-zip The default.xex file for 13604 may match 13599 or 14699, or may be unique. The CD zip for build 14719 is also missing, but the files will match the corresponding USB zip, and the default.xex file will ",
+      "media_type": "software",
+      "payload_downloaded": false
+    },
+    {
+      "query": "Xbox 360 system update 17559",
+      "site": "Internet Archive",
+      "domain": "archive.org",
+      "title": "Xbox 360 System Update 2.0.17559.0 (USB)",
+      "identifier": "xbox-360-system-update-17559-usb",
+      "url": "https://archive.org/details/xbox-360-system-update-17559-usb",
+      "description": "Xbox 360 System Update 2.0.17559.0 (USB)",
+      "media_type": "software",
+      "payload_downloaded": false
+    },
+    {
+      "query": "Xbox 360 system update 17559",
+      "site": "Internet Archive",
+      "domain": "archive.org",
+      "title": "Xbox 360 - System Update ZIPs",
+      "identifier": "xbox-360-system-update-zip",
+      "url": "https://archive.org/details/xbox-360-system-update-zip",
+      "description": "PIRS-format system update files for Xbox 360 distributed by Microsoft for running from a USB. The below URLs (some are still live) are the origin of these files: http://download.microsoft.com/download/8/f/4/8f456817-e264-4207-9b95-6efc990fee98/SystemUpdate_17559_USB.zip http://download.microsoft.com/download/2/e/4/2e457a41-d7d5-4403-888e-07d9a3a914aa/SystemUpdate_17544_USB.zip http://download.microsoft.com/download/F/F/4/FF41F147-CE31-4665-A71B-83F00C0940B8/SystemUpdate_17526_USB.zip http://down",
+      "media_type": "software",
+      "payload_downloaded": false
+    },
+    {
+      "query": "Xbox 360 system update 17559",
+      "site": "Internet Archive",
+      "domain": "archive.org",
+      "title": "x360 System Update 17559",
+      "identifier": "system-update-17559-usb_202507",
+      "url": "https://archive.org/details/system-update-17559-usb_202507",
+      "description": "Official system update 17559",
+      "media_type": "software",
+      "payload_downloaded": false
+    },
+    {
+      "query": "Xbox 360 system update 17559",
+      "site": "Internet Archive",
+      "domain": "archive.org",
+      "title": "Xbox 360 System Update 2.0.17559.0 (CD or DVD)",
+      "identifier": "xbox-360-system-update-17559-cd-or-dvd",
+      "url": "https://archive.org/details/xbox-360-system-update-17559-cd-or-dvd",
+      "description": "Xbox 360 System Update 2.0.17559.0 (CD or DVD)",
+      "media_type": "software",
+      "payload_downloaded": false
+    },
+    {
+      "query": "Xbox 360 system update 17559",
+      "site": "Internet Archive",
+      "domain": "archive.org",
+      "title": "XBox 360 System Update 17559 CD + USB",
+      "identifier": "xbox-360-system-update-17559-cd-usb",
+      "url": "https://archive.org/details/xbox-360-system-update-17559-cd-usb",
+      "description": "CD + USB downloads of the 17559 (12 November 2019) update for Xbox 360. These files are provided so that users of Xbox 360 consoles may update their console after the updates are no longer available from Microsoft. This is important because certain games will not play without the latest system software. This is not intended to be used for piracy or for any other means. The iPhone 4S isn't, and hasn't been supported by Apple for a very long time, and no longer receives any updates. These images a",
+      "media_type": "software",
+      "payload_downloaded": false
+    },
+    {
+      "query": "Xbox 360 system update 17559",
+      "site": "Internet Archive",
+      "domain": "archive.org",
+      "title": "System Update 17559 for Xbox 360 (offline USB)",
+      "identifier": "system-update-17559-usb_202404",
+      "url": "https://archive.org/details/system-update-17559-usb_202404",
+      "description": "The latest public version of the Xbox 360 system software is 2.0.17559.0, which was released on November 12, 2019",
+      "media_type": "software",
+      "payload_downloaded": false
+    },
+    {
+      "query": "Xbox 360 filesystem dump",
+      "site": "Internet Archive",
+      "domain": "archive.org",
+      "title": "github.com-aaru-dps-Aaru_-_2025-09-08_01-05-12",
+      "identifier": "github.com-aaru-dps-Aaru_-_2025-09-08_01-05-12",
+      "url": "https://archive.org/details/github.com-aaru-dps-Aaru_-_2025-09-08_01-05-12",
+      "description": "Aaru Data Preservation Suite Aaru Data Preservation Suite v6.0.0-alpha.11 Aaru Copyright \u00a9 2011-2025 Natalia Portillo claunia@claunia.com You can see user documentation here Aaru is a fully featured media dump management solution. You usually know media dumps as disc images, disk images, tapeimages, etc. With Aaru you can identify a media dump, extract files from it (for supported filesystems), compare two of them, createthem from real media using the appropriate drive, create a sidecar metadata",
+      "media_type": "software",
+      "payload_downloaded": false
+    },
+    {
+      "query": "Xbox 360 filesystem dump",
+      "site": "Internet Archive",
+      "domain": "archive.org",
+      "title": "Xbox 360 January 2010 Version .06 Media Set: X16-75583 MTE Retail Test Disk",
+      "identifier": "xbox-360-january-2010-version-.06-media-set-x16-75583-mte-retail-test-disk",
+      "url": "https://archive.org/details/xbox-360-january-2010-version-.06-media-set-x16-75583-mte-retail-test-disk",
+      "description": "Xbox 360 January 2010 Version .06 Media Set: X16-75583 MTE Retail Test Disk - FTP File Capture Total files: 5580 Total directories: 267 Total bytes: 6810420099 Capture method: The contents represented here are a logical file capture copied from the mounted disc over FTP. This is not a sector-level optical disc image and should not be described as an ISO, redump, or raw disc dump. Known limitations: - Physical sector layout, lead-in/lead-out data, security sectors, filesystem metadata outside the",
+      "media_type": "software",
+      "payload_downloaded": false
+    },
+    {
+      "query": "Xbox 360 filesystem dump",
+      "site": "Internet Archive",
+      "domain": "archive.org",
+      "title": "github.com-aaru-dps-Aaru_-_2025-04-24_15-21-34",
+      "identifier": "github.com-aaru-dps-Aaru_-_2025-04-24_15-21-34",
+      "url": "https://archive.org/details/github.com-aaru-dps-Aaru_-_2025-04-24_15-21-34",
+      "description": "Aaru Data Preservation Suite Aaru Data Preservation Suite v6.0.0-alpha10 Aaru Copyright \u00a9 2011-2025 Natalia Portillo claunia@claunia.com You can see user documentation here Aaru is a fully featured media dump management solution. You usually know media dumps as disc images, disk images, tapeimages, etc. With Aaru you can identify a media dump, extract files from it (for supported filesystems), compare two of them, createthem from real media using the appropriate drive, create a sidecar metadata ",
+      "media_type": "software",
+      "payload_downloaded": false
+    },
+    {
+      "query": "Xbox 360 NAND dump",
+      "site": "GitHub",
+      "domain": "github.com",
+      "title": "DaCukiMonsta/PNdumper",
+      "url": "https://github.com/DaCukiMonsta/PNdumper",
+      "description": "A tool to dump Xbox 360 part numbers from a directory of NAND dumps. This information can then be contributed to the 360 part numbers community database project.",
+      "stars": 2,
+      "payload_downloaded": false
+    },
+    {
+      "query": "Xbox 360 NAND dump",
+      "site": "GitHub",
+      "domain": "github.com",
+      "title": "fox-two/360nandtool",
+      "url": "https://github.com/fox-two/360nandtool",
+      "description": "Simple tool to dump/write the Xbox 360 NAND using GPIO pins",
+      "stars": 0,
+      "payload_downloaded": false
+    },
+    {
+      "query": "Xbox 360 NAND dump",
+      "site": "GitHub",
+      "domain": "github.com",
+      "title": "BestPig/fcrt-eXtractor",
+      "url": "https://github.com/BestPig/fcrt-eXtractor",
+      "description": "Extract fcrt.bin and fcrt.bin.meta from Xbox 360 Slim nand dump.",
+      "stars": 1,
+      "payload_downloaded": false
+    },
+    {
+      "query": "Xbox 360 dashboard 17559",
+      "site": "GitHub",
+      "domain": "github.com",
+      "title": "HandsomeHeise/xbox360-dashboard-research",
+      "url": "https://github.com/HandsomeHeise/xbox360-dashboard-research",
+      "description": "Xbox 360 Retail 17559 dashboard XUI research, native integration contracts and original teaching examples",
+      "stars": 0,
+      "payload_downloaded": false
+    },
+    {
+      "query": "Xbox 360 dashboard 17559",
+      "site": "GitHub",
+      "domain": "github.com",
+      "title": "panathias/dashboard",
+      "url": "https://github.com/panathias/dashboard",
+      "description": "Trynna recreate the xbox 360 17559 metro dashboard.",
+      "stars": 0,
+      "payload_downloaded": false
+    },
+    {
+      "query": "Xbox 360 dashboard 17559",
+      "site": "GitHub",
+      "domain": "github.com",
+      "title": "Angelpro09xd/xbox360-17559-Kernel",
+      "url": "https://github.com/Angelpro09xd/xbox360-17559-Kernel",
+      "description": "Undecripted Kernel of Xbox360 Dashboard 17559",
+      "stars": 0,
+      "payload_downloaded": false
+    },
+    {
+      "query": "Xbox 360 dashboard 17559",
+      "site": "GitHub",
+      "domain": "github.com",
+      "title": "OfficialImperiumDSC/Xbox360-BadUpdate-all-files",
+      "url": "https://github.com/OfficialImperiumDSC/Xbox360-BadUpdate-all-files",
+      "description": "Here is a collection of all the needed files to Mod the Xbox 360 for Dashboard 2.0.17559.0 I will try to keep this as up to date as possible",
+      "stars": 4,
+      "payload_downloaded": false
+    }
+  ]
+}
