@@ -37,6 +37,17 @@ HELPERS = {
     0x81778718: "XML download response object release helper",
     0x81777B50: "XML download object release helper",
     0x817789C8: "XML download transfer stop helper",
+    0x8176BEF8: "XML download session/handle validation",
+    0x8176BC90: "XML download request creation",
+    0x8176BCD8: "XML download request configuration",
+    0x8176BCC0: "XML download response/request setup",
+    0x8176C138: "XML download callback/receive setup",
+    0x8176BE10: "XML download response metadata query",
+    0x8176BD80: "XML download request send",
+    0x8176BCA8: "XML download handle close/release",
+    0x8176C020: "XML download session cleanup",
+    0x81776B48: "XML download object constructor",
+    0x81777AB0: "XML download secondary object constructor",
 }
 TABLE_BASE = 0x81AC7C38
 DASHBOARD_WRAPPER_INDEX = 1
