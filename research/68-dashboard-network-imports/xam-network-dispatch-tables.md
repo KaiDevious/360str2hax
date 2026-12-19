@@ -20433,6 +20433,47 @@
 0x81778710  blr      
 ~~~
 
+## XML download continue/read-and-parse implementation (0x817784E0)
+- PDATA function: 0x817784E0
+
+~~~asm
+0x817784E0  mflr     r12
+0x817784E4  stw      r12, -8(r1)
+0x817784E8  std      r31, -0x10(r1)
+0x817784EC  stwu     r1, -0x60(r1)
+0x817784F0  mr       r31, r3
+0x817784F4  lwz      r3, 0x948(r3)
+0x817784F8  cmpwi    cr6, r3, 1
+0x817784FC  bne      cr6, 0x81778558
+0x81778500  addi     r3, r31, 0x904
+0x81778504  bl       0x81778a48
+0x81778508  cmpwi    r3, 0
+0x8177850C  beq      0x8177851c
+0x81778510  cmpwi    cr6, r3, 1
+0x81778514  bne      cr6, 0x81778548
+0x81778518  b        0x81778558
+0x8177851C  lwz      r11, 0x944(r31)
+0x81778520  cmplwi   cr6, r11, 0
+0x81778524  bne      cr6, 0x81778534
+0x81778528  lis      r3, -0x7ff9
+0x8177852C  ori      r3, r3, 0x45d
+0x81778530  b        0x81778548
+0x81778534  lwz      r10, 0x954(r31)
+0x81778538  cmplw    cr6, r10, r11
+0x8177853C  beq      cr6, 0x81778550
+0x81778540  lis      r3, -0x7ff9
+0x81778544  ori      r3, r3, 0xb
+0x81778548  stw      r3, 0x948(r31)
+0x8177854C  b        0x81778558
+0x81778550  li       r11, 0
+0x81778554  stw      r11, 0x948(r31)
+0x81778558  addi     r1, r1, 0x60
+0x8177855C  lwz      r12, -8(r1)
+0x81778560  mtlr     r12
+0x81778564  ld       r31, -0x10(r1)
+0x81778568  blr      
+~~~
+
 ## XML download continue export implementation (0x817769B8)
 - PDATA function: not in PDATA
 
