@@ -1,0 +1,493 @@
+{
+  "target": "Xbox 360 retail XAM 17559",
+  "pirs_source_sha256": "8119312192ad3ac41345336c6302a97bc471af2ab6689f04ffe92e9e07bc7c45",
+  "xam_source_sha256": "78b3dbd8ae866f4258f5444205486ea9f8451afaa30f469c875dcf345f828467",
+  "xam_decoded_sha256": "f9e44cd6f4b04875ddc5a3b8fd519785ba2b0488b1c4622f818b740ba4064313",
+  "image_base": "0x815F0000",
+  "pdata_functions": 13799,
+  "method": "verified signed 17559 system-update PIRS extraction, verified XAM XEX decode, ordinal export resolution, PDATA disassembly, direct PPC call-site scan",
+  "exports": [
+    {
+      "ordinal": "0x0043",
+      "name": "NetDll_XNetDnsLookup",
+      "export_address": "0x81741150",
+      "error": "export target outside PDATA"
+    },
+    {
+      "ordinal": "0x0044",
+      "name": "NetDll_XNetDnsRelease",
+      "export_address": "0x81741408",
+      "error": "export target outside PDATA"
+    },
+    {
+      "ordinal": "0x0097",
+      "name": "NetDll_XmlDownloadStart",
+      "export_address": "0x81776B20",
+      "function": {
+        "start": "0x81776B20",
+        "size": 40,
+        "offset": 0,
+        "packed": "0x40000A03"
+      },
+      "disassembly": [
+        {
+          "address": "0x81776B20",
+          "mnemonic": "mflr",
+          "operands": "r12"
+        },
+        {
+          "address": "0x81776B24",
+          "mnemonic": "stw",
+          "operands": "r12, -8(r1)"
+        },
+        {
+          "address": "0x81776B28",
+          "mnemonic": "stwu",
+          "operands": "r1, -0x60(r1)"
+        },
+        {
+          "address": "0x81776B2C",
+          "mnemonic": "stw",
+          "operands": "r3, 0x50(r1)"
+        },
+        {
+          "address": "0x81776B30",
+          "mnemonic": "addi",
+          "operands": "r3, r1, 0x50"
+        },
+        {
+          "address": "0x81776B34",
+          "mnemonic": "bl",
+          "operands": "0x81776a18"
+        },
+        {
+          "address": "0x81776B38",
+          "mnemonic": "addi",
+          "operands": "r1, r1, 0x60"
+        },
+        {
+          "address": "0x81776B3C",
+          "mnemonic": "lwz",
+          "operands": "r12, -8(r1)"
+        },
+        {
+          "address": "0x81776B40",
+          "mnemonic": "mtlr",
+          "operands": "r12"
+        },
+        {
+          "address": "0x81776B44",
+          "mnemonic": "blr",
+          "operands": ""
+        }
+      ],
+      "direct_calls": [
+        {
+          "call_site": "0x81776B34",
+          "target": "0x81776A18",
+          "kind": "pdata",
+          "library": null,
+          "ordinal": null
+        }
+      ]
+    },
+    {
+      "ordinal": "0x0098",
+      "name": "NetDll_XmlDownloadContinue",
+      "export_address": "0x817769B8",
+      "error": "export target outside PDATA"
+    },
+    {
+      "ordinal": "0x0099",
+      "name": "NetDll_XmlDownloadStop",
+      "export_address": "0x817769C8",
+      "function": {
+        "start": "0x817769C8",
+        "size": 64,
+        "offset": 0,
+        "packed": "0x40001004"
+      },
+      "disassembly": [
+        {
+          "address": "0x817769C8",
+          "mnemonic": "mflr",
+          "operands": "r12"
+        },
+        {
+          "address": "0x817769CC",
+          "mnemonic": "stw",
+          "operands": "r12, -8(r1)"
+        },
+        {
+          "address": "0x817769D0",
+          "mnemonic": "std",
+          "operands": "r31, -0x10(r1)"
+        },
+        {
+          "address": "0x817769D4",
+          "mnemonic": "stwu",
+          "operands": "r1, -0x60(r1)"
+        },
+        {
+          "address": "0x817769D8",
+          "mnemonic": "mr",
+          "operands": "r3, r4"
+        },
+        {
+          "address": "0x817769DC",
+          "mnemonic": "mr",
+          "operands": "r31, r4"
+        },
+        {
+          "address": "0x817769E0",
+          "mnemonic": "bl",
+          "operands": "0x81778448"
+        },
+        {
+          "address": "0x817769E4",
+          "mnemonic": "mr",
+          "operands": "r3, r31"
+        },
+        {
+          "address": "0x817769E8",
+          "mnemonic": "bl",
+          "operands": "0x81778378"
+        },
+        {
+          "address": "0x817769EC",
+          "mnemonic": "mr",
+          "operands": "r3, r31"
+        },
+        {
+          "address": "0x817769F0",
+          "mnemonic": "bl",
+          "operands": "0x81a72734"
+        },
+        {
+          "address": "0x817769F4",
+          "mnemonic": "addi",
+          "operands": "r1, r1, 0x60"
+        },
+        {
+          "address": "0x817769F8",
+          "mnemonic": "lwz",
+          "operands": "r12, -8(r1)"
+        },
+        {
+          "address": "0x817769FC",
+          "mnemonic": "mtlr",
+          "operands": "r12"
+        },
+        {
+          "address": "0x81776A00",
+          "mnemonic": "ld",
+          "operands": "r31, -0x10(r1)"
+        },
+        {
+          "address": "0x81776A04",
+          "mnemonic": "blr",
+          "operands": ""
+        }
+      ],
+      "direct_calls": [
+        {
+          "call_site": "0x817769E0",
+          "target": "0x81778448",
+          "kind": "pdata",
+          "library": null,
+          "ordinal": null
+        },
+        {
+          "call_site": "0x817769E8",
+          "target": "0x81778378",
+          "kind": "pdata",
+          "library": null,
+          "ordinal": null
+        },
+        {
+          "call_site": "0x817769F0",
+          "target": "0x81A72734",
+          "kind": "import",
+          "library": "xboxkrnl.exe",
+          "ordinal": "000F"
+        }
+      ]
+    },
+    {
+      "ordinal": "0x009A",
+      "name": "NetDll_XmlDownloadGetParseTime",
+      "export_address": "0x81776A08",
+      "error": "export target outside PDATA"
+    },
+    {
+      "ordinal": "0x009B",
+      "name": "NetDll_XmlDownloadGetReceivedDataSize",
+      "export_address": "0x81776A10",
+      "error": "export target outside PDATA"
+    },
+    {
+      "ordinal": "0x00D0",
+      "name": "NetDll_XHttpOpenRequestUsingMemory",
+      "export_address": "0x8176BD28",
+      "function": {
+        "start": "0x8176BD28",
+        "size": 84,
+        "offset": 0,
+        "packed": "0x40001505"
+      },
+      "disassembly": [
+        {
+          "address": "0x8176BD28",
+          "mnemonic": "mflr",
+          "operands": "r12"
+        },
+        {
+          "address": "0x8176BD2C",
+          "mnemonic": "stw",
+          "operands": "r12, -8(r1)"
+        },
+        {
+          "address": "0x8176BD30",
+          "mnemonic": "std",
+          "operands": "r30, -0x18(r1)"
+        },
+        {
+          "address": "0x8176BD34",
+          "mnemonic": "std",
+          "operands": "r31, -0x10(r1)"
+        },
+        {
+          "address": "0x8176BD38",
+          "mnemonic": "stwu",
+          "operands": "r1, -0x80(r1)"
+        },
+        {
+          "address": "0x8176BD3C",
+          "mnemonic": "lis",
+          "operands": "r11, -0x7e54"
+        },
+        {
+          "address": "0x8176BD40",
+          "mnemonic": "lwz",
+          "operands": "r31, 0xdc(r1)"
+        },
+        {
+          "address": "0x8176BD44",
+          "mnemonic": "slwi",
+          "operands": "r3, r3, 2"
+        },
+        {
+          "address": "0x8176BD48",
+          "mnemonic": "lwz",
+          "operands": "r30, 0xd4(r1)"
+        },
+        {
+          "address": "0x8176BD4C",
+          "mnemonic": "addi",
+          "operands": "r11, r11, 0x7c38"
+        },
+        {
+          "address": "0x8176BD50",
+          "mnemonic": "add",
+          "operands": "r11, r3, r11"
+        },
+        {
+          "address": "0x8176BD54",
+          "mnemonic": "stw",
+          "operands": "r31, 0x5c(r1)"
+        },
+        {
+          "address": "0x8176BD58",
+          "mnemonic": "stw",
+          "operands": "r30, 0x54(r1)"
+        },
+        {
+          "address": "0x8176BD5C",
+          "mnemonic": "lwz",
+          "operands": "r3, -4(r11)"
+        },
+        {
+          "address": "0x8176BD60",
+          "mnemonic": "bl",
+          "operands": "0x8176a398"
+        },
+        {
+          "address": "0x8176BD64",
+          "mnemonic": "addi",
+          "operands": "r1, r1, 0x80"
+        },
+        {
+          "address": "0x8176BD68",
+          "mnemonic": "lwz",
+          "operands": "r12, -8(r1)"
+        },
+        {
+          "address": "0x8176BD6C",
+          "mnemonic": "mtlr",
+          "operands": "r12"
+        },
+        {
+          "address": "0x8176BD70",
+          "mnemonic": "ld",
+          "operands": "r30, -0x18(r1)"
+        },
+        {
+          "address": "0x8176BD74",
+          "mnemonic": "ld",
+          "operands": "r31, -0x10(r1)"
+        },
+        {
+          "address": "0x8176BD78",
+          "mnemonic": "blr",
+          "operands": ""
+        }
+      ],
+      "direct_calls": [
+        {
+          "call_site": "0x8176BD60",
+          "target": "0x8176A398",
+          "kind": "pdata",
+          "library": null,
+          "ordinal": null
+        }
+      ]
+    },
+    {
+      "ordinal": "0x00D1",
+      "name": "NetDll_XHttpSendRequest",
+      "export_address": "0x8176BD80",
+      "error": "export target outside PDATA"
+    },
+    {
+      "ordinal": "0x00D2",
+      "name": "NetDll_XHttpReceiveResponse",
+      "export_address": "0x8176BD98",
+      "error": "export target outside PDATA"
+    },
+    {
+      "ordinal": "0x00D3",
+      "name": "NetDll_XHttpQueryHeaders",
+      "export_address": "0x8176BDB0",
+      "error": "export target outside PDATA"
+    },
+    {
+      "ordinal": "0x00D4",
+      "name": "NetDll_XHttpReadData",
+      "export_address": "0x8176BDC8",
+      "error": "export target outside PDATA"
+    },
+    {
+      "ordinal": "0x00DB",
+      "name": "NetDll_XHttpCrackUrlW",
+      "export_address": "0x8176BE70",
+      "error": "export target outside PDATA"
+    },
+    {
+      "ordinal": "0x00DC",
+      "name": "NetDll_XHttpCrackUrl",
+      "export_address": "0x8176BE88",
+      "function": {
+        "start": "0x8176BE88",
+        "size": 64,
+        "offset": 0,
+        "packed": "0x40001003"
+      },
+      "disassembly": [
+        {
+          "address": "0x8176BE88",
+          "mnemonic": "mflr",
+          "operands": "r12"
+        },
+        {
+          "address": "0x8176BE8C",
+          "mnemonic": "stw",
+          "operands": "r12, -8(r1)"
+        },
+        {
+          "address": "0x8176BE90",
+          "mnemonic": "stwu",
+          "operands": "r1, -0x60(r1)"
+        },
+        {
+          "address": "0x8176BE94",
+          "mnemonic": "lis",
+          "operands": "r11, -0x7e54"
+        },
+        {
+          "address": "0x8176BE98",
+          "mnemonic": "slwi",
+          "operands": "r10, r3, 2"
+        },
+        {
+          "address": "0x8176BE9C",
+          "mnemonic": "addi",
+          "operands": "r11, r11, 0x7c38"
+        },
+        {
+          "address": "0x8176BEA0",
+          "mnemonic": "addi",
+          "operands": "r3, r1, 0x50"
+        },
+        {
+          "address": "0x8176BEA4",
+          "mnemonic": "add",
+          "operands": "r11, r10, r11"
+        },
+        {
+          "address": "0x8176BEA8",
+          "mnemonic": "lwz",
+          "operands": "r11, -4(r11)"
+        },
+        {
+          "address": "0x8176BEAC",
+          "mnemonic": "lwz",
+          "operands": "r11, 0(r11)"
+        },
+        {
+          "address": "0x8176BEB0",
+          "mnemonic": "stw",
+          "operands": "r11, 0x50(r1)"
+        },
+        {
+          "address": "0x8176BEB4",
+          "mnemonic": "bl",
+          "operands": "0x81775950"
+        },
+        {
+          "address": "0x8176BEB8",
+          "mnemonic": "addi",
+          "operands": "r1, r1, 0x60"
+        },
+        {
+          "address": "0x8176BEBC",
+          "mnemonic": "lwz",
+          "operands": "r12, -8(r1)"
+        },
+        {
+          "address": "0x8176BEC0",
+          "mnemonic": "mtlr",
+          "operands": "r12"
+        },
+        {
+          "address": "0x8176BEC4",
+          "mnemonic": "blr",
+          "operands": ""
+        }
+      ],
+      "direct_calls": [
+        {
+          "call_site": "0x8176BEB4",
+          "target": "0x81775950",
+          "kind": "pdata",
+          "library": null,
+          "ordinal": null
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "Direct call scanning misses indirect calls, callbacks, and dynamically dispatched work.",
+    "The API export implementation is not necessarily the full parser or transport implementation; helper chains may need further tracing.",
+    "No network response is supplied and no console behavior is tested."
+  ]
+}
