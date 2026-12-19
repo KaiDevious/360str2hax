@@ -97,20 +97,20 @@ def main():
         sites = []
         for caller, site, target, kind, library, imported_ordinal in calls:
             if library == "xam.xex" and imported_ordinal == f"{ordinal:04X}":
-                fn = containing(caller)
+                fn = containing(int(caller, 16))
                 snippet = []
                 if fn:
                     start = int(fn["start"], 16)
                     size = fn["size"]
                     code = image[start - base:start - base + size]
                     insns = list(md.disasm(code, start))
-                    idx = next((i for i, ins in enumerate(insns) if ins.address == site), None)
+                    idx = next((i for i, ins in enumerate(insns) if ins.address == int(site, 16)), None)
                     if idx is not None:
                         for ins in insns[max(0, idx - 12):min(len(insns), idx + 13)]:
                             snippet.append({"address": f"0x{ins.address:08X}",
                                             "mnemonic": ins.mnemonic, "operands": ins.op_str})
-                sites.append({"caller": f"0x{caller:08X}", "call_site": f"0x{site:08X}",
-                              "thunk": f"0x{target:08X}", "kind": kind,
+                sites.append({"caller": f"0x{int(caller, 16):08X}", "call_site": f"0x{int(site, 16):08X}",
+                              "thunk": f"0x{int(target, 16):08X}", "kind": kind,
                               "caller_function": fn, "disassembly_context": snippet})
         records.append({"ordinal": f"0x{ordinal:04X}", "name": name,
                         "value_slots": [f"0x{x:08X}" for x in row["value_slots"]],
@@ -131,7 +131,7 @@ def main():
         ]
     }
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_text(json.dumps(result, indent=2) + "\\n", encoding="utf-8")
+    args.output.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
     lines = ["# Retail 17559 dashboard network import trace", "",
              f"- Source SHA-256: `{result['dashboard_source_sha256']}`",
              f"- Decoded SHA-256: `{result['dashboard_decoded_sha256']}`",
@@ -154,7 +154,7 @@ def main():
             lines.append("")
     lines += ["## Limits", ""] + [f"- {x}" for x in result["limitations"]]
     report = args.output.with_suffix(".md")
-    report.write_text("\\n".join(lines) + "\\n", encoding="utf-8")
+    report.write_text("\n".join(lines) + "\n", encoding="utf-8")
     print(json.dumps({"json": str(args.output), "markdown": str(report),
                       "imports_with_calls": [{"name": x["name"], "count": len(x["direct_call_sites"])} for x in records]}, indent=2))
 
