@@ -151,3 +151,12 @@ The XAM DNS resolver remains a separate target: `NetDll_XNetDnsLookup` at `0x817
 **Current verdict remains unchanged:** no DNS-only code execution or exploitable parser flaw has been demonstrated. Do not redirect production Marketplace endpoints or inject malformed responses. Next: verify the corrected vtable artifact, identify virtual call sites, trace response-byte flow, and continue the DNS resolver trace.
 
 See [69 — XAM XML response vtable resolution](69-xam-xml-response-vtable-resolution.md).
+
+
+## Corrected XML object table results
+
+The corrected scan uses the actual initializer-computed addresses `0x81600B1C` and `0x81600B78`. Artifact `17321576919` from run [50517335957](https://github.com/KaiDevious/360str2hax/actions/runs/50517335957) confirms the first table contains absolute XAM code pointers. Several methods inspect caller-provided spans, object state, buffer lengths, and a data buffer at `+0x904`; one routine copies/consumes ranges while updating an offset. This strengthens the structured response/download-buffer lead.
+
+The second region begins with two code pointers (`0x81778D68`, `0x81778700`), followed by zero entries and path-like ASCII data; it should not be treated as a 16-method vtable.
+
+The artifact was uploaded successfully, but the workflow's final Git push failed due to a concurrent workflow commit. A follow-up scanner change [e4b64a8](https://github.com/KaiDevious/360str2hax/commit/e4b64a8391bb55f455d6cd43acaa3afe00648e4d) now captures full PDATA method bodies; its run is pending. No live Marketplace response linkage or parser flaw is proven.
