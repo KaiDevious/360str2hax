@@ -1,6 +1,6 @@
 # Current research status
 
-**Last consolidated:** 2026-12-18
+**Last consolidated:** 2026-12-19
 
 ## Target and constraints
 
@@ -131,3 +131,23 @@ Marketplace catalog FindGames is documented as a direct plain-HTTP request to `c
 ## Current verdict
 
 **No DNS-only code-execution path has been demonstrated.** Marketplace plain-HTTP catalog parsing remains an open lead. We now have a pinned 17559 MP.Core binary identity, but not its retail catalog parser call graph or a demonstrated parser flaw. EPIX home-manifest substitution is blocked by the documented stock signature check; child-resource handling remains unknown. Signed system-online module delivery remains protected. Keep the investigation evidence-led and separate network redirection from code execution.
+
+
+## New static-analysis results (2026-12-19)
+
+Reports 63–67 extend the MP.Core census with string cross-references and generic object-helper analysis. They identify Marketplace/catalog strings and a table entry adjacent to `xParseXml`, but do not yet prove that the associated function consumes live HTTP response bytes.
+
+Report 68 traces retail XAM HTTP/XML setup:
+- Dashboard XHTTP wrapper `0x92247B60` has direct callers `0x92436F28` and `0x9288C670`, forwarding through `0x9293AFEC`.
+- XAM `NetDll_XHttpOpenRequestUsingMemory` is at `0x8176BD28`.
+- XML transfer setup at `0x81778768` creates/configures an HTTP request, sets up response receive, queries metadata, and sends the request.
+- Request construction uses a bounded `0x8100` internal request-string buffer in the inspected path. No overflow has been confirmed.
+- Response-body/stream helpers have some observed length and buffer checks; the full asynchronous response path still needs audit.
+
+Report 69 records XML-related vtables at `0x815F0B1C` and `0x815F0B78`. Several first-table words match XAM export ordinals. Scanner commit [67aeccef](https://github.com/KaiDevious/360str2hax/commit/67aeccef39c33266c99ebaaeb6667ce69f995a8b) fixes the prior issue by disassembling resolved export addresses and adds the second table. Its generated workflow output remains pending verification.
+
+The XAM DNS resolver remains a separate target: `NetDll_XNetDnsLookup` at `0x81741150`, with global pointer `0x81AC7C04` and helper branches `0x81756F00` / `0x81759E70`.
+
+**Current verdict remains unchanged:** no DNS-only code execution or exploitable parser flaw has been demonstrated. Do not redirect production Marketplace endpoints or inject malformed responses. Next: verify the corrected vtable artifact, identify virtual call sites, trace response-byte flow, and continue the DNS resolver trace.
+
+See [69 — XAM XML response vtable resolution](69-xam-xml-response-vtable-resolution.md).
