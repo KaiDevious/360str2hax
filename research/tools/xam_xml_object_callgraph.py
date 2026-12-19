@@ -60,6 +60,7 @@ def main():
     direct={f"0x{x:08X}":[] for x in FOCUS}
     vrefs={f"0x{x:08X}":[] for x in VTABLES}
     indirect=[]
+    caller_bodies={}
     for st,n,ins in decoded:
         for i,x in enumerate(ins):
             if x["mnemonic"]=="bl":
@@ -67,6 +68,7 @@ def main():
                 except: target=None
                 if target in FOCUS:
                     direct[f"0x{target:08X}"].append({"caller":f"0x{st:08X}","callsite":x["address"],"function_size":n})
+                    caller_bodies[f"0x{st:08X}"]={"size":n,"disassembly":ins}
         upper={}
         for x in ins:
             pz=[z.strip() for z in x["operands"].split(",")]
@@ -119,7 +121,7 @@ def main():
         tables[f"0x{vb:08X}"]={"label":label,"entries":es}
     out={"target":"retail Xbox 360 XAM 17559","pirs_sha256":sha(p),"xam_sha256":sha(raw),
          "decoded_sha256":info["sha256"],"image_base":f"0x{base:08X}",
-         "vtables":tables,"vtable_address_xrefs":vrefs,"direct_callers":direct,
+         "vtables":tables,"vtable_address_xrefs":vrefs,"direct_callers":direct,"direct_caller_bodies":caller_bodies,
          "indirect_calls":indirect,
          "limitations":["Indirect-call classification is heuristic and must be checked against full instruction context.",
                         "Static references do not prove runtime object reachability or a live network data flow.",
@@ -139,6 +141,11 @@ def main():
     for addr,refs in direct.items():
         mdout += [f"### {addr}"]
         mdout += [f"- caller {x['caller']} at {x['callsite']} (function size {x['function_size']})" for x in refs]
+    mdout += ["","## Direct caller disassembly",""]
+    for addr,body in caller_bodies.items():
+        mdout += [f"### {addr} (size {body['size']})","~~~asm"]
+        mdout += [f"{z['address']} {z['mnemonic']:<8} {z['operands']}" for z in body["disassembly"]]
+        mdout += ["~~~",""]
     mdout += ["","## Indirect calls",""]
     for x in indirect:
         mdout += [f"### {x['function']} at {x['callsite']} — {x['kind']}"]
