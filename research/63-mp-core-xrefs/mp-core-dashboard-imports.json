@@ -42,6 +42,32 @@
         "size": 212,
         "offset": 0
       }
+    },
+    {
+      "mp_core_import_stub": "0x9EC48558",
+      "dashboard_ordinal": "0x2C56",
+      "dashboard_target": "0x928DF5D8",
+      "containing_pdata_function": {
+        "start": "0x928DF5D8",
+        "size": 60,
+        "offset": 0
+      }
+    },
+    {
+      "mp_core_import_stub": "0x9EC48748",
+      "dashboard_ordinal": "0x2C6A",
+      "dashboard_target": "0x928F3BF8",
+      "containing_pdata_function": {
+        "start": "0x928F3BF8",
+        "size": 100,
+        "offset": 0
+      }
+    },
+    {
+      "mp_core_import_stub": "0x9EC48638",
+      "dashboard_ordinal": "0x2C88",
+      "dashboard_target": "0x928F3E88",
+      "containing_pdata_function": null
     }
   ]
 }
