@@ -105,8 +105,8 @@ def main():
     with open("research/discovery/xbox360-reference-dumps.json", "w", encoding="utf-8") as f:
         json.dump({"generated_utc": datetime.now(timezone.utc).isoformat(), "queries": QUERIES, "results": results}, f, indent=2)
     with open("research/discovery/xbox360-reference-dumps.md", "w", encoding="utf-8") as f:
-        f.write("\\n".join(lines) + "\\n")
-    print("\\n".join(lines[:14]))
+        f.write("\n".join(lines) + "\n")
+    print("\n".join(lines[:14]))
 
 if __name__ == "__main__":
     main()
