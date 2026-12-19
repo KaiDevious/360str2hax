@@ -41,7 +41,7 @@ def main():
     from pirs import parse as parse_pirs
     from xex import parse as parse_xex
 
-    pirs_path = args.upstream / "originals/x360/Xbox360-Metro-V2-17559/SystemUpdate_17559_USB.zip/$SystemUpdate/su20076000_00000000"
+    pirs_path = args.upstream / "originals/x360/Xbox360-Metro-V2-17559/SystemUpdate_17559_USB/$SystemUpdate/su20076000_00000000"
     pirs_raw = pirs_path.read_bytes()
     if digest(pirs_raw) != PIRS_SHA:
         raise SystemExit("pinned 17559 PIRS source SHA-256 mismatch")
