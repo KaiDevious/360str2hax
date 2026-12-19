@@ -19680,6 +19680,110 @@
 0x81776B44  blr      
 ~~~
 
+## NetDll_XHttpOpen (0x00CB)
+- Export address: 0x8176BC90
+- PDATA function: not in PDATA
+
+~~~asm
+0x8176BC90  lis      r11, -0x7e54
+0x8176BC94  slwi     r10, r3, 2
+0x8176BC98  addi     r11, r11, 0x7c38
+0x8176BC9C  add      r11, r10, r11
+0x8176BCA0  lwz      r3, -4(r11)
+0x8176BCA4  b        0x81769f60
+0x8176BCA8  lis      r11, -0x7e54
+0x8176BCAC  slwi     r10, r3, 2
+0x8176BCB0  addi     r11, r11, 0x7c38
+0x8176BCB4  add      r11, r10, r11
+0x8176BCB8  lwz      r3, -4(r11)
+0x8176BCBC  b        0x8176a0f0
+0x8176BCC0  lis      r11, -0x7e54
+0x8176BCC4  slwi     r10, r3, 2
+0x8176BCC8  addi     r11, r11, 0x7c38
+0x8176BCCC  add      r11, r10, r11
+0x8176BCD0  lwz      r3, -4(r11)
+0x8176BCD4  b        0x8176a200
+0x8176BCD8  mflr     r12
+0x8176BCDC  stw      r12, -8(r1)
+0x8176BCE0  std      r31, -0x10(r1)
+0x8176BCE4  stwu     r1, -0x60(r1)
+0x8176BCE8  cmplwi   cr6, r4, 0
+0x8176BCEC  bne      cr6, 0x8176bcfc
+0x8176BCF0  li       r31, 0
+0x8176BCF4  li       r3, 0x2ef2
+0x8176BCF8  b        0x8176bd0c
+0x8176BCFC  lwz      r31, 4(r4)
+0x8176BD00  li       r3, 0
+0x8176BD04  stw      r5, 4(r4)
+0x8176BD08  stw      r6, 8(r4)
+0x8176BD0C  bl       0x81722020
+0x8176BD10  mr       r3, r31
+0x8176BD14  addi     r1, r1, 0x60
+0x8176BD18  lwz      r12, -8(r1)
+0x8176BD1C  mtlr     r12
+0x8176BD20  ld       r31, -0x10(r1)
+0x8176BD24  blr      
+0x8176BD28  mflr     r12
+0x8176BD2C  stw      r12, -8(r1)
+~~~
+
+## NetDll_XHttpSetStatusCallback (0x00CE)
+- Export address: 0x8176BCD8
+- PDATA function: 0x8176BCD8
+
+~~~asm
+0x8176BCD8  mflr     r12
+0x8176BCDC  stw      r12, -8(r1)
+0x8176BCE0  std      r31, -0x10(r1)
+0x8176BCE4  stwu     r1, -0x60(r1)
+0x8176BCE8  cmplwi   cr6, r4, 0
+0x8176BCEC  bne      cr6, 0x8176bcfc
+0x8176BCF0  li       r31, 0
+0x8176BCF4  li       r3, 0x2ef2
+0x8176BCF8  b        0x8176bd0c
+0x8176BCFC  lwz      r31, 4(r4)
+0x8176BD00  li       r3, 0
+0x8176BD04  stw      r5, 4(r4)
+0x8176BD08  stw      r6, 8(r4)
+0x8176BD0C  bl       0x81722020
+0x8176BD10  mr       r3, r31
+0x8176BD14  addi     r1, r1, 0x60
+0x8176BD18  lwz      r12, -8(r1)
+0x8176BD1C  mtlr     r12
+0x8176BD20  ld       r31, -0x10(r1)
+0x8176BD24  blr      
+~~~
+
+## NetDll_XHttpOpenRequest (0x00CF)
+- Export address: 0x8176C138
+- PDATA function: 0x8176C138
+
+~~~asm
+0x8176C138  mflr     r12
+0x8176C13C  stw      r12, -8(r1)
+0x8176C140  std      r31, -0x10(r1)
+0x8176C144  stwu     r1, -0x70(r1)
+0x8176C148  lis      r11, -0x7e54
+0x8176C14C  stw      r10, 0x5c(r1)
+0x8176C150  slwi     r10, r3, 2
+0x8176C154  addi     r11, r11, 0x7c38
+0x8176C158  li       r3, 0
+0x8176C15C  add      r11, r10, r11
+0x8176C160  li       r10, 0
+0x8176C164  stw      r3, 0x54(r1)
+0x8176C168  lwz      r3, -4(r11)
+0x8176C16C  bl       0x8176a398
+0x8176C170  mr       r31, r3
+0x8176C174  bl       0x8171c888
+0x8176C178  bl       0x81722020
+0x8176C17C  mr       r3, r31
+0x8176C180  addi     r1, r1, 0x70
+0x8176C184  lwz      r12, -8(r1)
+0x8176C188  mtlr     r12
+0x8176C18C  ld       r31, -0x10(r1)
+0x8176C190  blr      
+~~~
+
 ## NetDll_XHttpOpenRequestUsingMemory (0x00D0)
 - Export address: 0x8176BD28
 - PDATA function: 0x8176BD28
@@ -20005,6 +20109,359 @@
 0x8176A4E8  mr       r3, r31
 0x8176A4EC  addi     r1, r1, 0xa0
 0x8176A4F0  b        0x8172d408
+~~~
+
+## XHTTP caller-buffer initialization helper (0x81772978)
+- PDATA function: 0x81772978
+
+~~~asm
+0x81772978  mflr     r12
+0x8177297C  bl       0x8172d3b4
+0x81772980  stwu     r1, -0xa0(r1)
+0x81772984  mr       r31, r3
+0x81772988  mr       r25, r4
+0x8177298C  addi     r3, r3, 8
+0x81772990  li       r4, 1
+0x81772994  mr       r24, r5
+0x81772998  mr       r23, r6
+0x8177299C  bl       0x817761a8
+0x817729A0  lis      r11, -0x7ea0
+0x817729A4  li       r30, 0
+0x817729A8  addi     r11, r11, 0xa24
+0x817729AC  stw      r30, 4(r31)
+0x817729B0  addi     r29, r31, 0x20
+0x817729B4  stw      r11, 0(r31)
+0x817729B8  li       r4, 0
+0x817729BC  mr       r3, r29
+0x817729C0  bl       0x8185fce0
+0x817729C4  addi     r28, r31, 0x48
+0x817729C8  li       r5, 0
+0x817729CC  addi     r3, r28, 4
+0x817729D0  li       r4, 0
+0x817729D4  bl       0x8173bf60
+0x817729D8  lis      r11, -0x7ea0
+0x817729DC  addi     r27, r31, 0x74
+0x817729E0  addi     r11, r11, 0xa1c
+0x817729E4  addi     r3, r27, 4
+0x817729E8  stw      r11, 0x48(r31)
+0x817729EC  li       r5, 0
+0x817729F0  li       r4, 0
+0x817729F4  bl       0x8173bf60
+0x817729F8  lis      r11, -0x7ea0
+0x817729FC  addi     r26, r31, 0xf0
+0x81772A00  addi     r11, r11, 0xa20
+0x81772A04  mr       r3, r26
+0x81772A08  stw      r11, 0x74(r31)
+0x81772A0C  bl       0x8176cf70
+0x81772A10  lwz      r11, 0x10(r23)
+0x81772A14  mr       r4, r31
+0x81772A18  mr       r3, r29
+0x81772A1C  stw      r11, 0x18(r31)
+0x81772A20  lwz      r11, 0x14(r23)
+0x81772A24  addi     r11, r11, 0x14
+0x81772A28  stw      r11, 4(r31)
+0x81772A2C  lwz      r11, 4(r23)
+0x81772A30  stw      r11, 0xc(r31)
+0x81772A34  lwz      r11, 8(r23)
+0x81772A38  stw      r11, 0x10(r31)
+0x81772A3C  stw      r23, 0x1c(r31)
+0x81772A40  stw      r31, 0x4e0(r23)
+0x81772A44  bl       0x8185fce0
+0x81772A48  li       r5, 0
+0x81772A4C  mr       r4, r31
+0x81772A50  mr       r3, r28
+0x81772A54  bl       0x81776968
+0x81772A58  li       r5, 0
+0x81772A5C  mr       r4, r31
+0x81772A60  mr       r3, r27
+0x81772A64  bl       0x81776910
+0x81772A68  lis      r10, 2
+0x81772A6C  slwi     r11, r24, 0x1f
+0x81772A70  stw      r30, 0xac(r31)
+0x81772A74  ori      r10, r10, 0xbf20
+0x81772A78  stw      r30, 0xb4(r31)
+0x81772A7C  li       r9, -1
+0x81772A80  stw      r30, 0xb8(r31)
+0x81772A84  stw      r10, 0xe4(r31)
+0x81772A88  li       r8, 0xa
+0x81772A8C  stw      r9, 0xb0(r31)
+0x81772A90  stw      r30, 0xbc(r31)
+0x81772A94  stw      r30, 0xc0(r31)
+0x81772A98  stw      r30, 0xc4(r31)
+0x81772A9C  stw      r30, 0xc8(r31)
+0x81772AA0  stw      r30, 0xcc(r31)
+0x81772AA4  stw      r30, 0xd0(r31)
+0x81772AA8  stw      r30, 0xd4(r31)
+0x81772AAC  stw      r30, 0xd8(r31)
+0x81772AB0  stw      r30, 0xdc(r31)
+0x81772AB4  stw      r30, 0xe0(r31)
+0x81772AB8  stw      r8, 0xe8(r31)
+0x81772ABC  lwz      r10, 0xec(r31)
+0x81772AC0  clrlwi   r10, r10, 0x1a
+0x81772AC4  or       r11, r10, r11
+0x81772AC8  rlwinm   r11, r11, 0, 0x1a, 0
+0x81772ACC  stw      r30, 0x490(r31)
+0x81772AD0  stw      r30, 0x494(r31)
+0x81772AD4  addi     r4, r31, 0x4d0
+0x81772AD8  stw      r11, 0xec(r31)
+0x81772ADC  addi     r5, r25, -0x4d0
+0x81772AE0  std      r30, 0x498(r31)
+0x81772AE4  mr       r3, r26
+0x81772AE8  std      r30, 0x4a0(r31)
+0x81772AEC  stw      r30, 0x4bc(r31)
+0x81772AF0  stw      r30, 0x4cc(r31)
+0x81772AF4  bl       0x8176c198
+0x81772AF8  lwz      r4, 0x18(r31)
+0x81772AFC  lis      r11, -0x7e54
+0x81772B00  slwi     r10, r4, 2
+0x81772B04  addi     r11, r11, 0x7c38
+0x81772B08  lis      r5, 0
+0x81772B0C  add      r11, r10, r11
+0x81772B10  ori      r5, r5, 0x8100
+0x81772B14  lwz      r11, -4(r11)
+0x81772B18  addi     r3, r11, 8
+0x81772B1C  bl       0x8176db88
+0x81772B20  stw      r3, 0x4a8(r31)
+0x81772B24  stw      r30, 0x4b4(r31)
+0x81772B28  mr       r3, r31
+0x81772B2C  stw      r30, 0x4b8(r31)
+0x81772B30  stw      r30, 0x4ac(r31)
+0x81772B34  stw      r30, 0x4b0(r31)
+0x81772B38  addi     r1, r1, 0xa0
+0x81772B3C  b        0x8172d404
+~~~
+
+## XHTTP asynchronous response read continuation implementation (0x8176FC90)
+- PDATA function: 0x8176FC90
+
+~~~asm
+0x8176FC90  mflr     r12
+0x8176FC94  bl       0x8172d3cc
+0x8176FC98  stwu     r1, -0x70(r1)
+0x8176FC9C  lwz      r11, 0xb0(r3)
+0x8176FCA0  mr       r31, r3
+0x8176FCA4  mr       r29, r5
+0x8176FCA8  cmpwi    cr6, r11, -1
+0x8176FCAC  beq      cr6, 0x8176fd90
+0x8176FCB0  lwz      r10, 0xec(r3)
+0x8176FCB4  rlwinm.  r9, r10, 0, 1, 1
+0x8176FCB8  beq      0x8176fd90
+0x8176FCBC  rlwinm.  r9, r10, 0x19, 0x1f, 0x1f
+0x8176FCC0  beq      0x8176fccc
+0x8176FCC4  stw      r5, 0xb0(r3)
+0x8176FCC8  b        0x8176fcd4
+0x8176FCCC  cmplwi   cr6, r11, 0
+0x8176FCD0  beq      cr6, 0x8176fd90
+0x8176FCD4  rlwinm.  r11, r10, 0, 2, 2
+0x8176FCD8  bne      0x8176fd90
+0x8176FCDC  lwz      r11, 0x5c(r31)
+0x8176FCE0  cmplwi   cr6, r11, 0x103
+0x8176FCE4  beq      cr6, 0x8176fd90
+0x8176FCE8  lwz      r11, 0xb0(r31)
+0x8176FCEC  cmplw    cr6, r29, r11
+0x8176FCF0  ble      cr6, 0x8176fcfc
+0x8176FCF4  li       r30, 0x6f
+0x8176FCF8  b        0x8176fd94
+0x8176FCFC  lwz      r11, 0xe0(r31)
+0x8176FD00  li       r30, 0
+0x8176FD04  cmplwi   cr6, r11, 0
+0x8176FD08  ble      cr6, 0x8176fd10
+0x8176FD0C  stw      r30, 0xe0(r31)
+0x8176FD10  cmplwi   cr6, r9, 0
+0x8176FD14  beq      cr6, 0x8176fd60
+0x8176FD18  cmplwi   cr6, r4, 0
+0x8176FD1C  bne      cr6, 0x8176fd60
+0x8176FD20  cmplwi   cr6, r29, 0
+0x8176FD24  bne      cr6, 0x8176fd60
+0x8176FD28  lwz      r11, 0xc(r31)
+0x8176FD2C  addi     r3, r31, 8
+0x8176FD30  cmplwi   cr6, r11, 0
+0x8176FD34  beq      cr6, 0x8176fd94
+0x8176FD38  lwz      r10, 8(r3)
+0x8176FD3C  rlwinm.  r10, r10, 0, 0xb, 0xb
+0x8176FD40  beq      0x8176fd94
+0x8176FD44  li       r7, 4
+0x8176FD48  lwz      r4, 0xdc(r31)
+0x8176FD4C  li       r6, 0
+0x8176FD50  mtctr    r11
+0x8176FD54  lis      r5, 0x10
+0x8176FD58  bctrl    
+0x8176FD5C  b        0x8176fd94
+0x8176FD60  addi     r8, r31, 0x48
+0x8176FD64  lwz      r3, 0x1c(r31)
+0x8176FD68  li       r7, 0
+0x8176FD6C  li       r6, 0
+0x8176FD70  mr       r5, r29
+0x8176FD74  bl       0x81774ef0
+0x8176FD78  or.      r30, r3, r3
+0x8176FD7C  bne      0x8176fd94
+0x8176FD80  lwz      r11, 0xb0(r31)
+0x8176FD84  subf     r11, r29, r11
+0x8176FD88  stw      r11, 0xb0(r31)
+0x8176FD8C  b        0x8176fd94
+0x8176FD90  li       r30, 0x2ef3
+0x8176FD94  mr       r3, r30
+0x8176FD98  addi     r1, r1, 0x70
+0x8176FD9C  b        0x8172d41c
+~~~
+
+## XHTTP buffered response transfer implementation (0x81770E70)
+- PDATA function: 0x81770E70
+
+~~~asm
+0x81770E70  mflr     r12
+0x81770E74  bl       0x8172d3cc
+0x81770E78  stwu     r1, -0x70(r1)
+0x81770E7C  ld       r11, 0x498(r3)
+0x81770E80  clrldi   r10, r5, 0x20
+0x81770E84  mr       r31, r3
+0x81770E88  mr       r29, r4
+0x81770E8C  mr       r30, r5
+0x81770E90  cmpld    cr6, r10, r11
+0x81770E94  ble      cr6, 0x81770e9c
+0x81770E98  slwi     r30, r11, 0
+0x81770E9C  clrldi   r10, r30, 0x20
+0x81770EA0  lwz      r3, 0x4bc(r31)
+0x81770EA4  mr       r5, r30
+0x81770EA8  subf     r11, r10, r11
+0x81770EAC  mr       r4, r29
+0x81770EB0  std      r11, 0x498(r31)
+0x81770EB4  bl       0x816d6180
+0x81770EB8  cmplwi   r3, 0
+0x81770EBC  bne      0x81770efc
+0x81770EC0  lwz      r11, 0xc(r31)
+0x81770EC4  addi     r3, r31, 8
+0x81770EC8  cmplwi   cr6, r11, 0
+0x81770ECC  beq      cr6, 0x81770ef4
+0x81770ED0  lwz      r10, 8(r3)
+0x81770ED4  rlwinm.  r10, r10, 0, 0xc, 0xc
+0x81770ED8  beq      0x81770ef4
+0x81770EDC  mr       r7, r30
+0x81770EE0  lwz      r4, 0xdc(r31)
+0x81770EE4  mr       r6, r29
+0x81770EE8  mtctr    r11
+0x81770EEC  lis      r5, 8
+0x81770EF0  bctrl    
+0x81770EF4  li       r3, 0
+0x81770EF8  b        0x81770f00
+0x81770EFC  li       r3, 0x45d
+0x81770F00  addi     r1, r1, 0x70
+0x81770F04  b        0x8172d41c
+~~~
+
+## XHTTP response body read buffer helper (0x817726A8)
+- PDATA function: 0x817726A8
+
+~~~asm
+0x817726A8  mflr     r12
+0x817726AC  bl       0x8172d3c0
+0x817726B0  stwu     r1, -0x90(r1)
+0x817726B4  lwz      r11, 0xb0(r3)
+0x817726B8  mr       r31, r3
+0x817726BC  mr       r28, r4
+0x817726C0  mr       r29, r5
+0x817726C4  cmplwi   cr6, r11, 0
+0x817726C8  bne      cr6, 0x817727fc
+0x817726CC  lwz      r10, 0xec(r3)
+0x817726D0  rlwinm.  r11, r10, 0, 2, 2
+0x817726D4  beq      0x817727fc
+0x817726D8  lwz      r5, 0x494(r3)
+0x817726DC  cmplwi   cr6, r5, 0
+0x817726E0  beq      cr6, 0x8177275c
+0x817726E4  lwz      r4, 0x490(r3)
+0x817726E8  li       r27, 0
+0x817726EC  cmplw    cr6, r29, r5
+0x817726F0  mr       r3, r28
+0x817726F4  blt      cr6, 0x8177270c
+0x817726F8  mr       r30, r5
+0x817726FC  bl       0x8172d590
+0x81772700  stw      r27, 0x490(r31)
+0x81772704  stw      r27, 0x494(r31)
+0x81772708  b        0x81772730
+0x8177270C  mr       r5, r29
+0x81772710  mr       r30, r29
+0x81772714  bl       0x8172d590
+0x81772718  lwz      r11, 0x490(r31)
+0x8177271C  add      r11, r29, r11
+0x81772720  stw      r11, 0x490(r31)
+0x81772724  lwz      r11, 0x494(r31)
+0x81772728  subf     r11, r29, r11
+0x8177272C  stw      r11, 0x494(r31)
+0x81772730  stw      r28, 0xa0(r31)
+0x81772734  mr       r5, r30
+0x81772738  stw      r29, 0xa4(r31)
+0x8177273C  mr       r4, r28
+0x81772740  lwz      r11, 0xec(r31)
+0x81772744  rlwinm   r11, r11, 0, 8, 6
+0x81772748  stw      r11, 0xec(r31)
+0x8177274C  mr       r3, r31
+0x81772750  bl       0x81772040
+0x81772754  mr       r31, r27
+0x81772758  b        0x81772850
+0x8177275C  ld       r11, 0x498(r31)
+0x81772760  cmpldi   cr6, r11, 0
+0x81772764  bne      cr6, 0x817727a4
+0x81772768  lwz      r11, 0xc(r31)
+0x8177276C  addi     r3, r31, 8
+0x81772770  cmplwi   cr6, r11, 0
+0x81772774  beq      cr6, 0x8177279c
+0x81772778  lwz      r10, 8(r3)
+0x8177277C  rlwinm.  r10, r10, 0, 0xc, 0xc
+0x81772780  beq      0x8177279c
+0x81772784  li       r7, 0
+0x81772788  lwz      r4, 0xdc(r31)
+0x8177278C  li       r6, 0
+0x81772790  mtctr    r11
+0x81772794  lis      r5, 8
+0x81772798  bctrl    
+0x8177279C  li       r31, 0
+0x817727A0  b        0x81772850
+0x817727A4  rlwinm.  r11, r10, 0, 0x13, 0x13
+0x817727A8  beq      0x817727c4
+0x817727AC  mr       r5, r29
+0x817727B0  mr       r4, r28
+0x817727B4  mr       r3, r31
+0x817727B8  bl       0x81770e70
+0x817727BC  mr       r31, r3
+0x817727C0  b        0x81772850
+0x817727C4  lwz      r26, 0x1c(r31)
+0x817727C8  lwz      r11, 0x38(r26)
+0x817727CC  rlwinm.  r9, r11, 0, 9, 9
+0x817727D0  beq      0x817727dc
+0x817727D4  rlwinm   r11, r11, 9, 0x1f, 0x1f
+0x817727D8  b        0x817727e0
+0x817727DC  rlwinm   r11, r11, 5, 0x1f, 0x1f
+0x817727E0  cmpwi    cr6, r11, 0
+0x817727E4  bne      cr6, 0x817727f0
+0x817727E8  li       r31, 0x2efe
+0x817727EC  b        0x81772850
+0x817727F0  lwz      r11, 0x88(r31)
+0x817727F4  cmplwi   cr6, r11, 0x103
+0x817727F8  bne      cr6, 0x81772804
+0x817727FC  li       r31, 0x2ef3
+0x81772800  b        0x81772850
+0x81772804  rlwinm   r11, r10, 0, 8, 6
+0x81772808  addi     r27, r31, 0x20
+0x8177280C  stw      r11, 0xec(r31)
+0x81772810  li       r4, -1
+0x81772814  stw      r28, 0xa0(r31)
+0x81772818  mr       r3, r27
+0x8177281C  stw      r29, 0xa4(r31)
+0x81772820  addi     r30, r31, 0x74
+0x81772824  lwz      r5, 0xe4(r31)
+0x81772828  bl       0x8185fb20
+0x8177282C  mr       r6, r30
+0x81772830  mr       r5, r29
+0x81772834  mr       r4, r28
+0x81772838  mr       r3, r26
+0x8177283C  bl       0x81774d28
+0x81772840  or.      r31, r3, r3
+0x81772844  beq      0x81772850
+0x81772848  mr       r3, r27
+0x8177284C  bl       0x8185fc00
+0x81772850  mr       r3, r31
+0x81772854  addi     r1, r1, 0x90
+0x81772858  b        0x8172d410
 ~~~
 
 ## XML download start path (0x81776A18)
@@ -20741,126 +21198,6 @@
 0x81772D40  ld       r30, -0x18(r1)
 0x81772D44  ld       r31, -0x10(r1)
 0x81772D48  blr      
-~~~
-
-## XHTTP caller-buffer initialization helper (0x81772978)
-- PDATA function: 0x81772978
-
-~~~asm
-0x81772978  mflr     r12
-0x8177297C  bl       0x8172d3b4
-0x81772980  stwu     r1, -0xa0(r1)
-0x81772984  mr       r31, r3
-0x81772988  mr       r25, r4
-0x8177298C  addi     r3, r3, 8
-0x81772990  li       r4, 1
-0x81772994  mr       r24, r5
-0x81772998  mr       r23, r6
-0x8177299C  bl       0x817761a8
-0x817729A0  lis      r11, -0x7ea0
-0x817729A4  li       r30, 0
-0x817729A8  addi     r11, r11, 0xa24
-0x817729AC  stw      r30, 4(r31)
-0x817729B0  addi     r29, r31, 0x20
-0x817729B4  stw      r11, 0(r31)
-0x817729B8  li       r4, 0
-0x817729BC  mr       r3, r29
-0x817729C0  bl       0x8185fce0
-0x817729C4  addi     r28, r31, 0x48
-0x817729C8  li       r5, 0
-0x817729CC  addi     r3, r28, 4
-0x817729D0  li       r4, 0
-0x817729D4  bl       0x8173bf60
-0x817729D8  lis      r11, -0x7ea0
-0x817729DC  addi     r27, r31, 0x74
-0x817729E0  addi     r11, r11, 0xa1c
-0x817729E4  addi     r3, r27, 4
-0x817729E8  stw      r11, 0x48(r31)
-0x817729EC  li       r5, 0
-0x817729F0  li       r4, 0
-0x817729F4  bl       0x8173bf60
-0x817729F8  lis      r11, -0x7ea0
-0x817729FC  addi     r26, r31, 0xf0
-0x81772A00  addi     r11, r11, 0xa20
-0x81772A04  mr       r3, r26
-0x81772A08  stw      r11, 0x74(r31)
-0x81772A0C  bl       0x8176cf70
-0x81772A10  lwz      r11, 0x10(r23)
-0x81772A14  mr       r4, r31
-0x81772A18  mr       r3, r29
-0x81772A1C  stw      r11, 0x18(r31)
-0x81772A20  lwz      r11, 0x14(r23)
-0x81772A24  addi     r11, r11, 0x14
-0x81772A28  stw      r11, 4(r31)
-0x81772A2C  lwz      r11, 4(r23)
-0x81772A30  stw      r11, 0xc(r31)
-0x81772A34  lwz      r11, 8(r23)
-0x81772A38  stw      r11, 0x10(r31)
-0x81772A3C  stw      r23, 0x1c(r31)
-0x81772A40  stw      r31, 0x4e0(r23)
-0x81772A44  bl       0x8185fce0
-0x81772A48  li       r5, 0
-0x81772A4C  mr       r4, r31
-0x81772A50  mr       r3, r28
-0x81772A54  bl       0x81776968
-0x81772A58  li       r5, 0
-0x81772A5C  mr       r4, r31
-0x81772A60  mr       r3, r27
-0x81772A64  bl       0x81776910
-0x81772A68  lis      r10, 2
-0x81772A6C  slwi     r11, r24, 0x1f
-0x81772A70  stw      r30, 0xac(r31)
-0x81772A74  ori      r10, r10, 0xbf20
-0x81772A78  stw      r30, 0xb4(r31)
-0x81772A7C  li       r9, -1
-0x81772A80  stw      r30, 0xb8(r31)
-0x81772A84  stw      r10, 0xe4(r31)
-0x81772A88  li       r8, 0xa
-0x81772A8C  stw      r9, 0xb0(r31)
-0x81772A90  stw      r30, 0xbc(r31)
-0x81772A94  stw      r30, 0xc0(r31)
-0x81772A98  stw      r30, 0xc4(r31)
-0x81772A9C  stw      r30, 0xc8(r31)
-0x81772AA0  stw      r30, 0xcc(r31)
-0x81772AA4  stw      r30, 0xd0(r31)
-0x81772AA8  stw      r30, 0xd4(r31)
-0x81772AAC  stw      r30, 0xd8(r31)
-0x81772AB0  stw      r30, 0xdc(r31)
-0x81772AB4  stw      r30, 0xe0(r31)
-0x81772AB8  stw      r8, 0xe8(r31)
-0x81772ABC  lwz      r10, 0xec(r31)
-0x81772AC0  clrlwi   r10, r10, 0x1a
-0x81772AC4  or       r11, r10, r11
-0x81772AC8  rlwinm   r11, r11, 0, 0x1a, 0
-0x81772ACC  stw      r30, 0x490(r31)
-0x81772AD0  stw      r30, 0x494(r31)
-0x81772AD4  addi     r4, r31, 0x4d0
-0x81772AD8  stw      r11, 0xec(r31)
-0x81772ADC  addi     r5, r25, -0x4d0
-0x81772AE0  std      r30, 0x498(r31)
-0x81772AE4  mr       r3, r26
-0x81772AE8  std      r30, 0x4a0(r31)
-0x81772AEC  stw      r30, 0x4bc(r31)
-0x81772AF0  stw      r30, 0x4cc(r31)
-0x81772AF4  bl       0x8176c198
-0x81772AF8  lwz      r4, 0x18(r31)
-0x81772AFC  lis      r11, -0x7e54
-0x81772B00  slwi     r10, r4, 2
-0x81772B04  addi     r11, r11, 0x7c38
-0x81772B08  lis      r5, 0
-0x81772B0C  add      r11, r10, r11
-0x81772B10  ori      r5, r5, 0x8100
-0x81772B14  lwz      r11, -4(r11)
-0x81772B18  addi     r3, r11, 8
-0x81772B1C  bl       0x8176db88
-0x81772B20  stw      r3, 0x4a8(r31)
-0x81772B24  stw      r30, 0x4b4(r31)
-0x81772B28  mr       r3, r31
-0x81772B2C  stw      r30, 0x4b8(r31)
-0x81772B30  stw      r30, 0x4ac(r31)
-0x81772B34  stw      r30, 0x4b0(r31)
-0x81772B38  addi     r1, r1, 0xa0
-0x81772B3C  b        0x8172d404
 ~~~
 
 ## XHTTP session/handle lookup helper (0x81773170)
@@ -22053,195 +22390,6 @@
 0x817740D4  b        0x8172d41c
 ~~~
 
-## XHTTP response body read buffer helper (0x817726A8)
-- PDATA function: 0x817726A8
-
-~~~asm
-0x817726A8  mflr     r12
-0x817726AC  bl       0x8172d3c0
-0x817726B0  stwu     r1, -0x90(r1)
-0x817726B4  lwz      r11, 0xb0(r3)
-0x817726B8  mr       r31, r3
-0x817726BC  mr       r28, r4
-0x817726C0  mr       r29, r5
-0x817726C4  cmplwi   cr6, r11, 0
-0x817726C8  bne      cr6, 0x817727fc
-0x817726CC  lwz      r10, 0xec(r3)
-0x817726D0  rlwinm.  r11, r10, 0, 2, 2
-0x817726D4  beq      0x817727fc
-0x817726D8  lwz      r5, 0x494(r3)
-0x817726DC  cmplwi   cr6, r5, 0
-0x817726E0  beq      cr6, 0x8177275c
-0x817726E4  lwz      r4, 0x490(r3)
-0x817726E8  li       r27, 0
-0x817726EC  cmplw    cr6, r29, r5
-0x817726F0  mr       r3, r28
-0x817726F4  blt      cr6, 0x8177270c
-0x817726F8  mr       r30, r5
-0x817726FC  bl       0x8172d590
-0x81772700  stw      r27, 0x490(r31)
-0x81772704  stw      r27, 0x494(r31)
-0x81772708  b        0x81772730
-0x8177270C  mr       r5, r29
-0x81772710  mr       r30, r29
-0x81772714  bl       0x8172d590
-0x81772718  lwz      r11, 0x490(r31)
-0x8177271C  add      r11, r29, r11
-0x81772720  stw      r11, 0x490(r31)
-0x81772724  lwz      r11, 0x494(r31)
-0x81772728  subf     r11, r29, r11
-0x8177272C  stw      r11, 0x494(r31)
-0x81772730  stw      r28, 0xa0(r31)
-0x81772734  mr       r5, r30
-0x81772738  stw      r29, 0xa4(r31)
-0x8177273C  mr       r4, r28
-0x81772740  lwz      r11, 0xec(r31)
-0x81772744  rlwinm   r11, r11, 0, 8, 6
-0x81772748  stw      r11, 0xec(r31)
-0x8177274C  mr       r3, r31
-0x81772750  bl       0x81772040
-0x81772754  mr       r31, r27
-0x81772758  b        0x81772850
-0x8177275C  ld       r11, 0x498(r31)
-0x81772760  cmpldi   cr6, r11, 0
-0x81772764  bne      cr6, 0x817727a4
-0x81772768  lwz      r11, 0xc(r31)
-0x8177276C  addi     r3, r31, 8
-0x81772770  cmplwi   cr6, r11, 0
-0x81772774  beq      cr6, 0x8177279c
-0x81772778  lwz      r10, 8(r3)
-0x8177277C  rlwinm.  r10, r10, 0, 0xc, 0xc
-0x81772780  beq      0x8177279c
-0x81772784  li       r7, 0
-0x81772788  lwz      r4, 0xdc(r31)
-0x8177278C  li       r6, 0
-0x81772790  mtctr    r11
-0x81772794  lis      r5, 8
-0x81772798  bctrl    
-0x8177279C  li       r31, 0
-0x817727A0  b        0x81772850
-0x817727A4  rlwinm.  r11, r10, 0, 0x13, 0x13
-0x817727A8  beq      0x817727c4
-0x817727AC  mr       r5, r29
-0x817727B0  mr       r4, r28
-0x817727B4  mr       r3, r31
-0x817727B8  bl       0x81770e70
-0x817727BC  mr       r31, r3
-0x817727C0  b        0x81772850
-0x817727C4  lwz      r26, 0x1c(r31)
-0x817727C8  lwz      r11, 0x38(r26)
-0x817727CC  rlwinm.  r9, r11, 0, 9, 9
-0x817727D0  beq      0x817727dc
-0x817727D4  rlwinm   r11, r11, 9, 0x1f, 0x1f
-0x817727D8  b        0x817727e0
-0x817727DC  rlwinm   r11, r11, 5, 0x1f, 0x1f
-0x817727E0  cmpwi    cr6, r11, 0
-0x817727E4  bne      cr6, 0x817727f0
-0x817727E8  li       r31, 0x2efe
-0x817727EC  b        0x81772850
-0x817727F0  lwz      r11, 0x88(r31)
-0x817727F4  cmplwi   cr6, r11, 0x103
-0x817727F8  bne      cr6, 0x81772804
-0x817727FC  li       r31, 0x2ef3
-0x81772800  b        0x81772850
-0x81772804  rlwinm   r11, r10, 0, 8, 6
-0x81772808  addi     r27, r31, 0x20
-0x8177280C  stw      r11, 0xec(r31)
-0x81772810  li       r4, -1
-0x81772814  stw      r28, 0xa0(r31)
-0x81772818  mr       r3, r27
-0x8177281C  stw      r29, 0xa4(r31)
-0x81772820  addi     r30, r31, 0x74
-0x81772824  lwz      r5, 0xe4(r31)
-0x81772828  bl       0x8185fb20
-0x8177282C  mr       r6, r30
-0x81772830  mr       r5, r29
-0x81772834  mr       r4, r28
-0x81772838  mr       r3, r26
-0x8177283C  bl       0x81774d28
-0x81772840  or.      r31, r3, r3
-0x81772844  beq      0x81772850
-0x81772848  mr       r3, r27
-0x8177284C  bl       0x8185fc00
-0x81772850  mr       r3, r31
-0x81772854  addi     r1, r1, 0x90
-0x81772858  b        0x8172d410
-~~~
-
-## XHTTP asynchronous response read continuation implementation (0x8176FC90)
-- PDATA function: 0x8176FC90
-
-~~~asm
-0x8176FC90  mflr     r12
-0x8176FC94  bl       0x8172d3cc
-0x8176FC98  stwu     r1, -0x70(r1)
-0x8176FC9C  lwz      r11, 0xb0(r3)
-0x8176FCA0  mr       r31, r3
-0x8176FCA4  mr       r29, r5
-0x8176FCA8  cmpwi    cr6, r11, -1
-0x8176FCAC  beq      cr6, 0x8176fd90
-0x8176FCB0  lwz      r10, 0xec(r3)
-0x8176FCB4  rlwinm.  r9, r10, 0, 1, 1
-0x8176FCB8  beq      0x8176fd90
-0x8176FCBC  rlwinm.  r9, r10, 0x19, 0x1f, 0x1f
-0x8176FCC0  beq      0x8176fccc
-0x8176FCC4  stw      r5, 0xb0(r3)
-0x8176FCC8  b        0x8176fcd4
-0x8176FCCC  cmplwi   cr6, r11, 0
-0x8176FCD0  beq      cr6, 0x8176fd90
-0x8176FCD4  rlwinm.  r11, r10, 0, 2, 2
-0x8176FCD8  bne      0x8176fd90
-0x8176FCDC  lwz      r11, 0x5c(r31)
-0x8176FCE0  cmplwi   cr6, r11, 0x103
-0x8176FCE4  beq      cr6, 0x8176fd90
-0x8176FCE8  lwz      r11, 0xb0(r31)
-0x8176FCEC  cmplw    cr6, r29, r11
-0x8176FCF0  ble      cr6, 0x8176fcfc
-0x8176FCF4  li       r30, 0x6f
-0x8176FCF8  b        0x8176fd94
-0x8176FCFC  lwz      r11, 0xe0(r31)
-0x8176FD00  li       r30, 0
-0x8176FD04  cmplwi   cr6, r11, 0
-0x8176FD08  ble      cr6, 0x8176fd10
-0x8176FD0C  stw      r30, 0xe0(r31)
-0x8176FD10  cmplwi   cr6, r9, 0
-0x8176FD14  beq      cr6, 0x8176fd60
-0x8176FD18  cmplwi   cr6, r4, 0
-0x8176FD1C  bne      cr6, 0x8176fd60
-0x8176FD20  cmplwi   cr6, r29, 0
-0x8176FD24  bne      cr6, 0x8176fd60
-0x8176FD28  lwz      r11, 0xc(r31)
-0x8176FD2C  addi     r3, r31, 8
-0x8176FD30  cmplwi   cr6, r11, 0
-0x8176FD34  beq      cr6, 0x8176fd94
-0x8176FD38  lwz      r10, 8(r3)
-0x8176FD3C  rlwinm.  r10, r10, 0, 0xb, 0xb
-0x8176FD40  beq      0x8176fd94
-0x8176FD44  li       r7, 4
-0x8176FD48  lwz      r4, 0xdc(r31)
-0x8176FD4C  li       r6, 0
-0x8176FD50  mtctr    r11
-0x8176FD54  lis      r5, 0x10
-0x8176FD58  bctrl    
-0x8176FD5C  b        0x8176fd94
-0x8176FD60  addi     r8, r31, 0x48
-0x8176FD64  lwz      r3, 0x1c(r31)
-0x8176FD68  li       r7, 0
-0x8176FD6C  li       r6, 0
-0x8176FD70  mr       r5, r29
-0x8176FD74  bl       0x81774ef0
-0x8176FD78  or.      r30, r3, r3
-0x8176FD7C  bne      0x8176fd94
-0x8176FD80  lwz      r11, 0xb0(r31)
-0x8176FD84  subf     r11, r29, r11
-0x8176FD88  stw      r11, 0xb0(r31)
-0x8176FD8C  b        0x8176fd94
-0x8176FD90  li       r30, 0x2ef3
-0x8176FD94  mr       r3, r30
-0x8176FD98  addi     r1, r1, 0x70
-0x8176FD9C  b        0x8172d41c
-~~~
-
 ## XHTTP request/response handle validation implementation (0x8176F8A0)
 - PDATA function: not in PDATA
 
@@ -22443,50 +22591,6 @@
 0x8177892C  mr       r3, r30
 0x81778930  addi     r1, r1, 0xb0
 0x81778934  b        0x8172d3fc
-~~~
-
-## XHTTP buffered response transfer implementation (0x81770E70)
-- PDATA function: 0x81770E70
-
-~~~asm
-0x81770E70  mflr     r12
-0x81770E74  bl       0x8172d3cc
-0x81770E78  stwu     r1, -0x70(r1)
-0x81770E7C  ld       r11, 0x498(r3)
-0x81770E80  clrldi   r10, r5, 0x20
-0x81770E84  mr       r31, r3
-0x81770E88  mr       r29, r4
-0x81770E8C  mr       r30, r5
-0x81770E90  cmpld    cr6, r10, r11
-0x81770E94  ble      cr6, 0x81770e9c
-0x81770E98  slwi     r30, r11, 0
-0x81770E9C  clrldi   r10, r30, 0x20
-0x81770EA0  lwz      r3, 0x4bc(r31)
-0x81770EA4  mr       r5, r30
-0x81770EA8  subf     r11, r10, r11
-0x81770EAC  mr       r4, r29
-0x81770EB0  std      r11, 0x498(r31)
-0x81770EB4  bl       0x816d6180
-0x81770EB8  cmplwi   r3, 0
-0x81770EBC  bne      0x81770efc
-0x81770EC0  lwz      r11, 0xc(r31)
-0x81770EC4  addi     r3, r31, 8
-0x81770EC8  cmplwi   cr6, r11, 0
-0x81770ECC  beq      cr6, 0x81770ef4
-0x81770ED0  lwz      r10, 8(r3)
-0x81770ED4  rlwinm.  r10, r10, 0, 0xc, 0xc
-0x81770ED8  beq      0x81770ef4
-0x81770EDC  mr       r7, r30
-0x81770EE0  lwz      r4, 0xdc(r31)
-0x81770EE4  mr       r6, r29
-0x81770EE8  mtctr    r11
-0x81770EEC  lis      r5, 8
-0x81770EF0  bctrl    
-0x81770EF4  li       r3, 0
-0x81770EF8  b        0x81770f00
-0x81770EFC  li       r3, 0x45d
-0x81770F00  addi     r1, r1, 0x70
-0x81770F04  b        0x8172d41c
 ~~~
 
 ## XHTTP response body stream read implementation (0x81774D28)
