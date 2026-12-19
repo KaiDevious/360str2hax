@@ -189,6 +189,28 @@ def main():
                 and int(re.match(r"0x([0-9a-fA-F]+)",i.op_str).group(1),16)==target],
               "disassembly":[{"address":f"0x{i.address:08X}","bytes":i.bytes.hex().upper(),"mnemonic":i.mnemonic,"operands":i.op_str} for i in window]})
     (a.output/"mp-core-helper-address-windows.json").write_text(json.dumps(address_windows,indent=2)+"\\n",encoding="utf-8")
+    # Trace the four imported dashboard routines and enumerate their MP.Core callers.
+    dashboard_traces=[]
+    for item in resolved:
+        stub=int(item["mp_core_import_stub"],16)
+        target=int(item["dashboard_target"],16)
+        fn=next((f for f in dash_funcs if f[0]==target),None)
+        if fn is None: raise SystemExit(f"resolved dashboard target lacks PDATA start: {target:08X}")
+        start,size,packed=fn
+        off=start-dash_meta["image_base"]
+        ins=list(md.disasm(dash_image[off:off+size],start))
+        mp_callers=[]
+        for caller,insns in disasm_cache.items():
+            for i in insns:
+                if i.mnemonic in ("bl","b"):
+                    m=re.match(r"0x([0-9a-fA-F]+)",i.op_str)
+                    if m and int(m.group(1),16)==stub:
+                        mp_callers.append({"caller":f"0x{caller:08X}","instruction":f"0x{i.address:08X}"})
+        dashboard_traces.append({**item,"dashboard_function_disassembly":[
+          {"address":f"0x{i.address:08X}","bytes":i.bytes.hex().upper(),"mnemonic":i.mnemonic,"operands":i.op_str} for i in ins],
+          "mp_core_direct_callers":mp_callers})
+    (a.output/"mp-core-dashboard-import-trace.json").write_text(
+      json.dumps(dashboard_traces,indent=2)+"\n",encoding="utf-8")
     candidate_functions=[]
     for fn in sorted(candidate_starts):
         candidate_functions.append({"function":f"0x{fn:08X}",
