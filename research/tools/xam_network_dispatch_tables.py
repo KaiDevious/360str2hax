@@ -239,6 +239,11 @@ def main():
             "entry_address": f"0x{address:08X}",
             "value": f"0x{value:08X}" if value is not None else None,
             "function": containing(value) if value is not None else None,
+            "xam_export_ordinal_match": (
+                {"ordinal": f"0x{value:04X}", "address": f"0x{exports[value]:08X}",
+                 "function": containing(exports[value])}
+                if value is not None and value in exports else None
+            ),
             "disassembly": window(value, 160) if value is not None and base <= value < base + len(image) else []
         })
 
