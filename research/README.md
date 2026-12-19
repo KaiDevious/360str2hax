@@ -12,6 +12,9 @@ This folder is the consolidated research archive for the **360str2hax** project.
 
 - [69 — Retail 17559 XAM XML response vtable resolution](69-xam-xml-response-vtable-resolution.md)
 - [68 — Retail XHTTP wrapper callers](68-dashboard-network-imports/xhttp-wrapper-callers.md)
+- [68 — XAM network API trace](68-dashboard-network-imports/xam-network-api-trace.md)
+- [68 — XAM network dispatch and XML object tables](68-dashboard-network-imports/xam-network-dispatch-tables.md)
+- [63 — MP.Core string cross-reference report](63-mp-core-xrefs/mp-core-xref-report.md)
 - [63 — MP.Core string pointer table](63-mp-core-xrefs/mp-core-string-pointers.tsv)
 
 - [62 — Retail 17559 MP.Core import and string census](62-mp-core/mp-core-analysis.md)
@@ -53,4 +56,4 @@ Project constraints: DNS-only entry point; no USB, game/save trigger, soldering,
 
 ## Current verdict
 
-**No DNS-only code-execution path has been demonstrated.** Marketplace feed parsing remains an open research lead. The 17559 MP.Core binary is now pinned by hash, image base, size, entry point, and PDATA count, but its catalog parser call graph is not publicly exposed in the checked artifacts. EPIX and system-online module delivery have documented signature/integrity checks. NXE 9199 command-dispatch research is a historical-generation reference and cannot be assumed to describe 17559. See [STATUS.md](STATUS.md) and [MASTER.md](MASTER.md) for the full assessment.
+**No DNS-only code-execution path has been demonstrated.** Marketplace feed parsing remains an open research lead. The 17559 MP.Core binary is pinned and its catalog strings have been cross-referenced, but its full parser call graph is not established. The XAM XML-download/XHTTP response-object path is now statically traced through buffer-handling methods, but the virtual call sites and link to Marketplace response bytes remain unproven. EPIX and system-online module delivery have documented signature/integrity checks. NXE 9199 command-dispatch research is a historical-generation reference and cannot be assumed to describe 17559. See [STATUS.md](STATUS.md) and [MASTER.md](MASTER.md) for the full assessment.
