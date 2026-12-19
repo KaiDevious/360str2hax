@@ -22,6 +22,11 @@ HELPERS = {
     0x8176A398: "XHTTP shared request dispatcher helper",
     0x81776A18: "XML download start helper",
     0x81775950: "XHTTP URL-cracking helper",
+    0x8176F8D0: "XHTTP request construction / submission helper",
+    0x81772CD8: "XHTTP request buffer allocation helper",
+    0x81772978: "XHTTP caller-buffer initialization helper",
+    0x81773170: "XHTTP session/handle lookup helper",
+    0x81769C28: "XHTTP handle-state helper",
 }
 TABLE_BASE = 0x81AC7C38
 DASHBOARD_WRAPPER_INDEX = 1
