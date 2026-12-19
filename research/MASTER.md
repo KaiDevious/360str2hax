@@ -911,3 +911,54 @@ The pinned Dash.MP.Core.xex source and decoded image passed SHA-256, base, size,
 The 11 calls selected by the script's broad “network-named” keyword filter include content-management/background-download APIs. The obvious socket-init import is NetDll_WSAStartup at caller 0x9EC24F60; this is not itself evidence of catalog response parsing. No imported HTTP/XML parser API was identified. The generated analyzer covers direct PPC branch-and-link calls to import thunks and static string extraction; it does not yet calculate string xrefs, resolve indirect calls, or trace response buffers/parser calls. Thus report 62 is a verified import/string census, not a parser call graph or vulnerability finding. See research/62-mp-core/mp-core-analysis.md and its TSV tables.
 
 Next: add PPC code/data cross-references for catalog/HTTP strings, disassemble the referencing functions, then trace request construction, response acquisition, bounds/length handling, allocation, and parser dispatch. Preserve the distinction between the NextDNS hostname observation and the static binary evidence. No production DNS rewrite or malformed response testing is justified yet.
+
+## 14. Retail 17559 MP.Core string cross-references and object helpers
+
+Reports 63–67 extend the report-62 census without changing its limits:
+
+- Report 63 cross-references static Marketplace/catalog strings and pointer tables. The table contains `FindGames`, `FindGameOffers`, `/Catalog/Catalog.asmx/Query`, `/marketplacecatalog/v1/product`, `HttpGet`, `HttpPost`, `QueryResult`, and `xParseXml`.
+- The `xParseXml` string pointer at `0x9EC4CEE4` is adjacent to a function pointer at `0x9EC4CEE8` resolving to `0x9EC19DC0`. This adjacency is a useful lead but does not prove that this function parses the live HTTP response.
+- The `GetResponse` string references in functions `0x9EC0A6F0` and `0x9EC0A880` flow through generic named-property lookup helpers. The inspected operations look like generic property lookup and validation, not direct proof of HTTP response-body consumption.
+- The helper trace of `0x9EC19DC0`, `0x9EC19D28`, `0x9EC1A7A0`, `0x9EC1C528`, and related functions shows structured-object construction and field processing. None has yet been proven to consume attacker-controlled Marketplace response bytes.
+- Dashboard helper mappings resolved several imported property/object helpers to dashboard ordinals and functions. These are generic object/property routines, not a demonstrated network parser.
+
+Raw pointer table: [MP.Core string pointers](63-mp-core-xrefs/mp-core-string-pointers.tsv). See the numbered 63–67 reports and generated traces for exact disassembly and address evidence.
+
+## 15. Retail 17559 XAM network and XML-download path
+
+Report 68 documents the XAM-side transport investigation:
+
+- XAM source and decoded image identities are pinned; image base is `0x815F0000`, with 13,799 PDATA functions.
+- `NetDll_XHttpOpenRequestUsingMemory` is exported at `0x8176BD28`; the dashboard import wrapper is at `0x92247B60`, with direct callers at `0x92436F28` and `0x9288C670`.
+- The wrapper forwards through dispatcher `0x9293AFEC`.
+- XHTTP request construction at `0x8176F8D0` builds request strings in a bounded internal buffer with a `0x8100` byte cap and observed length/capacity checks. No overflow has been confirmed.
+- The XML download start path allocates and initializes an XML object, then `0x81778768` sets up an XHTTP request, response metadata query, and send/receive sequence.
+- The response helper path includes buffered and stream-transfer operations, including `0x817726A8`. Existing inspected paths show bounds-aware copies and transfer-length checks, but the complete asynchronous state machine has not been exhaustively audited.
+- The XML download path is a confirmed static XAM request setup chain. It is not yet proof that Marketplace catalog responses pass through this XAM XML object or that a vulnerable parser is reached.
+
+The XAM DNS resolver is a separate open target: `NetDll_XNetDnsLookup` at `0x81741150` loads a global pointer at `0x81AC7C04` and branches through `0x81756F00` / `0x81759E70`. Its full resolver implementation remains untraced.
+
+## 16. XML response object vtables — current lead
+
+Report 69 records two XML-related vtable locations:
+
+- `0x815F0B1C`, installed by initializer `0x81777AF8`.
+- `0x815F0B78`, installed by initializer `0x81778658`.
+
+The first table contains several small words that match XAM export ordinals, including `0x034D`, `0x0355`, `0x0353`, `0x0350`, `0x0357`, and `0x0351`. These must be resolved through the XAM export map rather than disassembled as absolute addresses.
+
+Scanner correction commit `67aeccef39c33266c99ebaaeb6667ce69f995a8b` now resolves matching ordinals and disassembles the resolved export functions. It also extracts the second vtable. At the time of consolidation, the workflow artifact for that commit had not yet been confirmed, so the corrected output is pending verification.
+
+Do not call these slots callbacks or parser methods until the resolved function bodies and virtual call sites prove their roles. Runtime object reachability and response-data flow are still unknown.
+
+Focused report: [69 — XAM XML response vtable resolution](69-xam-xml-response-vtable-resolution.md).
+
+## 17. Latest static-analysis priorities
+
+1. Verify the corrected vtable workflow artifact and inspect both tables' resolved export functions.
+2. Find virtual call sites and trace whether either XML object receives HTTP response bytes or parser results.
+3. Trace `NetDll_XNetDnsLookup` through its global resolver pointer and helper branches.
+4. Continue the full XHTTP asynchronous response and stream-buffer audit.
+5. Keep the MP.Core Marketplace parser path distinct from the generic XAM XML download path unless a concrete call/data-flow link connects them.
+
+**Updated conclusion:** The project has established static Marketplace-related strings and pointer tables in MP.Core, a static XAM XML-download/XHTTP request setup path, and two XML-related object vtables. These are research leads, not a demonstrated vulnerability. No DNS-only exploit, parser flaw, or code execution has been established.
