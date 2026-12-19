@@ -20433,7 +20433,7 @@
 0x81778710  blr      
 ~~~
 
-## XML download continue/read-and-parse implementation (0x817784E0)
+## XML download continue state machine (0x817784E0)
 - PDATA function: 0x817784E0
 
 ~~~asm
@@ -20472,6 +20472,185 @@
 0x81778560  mtlr     r12
 0x81778564  ld       r31, -0x10(r1)
 0x81778568  blr      
+~~~
+
+## XML download continue nested response processing helper (0x81778A48)
+- PDATA function: 0x81778A48
+
+~~~asm
+0x81778A48  mflr     r12
+0x81778A4C  bl       0x8172d3c0
+0x81778A50  stwu     r1, -0x90(r1)
+0x81778A54  lwz      r11, 8(r3)
+0x81778A58  mr       r31, r3
+0x81778A5C  mr       r5, r4
+0x81778A60  cmpwi    cr6, r11, 4
+0x81778A64  bne      cr6, 0x81778a70
+0x81778A68  lwz      r30, 0xc(r3)
+0x81778A6C  b        0x81778cf0
+0x81778A70  lwz      r4, 0x18(r31)
+0x81778A74  lwz      r3, 4(r31)
+0x81778A78  bl       0x8176be28
+0x81778A7C  li       r26, 4
+0x81778A80  li       r27, 0
+0x81778A84  cmpwi    r3, 0
+0x81778A88  beq      0x81778cd8
+0x81778A8C  lwz      r30, 0xc(r31)
+0x81778A90  cmpwi    cr6, r30, 1
+0x81778A94  beq      cr6, 0x81778cf0
+0x81778A98  cmpwi    cr6, r30, 0
+0x81778A9C  bne      cr6, 0x81778c3c
+0x81778AA0  lwz      r11, 8(r31)
+0x81778AA4  cmpwi    cr6, r11, 1
+0x81778AA8  beq      cr6, 0x81778cb0
+0x81778AAC  cmpwi    cr6, r11, 2
+0x81778AB0  beq      cr6, 0x81778ba4
+0x81778AB4  lwz      r11, 0x40(r31)
+0x81778AB8  mr       r28, r27
+0x81778ABC  lwz      r4, 0x28(r31)
+0x81778AC0  add      r10, r4, r11
+0x81778AC4  lwz      r11, 0x24(r31)
+0x81778AC8  stw      r10, 0x40(r31)
+0x81778ACC  cmpwi    cr6, r11, -1
+0x81778AD0  beq      cr6, 0x81778b54
+0x81778AD4  subf.    r11, r4, r11
+0x81778AD8  stw      r11, 0x24(r31)
+0x81778ADC  bne      0x81778b6c
+0x81778AE0  li       r28, 1
+0x81778AE4  lwz      r11, 0(r31)
+0x81778AE8  addi     r29, r31, 0x2c
+0x81778AEC  mr       r6, r28
+0x81778AF0  mr       r5, r29
+0x81778AF4  mr       r3, r31
+0x81778AF8  lwz      r11, 4(r11)
+0x81778AFC  mtctr    r11
+0x81778B00  bctrl    
+0x81778B04  or.      r30, r3, r3
+0x81778B08  blt      0x81778c3c
+0x81778B0C  cmpwi    cr6, r28, 0
+0x81778B10  bne      cr6, 0x81778c80
+0x81778B14  lwz      r11, 0x10(r31)
+0x81778B18  li       r9, 1
+0x81778B1C  lwz      r10, 0x14(r31)
+0x81778B20  lwz      r5, 0(r29)
+0x81778B24  add      r10, r10, r11
+0x81778B28  lwz      r11, 0x24(r31)
+0x81778B2C  stw      r9, 0xc(r31)
+0x81778B30  subf     r6, r5, r10
+0x81778B34  cmpwi    cr6, r11, -1
+0x81778B38  stw      r6, 0x50(r1)
+0x81778B3C  beq      cr6, 0x81778b88
+0x81778B40  cmplw    cr6, r6, r11
+0x81778B44  ble      cr6, 0x81778b90
+0x81778B48  mr       r6, r11
+0x81778B4C  stw      r11, 0x50(r1)
+0x81778B50  b        0x81778b90
+0x81778B54  lwz      r9, 0x3c(r31)
+0x81778B58  cmplw    cr6, r10, r9
+0x81778B5C  ble      cr6, 0x81778b6c
+0x81778B60  lis      r30, -0x7ff9
+0x81778B64  ori      r30, r30, 0xea
+0x81778B68  b        0x81778c3c
+0x81778B6C  cmplwi   cr6, r4, 0
+0x81778B70  bne      cr6, 0x81778ae4
+0x81778B74  cmpwi    cr6, r11, -1
+0x81778B78  beq      cr6, 0x81778ae0
+0x81778B7C  lis      r30, -0x7ff9
+0x81778B80  ori      r30, r30, 0x45d
+0x81778B84  b        0x81778c3c
+0x81778B88  cmplwi   cr6, r6, 0
+0x81778B8C  beq      cr6, 0x81778c80
+0x81778B90  li       r7, 0
+0x81778B94  lwz      r4, 0x20(r31)
+0x81778B98  lwz      r3, 4(r31)
+0x81778B9C  bl       0x8176bdc8
+0x81778BA0  b        0x81778cd0
+0x81778BA4  stw      r26, 0x50(r1)
+0x81778BA8  addi     r30, r31, 0x30
+0x81778BAC  lis      r5, 0x2000
+0x81778BB0  lwz      r3, 4(r31)
+0x81778BB4  li       r9, 0
+0x81778BB8  lwz      r4, 0x20(r31)
+0x81778BBC  addi     r8, r1, 0x50
+0x81778BC0  mr       r7, r30
+0x81778BC4  li       r6, 0
+0x81778BC8  ori      r5, r5, 0xfffe
+0x81778BCC  bl       0x8176bdb0
+0x81778BD0  cmpwi    r3, 0
+0x81778BD4  beq      0x81778cd8
+0x81778BD8  lwz      r11, 0(r30)
+0x81778BDC  cmplwi   cr6, r11, 0xc8
+0x81778BE0  beq      cr6, 0x81778bec
+0x81778BE4  cmplwi   cr6, r11, 0x1f4
+0x81778BE8  bne      cr6, 0x81778b7c
+0x81778BEC  stw      r26, 0x50(r1)
+0x81778BF0  addi     r29, r31, 0x24
+0x81778BF4  lis      r5, 0x2000
+0x81778BF8  lwz      r4, 0x20(r31)
+0x81778BFC  li       r9, 0
+0x81778C00  lwz      r3, 4(r31)
+0x81778C04  addi     r8, r1, 0x50
+0x81778C08  mr       r7, r29
+0x81778C0C  li       r6, 0
+0x81778C10  ori      r5, r5, 9
+0x81778C14  bl       0x8176bdb0
+0x81778C18  cmpwi    r3, 0
+0x81778C1C  bne      0x81778c74
+0x81778C20  bl       0x8171c888
+0x81778C24  cmplwi   cr6, r3, 0x2f76
+0x81778C28  beq      cr6, 0x81778c68
+0x81778C2C  cmpwi    cr6, r3, 0
+0x81778C30  ble      cr6, 0x81778ce4
+0x81778C34  clrlwi   r11, r3, 0x10
+0x81778C38  oris     r30, r11, 0x8007
+0x81778C3C  lwz      r4, 0x1c(r31)
+0x81778C40  lwz      r3, 4(r31)
+0x81778C44  bl       0x8176bca8
+0x81778C48  stw      r27, 0x1c(r31)
+0x81778C4C  lwz      r4, 0x18(r31)
+0x81778C50  lwz      r3, 4(r31)
+0x81778C54  bl       0x8176bca8
+0x81778C58  stw      r30, 0xc(r31)
+0x81778C5C  stw      r27, 0x18(r31)
+0x81778C60  stw      r26, 8(r31)
+0x81778C64  b        0x81778cf0
+0x81778C68  li       r11, -1
+0x81778C6C  stw      r11, 0(r29)
+0x81778C70  b        0x81778c94
+0x81778C74  lwz      r11, 0(r29)
+0x81778C78  cmplwi   cr6, r11, 0
+0x81778C7C  bne      cr6, 0x81778c88
+0x81778C80  mr       r30, r27
+0x81778C84  b        0x81778c3c
+0x81778C88  lwz      r10, 0x3c(r31)
+0x81778C8C  cmplw    cr6, r11, r10
+0x81778C90  bgt      cr6, 0x81778b60
+0x81778C94  li       r11, 3
+0x81778C98  lwz      r6, 0x14(r31)
+0x81778C9C  li       r10, 1
+0x81778CA0  lwz      r5, 0x10(r31)
+0x81778CA4  stw      r11, 8(r31)
+0x81778CA8  stw      r10, 0xc(r31)
+0x81778CAC  b        0x81778b90
+0x81778CB0  li       r11, 2
+0x81778CB4  lwz      r4, 0x20(r31)
+0x81778CB8  li       r10, 1
+0x81778CBC  lwz      r3, 4(r31)
+0x81778CC0  stw      r11, 8(r31)
+0x81778CC4  li       r5, 0
+0x81778CC8  stw      r10, 0xc(r31)
+0x81778CCC  bl       0x8176bd98
+0x81778CD0  cmpwi    r3, 0
+0x81778CD4  bne      0x81778cec
+0x81778CD8  bl       0x8171c888
+0x81778CDC  cmpwi    r3, 0
+0x81778CE0  bgt      0x81778c34
+0x81778CE4  mr       r30, r3
+0x81778CE8  b        0x81778c3c
+0x81778CEC  li       r30, 1
+0x81778CF0  mr       r3, r30
+0x81778CF4  addi     r1, r1, 0x90
+0x81778CF8  b        0x8172d410
 ~~~
 
 ## XML download continue export implementation (0x817769B8)
