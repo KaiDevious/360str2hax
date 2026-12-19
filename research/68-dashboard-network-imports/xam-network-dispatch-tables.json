@@ -117,6 +117,7 @@
       "entry_address": "0x815F0B1C",
       "value": "0x0000016C",
       "function": null,
+      "xam_export_ordinal_match": null,
       "disassembly": []
     },
     {
@@ -124,6 +125,7 @@
       "entry_address": "0x815F0B20",
       "value": "0x00000119",
       "function": null,
+      "xam_export_ordinal_match": null,
       "disassembly": []
     },
     {
@@ -131,6 +133,11 @@
       "entry_address": "0x815F0B24",
       "value": "0x0000034D",
       "function": null,
+      "xam_export_ordinal_match": {
+        "ordinal": "0x034D",
+        "address": "0x81782408",
+        "function": null
+      },
       "disassembly": []
     },
     {
@@ -138,6 +145,16 @@
       "entry_address": "0x815F0B28",
       "value": "0x00000355",
       "function": null,
+      "xam_export_ordinal_match": {
+        "ordinal": "0x0355",
+        "address": "0x8177D978",
+        "function": {
+          "start": "0x8177D978",
+          "size": 80,
+          "offset": 0,
+          "packed": "0x40001404"
+        }
+      },
       "disassembly": []
     },
     {
@@ -145,6 +162,11 @@
       "entry_address": "0x815F0B2C",
       "value": "0x00000353",
       "function": null,
+      "xam_export_ordinal_match": {
+        "ordinal": "0x0353",
+        "address": "0x8177DAA0",
+        "function": null
+      },
       "disassembly": []
     },
     {
@@ -152,6 +174,11 @@
       "entry_address": "0x815F0B30",
       "value": "0x00000350",
       "function": null,
+      "xam_export_ordinal_match": {
+        "ordinal": "0x0350",
+        "address": "0x8177DA60",
+        "function": null
+      },
       "disassembly": []
     },
     {
@@ -159,6 +186,11 @@
       "entry_address": "0x815F0B34",
       "value": "0x00000357",
       "function": null,
+      "xam_export_ordinal_match": {
+        "ordinal": "0x0357",
+        "address": "0x817C4A58",
+        "function": null
+      },
       "disassembly": []
     },
     {
@@ -166,6 +198,16 @@
       "entry_address": "0x815F0B38",
       "value": "0x00000351",
       "function": null,
+      "xam_export_ordinal_match": {
+        "ordinal": "0x0351",
+        "address": "0x817821E8",
+        "function": {
+          "start": "0x817821E8",
+          "size": 316,
+          "offset": 0,
+          "packed": "0x40004F03"
+        }
+      },
       "disassembly": []
     },
     {
@@ -173,6 +215,7 @@
       "entry_address": "0x815F0B3C",
       "value": "0x00000000",
       "function": null,
+      "xam_export_ordinal_match": null,
       "disassembly": []
     },
     {
@@ -180,6 +223,7 @@
       "entry_address": "0x815F0B40",
       "value": "0x00000000",
       "function": null,
+      "xam_export_ordinal_match": null,
       "disassembly": []
     },
     {
@@ -187,6 +231,7 @@
       "entry_address": "0x815F0B44",
       "value": "0xA192AA5D",
       "function": null,
+      "xam_export_ordinal_match": null,
       "disassembly": []
     },
     {
@@ -194,6 +239,7 @@
       "entry_address": "0x815F0B48",
       "value": "0x00000000",
       "function": null,
+      "xam_export_ordinal_match": null,
       "disassembly": []
     },
     {
@@ -201,6 +247,7 @@
       "entry_address": "0x815F0B4C",
       "value": "0x02000000",
       "function": null,
+      "xam_export_ordinal_match": null,
       "disassembly": []
     },
     {
@@ -208,6 +255,7 @@
       "entry_address": "0x815F0B50",
       "value": "0x62000000",
       "function": null,
+      "xam_export_ordinal_match": null,
       "disassembly": []
     },
     {
@@ -215,6 +263,7 @@
       "entry_address": "0x815F0B54",
       "value": "0xC0380600",
       "function": null,
+      "xam_export_ordinal_match": null,
       "disassembly": []
     },
     {
@@ -222,6 +271,7 @@
       "entry_address": "0x815F0B58",
       "value": "0xC0380600",
       "function": null,
+      "xam_export_ordinal_match": null,
       "disassembly": []
     }
   ],
