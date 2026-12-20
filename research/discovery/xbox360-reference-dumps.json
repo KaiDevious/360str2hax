@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-19T17:23:05.591257+00:00",
+  "generated_utc": "2026-12-20T15:21:28.225031+00:00",
   "queries": [
     "Xbox 360 17559 retail XAM XEX",
     "Xbox 360 17559 default.xex dashboard dump",
@@ -32,11 +32,11 @@
       "query": "Xbox 360 17559 system update PIRS files",
       "site": "Internet Archive",
       "domain": "archive.org",
-      "title": "Xbox 360 - System Update CDs",
-      "identifier": "xbox-360-system-update-cd",
-      "url": "https://archive.org/details/xbox-360-system-update-cd",
-      "description": "PIRS-format system update files for Xbox 360 distributed by Microsoft for burning onto a CD to update a console offline. The CD zip for build 13604 is missing, but the files (other than default.xex) should match the corresponding USB zip here: https://archive.org/details/xbox-360-system-update-zip The default.xex file for 13604 may match 13599 or 14699, or may be unique. The CD zip for build 14719 is also missing, but the files will match the corresponding USB zip, and the default.xex file will ",
-      "media_type": "software",
+      "title": "Xbox 360 - System Updates - su20076000_00000000",
+      "identifier": "su20076000_00000000",
+      "url": "https://archive.org/details/su20076000_00000000",
+      "description": "All known Xbox 360 System Update files (su20076000_00000000, signed for retail consoles). Obtained from Xbox Live, Online PC downloads, Game Discs, Microsoft CDN, Dashboard Betas, and more. When there are two variants, this repo stores the PIRS-signed variant of the SU (but stores LIVE-signed files if they are the only build available). For the LIVE-signed variants, see\u00a0https://archive.org/details/xbox-360-system-update-live-files WANTED: 2808, 2857 build size crc32 md5 sha1 2241 1675264 e13ca65",
+      "media_type": "data",
       "payload_downloaded": false
     },
     {
@@ -54,11 +54,11 @@
       "query": "Xbox 360 17559 system update PIRS files",
       "site": "Internet Archive",
       "domain": "archive.org",
-      "title": "Xbox 360 - System Updates - su20076000_00000000",
-      "identifier": "su20076000_00000000",
-      "url": "https://archive.org/details/su20076000_00000000",
-      "description": "All known Xbox 360 System Update files (su20076000_00000000, signed for retail consoles). Obtained from Xbox Live, Online PC downloads, Game Discs, Microsoft CDN, Dashboard Betas, and more. When there are two variants, this repo stores the PIRS-signed variant of the SU (but stores LIVE-signed files if they are the only build available). For the LIVE-signed variants, see\u00a0https://archive.org/details/xbox-360-system-update-live-files WANTED: 2808, 2857 build size crc32 md5 sha1 2241 1675264 e13ca65",
-      "media_type": "data",
+      "title": "Xbox 360 - System Update CDs",
+      "identifier": "xbox-360-system-update-cd",
+      "url": "https://archive.org/details/xbox-360-system-update-cd",
+      "description": "PIRS-format system update files for Xbox 360 distributed by Microsoft for burning onto a CD to update a console offline. The CD zip for build 13604 is missing, but the files (other than default.xex) should match the corresponding USB zip here: https://archive.org/details/xbox-360-system-update-zip The default.xex file for 13604 may match 13599 or 14699, or may be unique. The CD zip for build 14719 is also missing, but the files will match the corresponding USB zip, and the default.xex file will ",
+      "media_type": "software",
       "payload_downloaded": false
     },
     {
@@ -74,6 +74,225 @@
     }
   ],
   "archive_inventories": [
+    {
+      "identifier": "su20076000_00000000",
+      "url": "https://archive.org/details/su20076000_00000000",
+      "metadata_ok": true,
+      "file_count": 98,
+      "relevant_files": [
+        {
+          "name": "16525/su20076000_00000000.bin",
+          "size": "11751424",
+          "format": "Unknown",
+          "sha1": "f391b64cb1640066e5f211f2e7ca2888c5f1d53a",
+          "md5": "ba9080c3bf68cede0f69d4412adde38c"
+        },
+        {
+          "name": "17335/su20076000_00000000.bin",
+          "size": "11784192",
+          "format": "Unknown",
+          "sha1": "1c5e09ca4359282317d187f73562430c895c5e74",
+          "md5": "8dff16489569e123ca0ee86e240f8c1a"
+        },
+        {
+          "name": "17559/su20076000_00000000",
+          "size": "11862016",
+          "format": "Unknown",
+          "sha1": "dab521dfed2cb3d374b6feada4bcc8bfc74f093b",
+          "md5": "74f62f4174802d00e7f9933e247553fb"
+        }
+      ]
+    },
+    {
+      "identifier": "xbox-360-system-update-zip",
+      "url": "https://archive.org/details/xbox-360-system-update-zip",
+      "metadata_ok": true,
+      "file_count": 30,
+      "relevant_files": [
+        {
+          "name": "SystemUpdate12611.zip",
+          "size": "99289451",
+          "format": "ZIP",
+          "sha1": "d054377ddfa64ba58a513e0e71b1e80de1961e44",
+          "md5": "ec3993f90f0d450bfb748f90e2e0a9d7"
+        },
+        {
+          "name": "SystemUpdate13604USB.zip",
+          "size": "100449166",
+          "format": "ZIP",
+          "sha1": "79e8b0f35b0e3e805e3f5977cae1e6ccaa8a3513",
+          "md5": "ef99be49654ea26cf69992c57bda217e"
+        },
+        {
+          "name": "SystemUpdate_12625_USB.zip",
+          "size": "99305805",
+          "format": "ZIP",
+          "sha1": "3804e1498cd18fc818dfd37c39e76686984b3d15",
+          "md5": "bf0f685367343010580fdd5a770c1b11"
+        },
+        {
+          "name": "SystemUpdate_13146_USB.zip",
+          "size": "99955523",
+          "format": "ZIP",
+          "sha1": "96dccba09c5db1afe57184f4db1ffaa1b4272a8e",
+          "md5": "f7cc2b7098b42391b4a1ba9265cd16bb"
+        },
+        {
+          "name": "SystemUpdate_13599_USB.zip",
+          "size": "100444949",
+          "format": "ZIP",
+          "sha1": "63d49b9d6862ea9d4a386ed726c3c522db7b2686",
+          "md5": "802d518beddba6c0c64668f23b36823d"
+        },
+        {
+          "name": "SystemUpdate_14699_USB.zip",
+          "size": "93841886",
+          "format": "ZIP",
+          "sha1": "071953eaafa1076c7962aca2cdf1e4e61caa82e5",
+          "md5": "f051955a0e6eef5db9a194e3f9977321"
+        },
+        {
+          "name": "SystemUpdate_14717_USB.zip",
+          "size": "93887319",
+          "format": "ZIP",
+          "sha1": "d4a6eae3ce52fb76a4cdaba6ae4817cea2da2072",
+          "md5": "94d5abde37c4809b256a2ed01e1d20ad"
+        },
+        {
+          "name": "SystemUpdate_14719_USB.zip",
+          "size": "93885230",
+          "format": "ZIP",
+          "sha1": "c948cbb8e7ba6337229a49b2e9410f1b0228a088",
+          "md5": "549e8d0c30a6bf57f6565c1d0e78b1bb"
+        },
+        {
+          "name": "SystemUpdate_15574_USB.zip",
+          "size": "93905646",
+          "format": "ZIP",
+          "sha1": "682f1cfc9c38ab64dc393ea3833e265f790d6610",
+          "md5": "8bb11c8d74e8995a0a2f01dd05443ed8"
+        },
+        {
+          "name": "SystemUpdate_16197_USB.zip",
+          "size": "113026644",
+          "format": "ZIP",
+          "sha1": "bf5adc21cad517545218a03f232886c2b4396a03",
+          "md5": "e1fd65baf9b5f419c22fa9fea458c3c2"
+        },
+        {
+          "name": "SystemUpdate_16202_USB.zip",
+          "size": "113030954",
+          "format": "ZIP",
+          "sha1": "aecb1b9bbaec6ce5d9e7ac24d75b3124a9d2b8fe",
+          "md5": "44d975b111761220a39bf1659698f76b"
+        },
+        {
+          "name": "SystemUpdate_16203_USB.zip",
+          "size": "113028851",
+          "format": "ZIP",
+          "sha1": "bdf6c9deec9c2c2008ab14fd76e510dc801d3172",
+          "md5": "d47d39262b2e1c20c118abc8eeb9b84a"
+        },
+        {
+          "name": "SystemUpdate_16537_USB.zip",
+          "size": "113152227",
+          "format": "ZIP",
+          "sha1": "5513adc7077ee757e04eb59910d48f5c2f9beb11",
+          "md5": "c50838f5b4c1993e780b074c298afce6"
+        },
+        {
+          "name": "SystemUpdate_16547_USB.zip",
+          "size": "113161740",
+          "format": "ZIP",
+          "sha1": "ee581dd3763853f893c851a55ddf24f0385e8abf",
+          "md5": "8ec33057b4211d05c1879bf89e65948d"
+        },
+        {
+          "name": "SystemUpdate_16747_USB.zip",
+          "size": "115039515",
+          "format": "ZIP",
+          "sha1": "63d459a0003a98de38331740ef726f8375fa3916",
+          "md5": "1b15745d86d58590975c367b2841449f"
+        },
+        {
+          "name": "SystemUpdate_16756_USB.zip",
+          "size": "115038272",
+          "format": "ZIP",
+          "sha1": "4a0e79c96bed5dd2638cfc576064601c4ed167b3",
+          "md5": "f2c1d9278c7d714a5a3a61149a8463ae"
+        },
+        {
+          "name": "SystemUpdate_16767_USB.zip",
+          "size": "115061571",
+          "format": "ZIP",
+          "sha1": "d7a20f01fba54555397e04c6b500f31e675a7c5c",
+          "md5": "afb55a3db1fd0485f9c37de7d4be0b9d"
+        },
+        {
+          "name": "SystemUpdate_17148_USB.zip",
+          "size": "115062036",
+          "format": "ZIP",
+          "sha1": "916400015b7d705009dba3bf701c42b005862b7c",
+          "md5": "229603f809d751f6cf54d4f422b017c6"
+        },
+        {
+          "name": "SystemUpdate_17150_USB.zip",
+          "size": "115061262",
+          "format": "ZIP",
+          "sha1": "88c837e225d2e7d2b61806154982965f2ec7d1b9",
+          "md5": "ac5efb0072e4db9cb630240bd5e5127b"
+        },
+        {
+          "name": "SystemUpdate_17349_USB.zip",
+          "size": "115137784",
+          "format": "ZIP",
+          "sha1": "1321a0927e7dcab5f5786b2aed1910b7f9ee88d2",
+          "md5": "7efbe2e8a95c10394153c9e65aab4b6f"
+        },
+        {
+          "name": "SystemUpdate_17489_USB.zip",
+          "size": "115987335",
+          "format": "ZIP",
+          "sha1": "8970ca1c9ceb6c0e2af64eeec14f96f230c1df32",
+          "md5": "45758a236531206a4a15673d2c103f8c"
+        },
+        {
+          "name": "SystemUpdate_17502_USB.zip",
+          "size": "115987037",
+          "format": "ZIP",
+          "sha1": "819981d5c01f93b539ac257e7ba00a17d49fcfa4",
+          "md5": "b651602a33164698cadba9248769e124"
+        },
+        {
+          "name": "SystemUpdate_17511_USB.zip",
+          "size": "115984086",
+          "format": "ZIP",
+          "sha1": "7dae8ac20ef560ddc3bc423068210dbad872ba1d",
+          "md5": "7b2b1f1c96eddc8941afa0896463cbf3"
+        },
+        {
+          "name": "SystemUpdate_17526_USB.zip",
+          "size": "115982292",
+          "format": "ZIP",
+          "sha1": "09daa2b72bbb4ecaa11729e0f753ba36df02a74e",
+          "md5": "bec072b8e9d1bb34510cebb823fc120b"
+        },
+        {
+          "name": "SystemUpdate_17544_USB.zip",
+          "size": "115990692",
+          "format": "ZIP",
+          "sha1": "b3d4ce5ed4a474df79075cf9ba3780afa1c4204c",
+          "md5": "81dbcc3716d1d4af85acce2b496df3df"
+        },
+        {
+          "name": "SystemUpdate_17559_USB.zip",
+          "size": "115992188",
+          "format": "ZIP",
+          "sha1": "3e3cf2908656adf666ddc771aceefc3496e39195",
+          "md5": "dae8d4c690304c23da5d62508eeeb373"
+        }
+      ]
+    },
     {
       "identifier": "xbox-360-system-update-cd",
       "url": "https://archive.org/details/xbox-360-system-update-cd",
@@ -296,225 +515,6 @@
           "format": "ZIP",
           "sha1": "8370a9d51d2eb59fc943969ba047e7c48a8a64cf",
           "md5": "c49cd9667ba602addfd94f48005bcd63"
-        }
-      ]
-    },
-    {
-      "identifier": "xbox-360-system-update-zip",
-      "url": "https://archive.org/details/xbox-360-system-update-zip",
-      "metadata_ok": true,
-      "file_count": 30,
-      "relevant_files": [
-        {
-          "name": "SystemUpdate12611.zip",
-          "size": "99289451",
-          "format": "ZIP",
-          "sha1": "d054377ddfa64ba58a513e0e71b1e80de1961e44",
-          "md5": "ec3993f90f0d450bfb748f90e2e0a9d7"
-        },
-        {
-          "name": "SystemUpdate13604USB.zip",
-          "size": "100449166",
-          "format": "ZIP",
-          "sha1": "79e8b0f35b0e3e805e3f5977cae1e6ccaa8a3513",
-          "md5": "ef99be49654ea26cf69992c57bda217e"
-        },
-        {
-          "name": "SystemUpdate_12625_USB.zip",
-          "size": "99305805",
-          "format": "ZIP",
-          "sha1": "3804e1498cd18fc818dfd37c39e76686984b3d15",
-          "md5": "bf0f685367343010580fdd5a770c1b11"
-        },
-        {
-          "name": "SystemUpdate_13146_USB.zip",
-          "size": "99955523",
-          "format": "ZIP",
-          "sha1": "96dccba09c5db1afe57184f4db1ffaa1b4272a8e",
-          "md5": "f7cc2b7098b42391b4a1ba9265cd16bb"
-        },
-        {
-          "name": "SystemUpdate_13599_USB.zip",
-          "size": "100444949",
-          "format": "ZIP",
-          "sha1": "63d49b9d6862ea9d4a386ed726c3c522db7b2686",
-          "md5": "802d518beddba6c0c64668f23b36823d"
-        },
-        {
-          "name": "SystemUpdate_14699_USB.zip",
-          "size": "93841886",
-          "format": "ZIP",
-          "sha1": "071953eaafa1076c7962aca2cdf1e4e61caa82e5",
-          "md5": "f051955a0e6eef5db9a194e3f9977321"
-        },
-        {
-          "name": "SystemUpdate_14717_USB.zip",
-          "size": "93887319",
-          "format": "ZIP",
-          "sha1": "d4a6eae3ce52fb76a4cdaba6ae4817cea2da2072",
-          "md5": "94d5abde37c4809b256a2ed01e1d20ad"
-        },
-        {
-          "name": "SystemUpdate_14719_USB.zip",
-          "size": "93885230",
-          "format": "ZIP",
-          "sha1": "c948cbb8e7ba6337229a49b2e9410f1b0228a088",
-          "md5": "549e8d0c30a6bf57f6565c1d0e78b1bb"
-        },
-        {
-          "name": "SystemUpdate_15574_USB.zip",
-          "size": "93905646",
-          "format": "ZIP",
-          "sha1": "682f1cfc9c38ab64dc393ea3833e265f790d6610",
-          "md5": "8bb11c8d74e8995a0a2f01dd05443ed8"
-        },
-        {
-          "name": "SystemUpdate_16197_USB.zip",
-          "size": "113026644",
-          "format": "ZIP",
-          "sha1": "bf5adc21cad517545218a03f232886c2b4396a03",
-          "md5": "e1fd65baf9b5f419c22fa9fea458c3c2"
-        },
-        {
-          "name": "SystemUpdate_16202_USB.zip",
-          "size": "113030954",
-          "format": "ZIP",
-          "sha1": "aecb1b9bbaec6ce5d9e7ac24d75b3124a9d2b8fe",
-          "md5": "44d975b111761220a39bf1659698f76b"
-        },
-        {
-          "name": "SystemUpdate_16203_USB.zip",
-          "size": "113028851",
-          "format": "ZIP",
-          "sha1": "bdf6c9deec9c2c2008ab14fd76e510dc801d3172",
-          "md5": "d47d39262b2e1c20c118abc8eeb9b84a"
-        },
-        {
-          "name": "SystemUpdate_16537_USB.zip",
-          "size": "113152227",
-          "format": "ZIP",
-          "sha1": "5513adc7077ee757e04eb59910d48f5c2f9beb11",
-          "md5": "c50838f5b4c1993e780b074c298afce6"
-        },
-        {
-          "name": "SystemUpdate_16547_USB.zip",
-          "size": "113161740",
-          "format": "ZIP",
-          "sha1": "ee581dd3763853f893c851a55ddf24f0385e8abf",
-          "md5": "8ec33057b4211d05c1879bf89e65948d"
-        },
-        {
-          "name": "SystemUpdate_16747_USB.zip",
-          "size": "115039515",
-          "format": "ZIP",
-          "sha1": "63d459a0003a98de38331740ef726f8375fa3916",
-          "md5": "1b15745d86d58590975c367b2841449f"
-        },
-        {
-          "name": "SystemUpdate_16756_USB.zip",
-          "size": "115038272",
-          "format": "ZIP",
-          "sha1": "4a0e79c96bed5dd2638cfc576064601c4ed167b3",
-          "md5": "f2c1d9278c7d714a5a3a61149a8463ae"
-        },
-        {
-          "name": "SystemUpdate_16767_USB.zip",
-          "size": "115061571",
-          "format": "ZIP",
-          "sha1": "d7a20f01fba54555397e04c6b500f31e675a7c5c",
-          "md5": "afb55a3db1fd0485f9c37de7d4be0b9d"
-        },
-        {
-          "name": "SystemUpdate_17148_USB.zip",
-          "size": "115062036",
-          "format": "ZIP",
-          "sha1": "916400015b7d705009dba3bf701c42b005862b7c",
-          "md5": "229603f809d751f6cf54d4f422b017c6"
-        },
-        {
-          "name": "SystemUpdate_17150_USB.zip",
-          "size": "115061262",
-          "format": "ZIP",
-          "sha1": "88c837e225d2e7d2b61806154982965f2ec7d1b9",
-          "md5": "ac5efb0072e4db9cb630240bd5e5127b"
-        },
-        {
-          "name": "SystemUpdate_17349_USB.zip",
-          "size": "115137784",
-          "format": "ZIP",
-          "sha1": "1321a0927e7dcab5f5786b2aed1910b7f9ee88d2",
-          "md5": "7efbe2e8a95c10394153c9e65aab4b6f"
-        },
-        {
-          "name": "SystemUpdate_17489_USB.zip",
-          "size": "115987335",
-          "format": "ZIP",
-          "sha1": "8970ca1c9ceb6c0e2af64eeec14f96f230c1df32",
-          "md5": "45758a236531206a4a15673d2c103f8c"
-        },
-        {
-          "name": "SystemUpdate_17502_USB.zip",
-          "size": "115987037",
-          "format": "ZIP",
-          "sha1": "819981d5c01f93b539ac257e7ba00a17d49fcfa4",
-          "md5": "b651602a33164698cadba9248769e124"
-        },
-        {
-          "name": "SystemUpdate_17511_USB.zip",
-          "size": "115984086",
-          "format": "ZIP",
-          "sha1": "7dae8ac20ef560ddc3bc423068210dbad872ba1d",
-          "md5": "7b2b1f1c96eddc8941afa0896463cbf3"
-        },
-        {
-          "name": "SystemUpdate_17526_USB.zip",
-          "size": "115982292",
-          "format": "ZIP",
-          "sha1": "09daa2b72bbb4ecaa11729e0f753ba36df02a74e",
-          "md5": "bec072b8e9d1bb34510cebb823fc120b"
-        },
-        {
-          "name": "SystemUpdate_17544_USB.zip",
-          "size": "115990692",
-          "format": "ZIP",
-          "sha1": "b3d4ce5ed4a474df79075cf9ba3780afa1c4204c",
-          "md5": "81dbcc3716d1d4af85acce2b496df3df"
-        },
-        {
-          "name": "SystemUpdate_17559_USB.zip",
-          "size": "115992188",
-          "format": "ZIP",
-          "sha1": "3e3cf2908656adf666ddc771aceefc3496e39195",
-          "md5": "dae8d4c690304c23da5d62508eeeb373"
-        }
-      ]
-    },
-    {
-      "identifier": "su20076000_00000000",
-      "url": "https://archive.org/details/su20076000_00000000",
-      "metadata_ok": true,
-      "file_count": 98,
-      "relevant_files": [
-        {
-          "name": "16525/su20076000_00000000.bin",
-          "size": "11751424",
-          "format": "Unknown",
-          "sha1": "f391b64cb1640066e5f211f2e7ca2888c5f1d53a",
-          "md5": "ba9080c3bf68cede0f69d4412adde38c"
-        },
-        {
-          "name": "17335/su20076000_00000000.bin",
-          "size": "11784192",
-          "format": "Unknown",
-          "sha1": "1c5e09ca4359282317d187f73562430c895c5e74",
-          "md5": "8dff16489569e123ca0ee86e240f8c1a"
-        },
-        {
-          "name": "17559/su20076000_00000000",
-          "size": "11862016",
-          "format": "Unknown",
-          "sha1": "dab521dfed2cb3d374b6feada4bcc8bfc74f093b",
-          "md5": "74f62f4174802d00e7f9933e247553fb"
         }
       ]
     }
