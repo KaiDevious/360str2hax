@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-20T15:21:28.225031+00:00",
+  "generated_utc": "2026-12-21T19:14:49.391789+00:00",
   "queries": [
     "Xbox 360 17559 retail XAM XEX",
     "Xbox 360 17559 default.xex dashboard dump",
@@ -32,22 +32,22 @@
       "query": "Xbox 360 17559 system update PIRS files",
       "site": "Internet Archive",
       "domain": "archive.org",
-      "title": "Xbox 360 - System Updates - su20076000_00000000",
-      "identifier": "su20076000_00000000",
-      "url": "https://archive.org/details/su20076000_00000000",
-      "description": "All known Xbox 360 System Update files (su20076000_00000000, signed for retail consoles). Obtained from Xbox Live, Online PC downloads, Game Discs, Microsoft CDN, Dashboard Betas, and more. When there are two variants, this repo stores the PIRS-signed variant of the SU (but stores LIVE-signed files if they are the only build available). For the LIVE-signed variants, see\u00a0https://archive.org/details/xbox-360-system-update-live-files WANTED: 2808, 2857 build size crc32 md5 sha1 2241 1675264 e13ca65",
-      "media_type": "data",
+      "title": "Xbox 360 - System Update ZIPs",
+      "identifier": "xbox-360-system-update-zip",
+      "url": "https://archive.org/details/xbox-360-system-update-zip",
+      "description": "PIRS-format system update files for Xbox 360 distributed by Microsoft for running from a USB. The below URLs (some are still live) are the origin of these files: http://download.microsoft.com/download/8/f/4/8f456817-e264-4207-9b95-6efc990fee98/SystemUpdate_17559_USB.zip http://download.microsoft.com/download/2/e/4/2e457a41-d7d5-4403-888e-07d9a3a914aa/SystemUpdate_17544_USB.zip http://download.microsoft.com/download/F/F/4/FF41F147-CE31-4665-A71B-83F00C0940B8/SystemUpdate_17526_USB.zip http://down",
+      "media_type": "software",
       "payload_downloaded": false
     },
     {
       "query": "Xbox 360 17559 system update PIRS files",
       "site": "Internet Archive",
       "domain": "archive.org",
-      "title": "Xbox 360 - System Update ZIPs",
-      "identifier": "xbox-360-system-update-zip",
-      "url": "https://archive.org/details/xbox-360-system-update-zip",
-      "description": "PIRS-format system update files for Xbox 360 distributed by Microsoft for running from a USB. The below URLs (some are still live) are the origin of these files: http://download.microsoft.com/download/8/f/4/8f456817-e264-4207-9b95-6efc990fee98/SystemUpdate_17559_USB.zip http://download.microsoft.com/download/2/e/4/2e457a41-d7d5-4403-888e-07d9a3a914aa/SystemUpdate_17544_USB.zip http://download.microsoft.com/download/F/F/4/FF41F147-CE31-4665-A71B-83F00C0940B8/SystemUpdate_17526_USB.zip http://down",
-      "media_type": "software",
+      "title": "Xbox 360 - System Updates - su20076000_00000000",
+      "identifier": "su20076000_00000000",
+      "url": "https://archive.org/details/su20076000_00000000",
+      "description": "All known Xbox 360 System Update files (su20076000_00000000, signed for retail consoles). Obtained from Xbox Live, Online PC downloads, Game Discs, Microsoft CDN, Dashboard Betas, and more. When there are two variants, this repo stores the PIRS-signed variant of the SU (but stores LIVE-signed files if they are the only build available). For the LIVE-signed variants, see\u00a0https://archive.org/details/xbox-360-system-update-live-files WANTED: 2808, 2857 build size crc32 md5 sha1 2241 1675264 e13ca65",
+      "media_type": "data",
       "payload_downloaded": false
     },
     {
@@ -74,35 +74,6 @@
     }
   ],
   "archive_inventories": [
-    {
-      "identifier": "su20076000_00000000",
-      "url": "https://archive.org/details/su20076000_00000000",
-      "metadata_ok": true,
-      "file_count": 98,
-      "relevant_files": [
-        {
-          "name": "16525/su20076000_00000000.bin",
-          "size": "11751424",
-          "format": "Unknown",
-          "sha1": "f391b64cb1640066e5f211f2e7ca2888c5f1d53a",
-          "md5": "ba9080c3bf68cede0f69d4412adde38c"
-        },
-        {
-          "name": "17335/su20076000_00000000.bin",
-          "size": "11784192",
-          "format": "Unknown",
-          "sha1": "1c5e09ca4359282317d187f73562430c895c5e74",
-          "md5": "8dff16489569e123ca0ee86e240f8c1a"
-        },
-        {
-          "name": "17559/su20076000_00000000",
-          "size": "11862016",
-          "format": "Unknown",
-          "sha1": "dab521dfed2cb3d374b6feada4bcc8bfc74f093b",
-          "md5": "74f62f4174802d00e7f9933e247553fb"
-        }
-      ]
-    },
     {
       "identifier": "xbox-360-system-update-zip",
       "url": "https://archive.org/details/xbox-360-system-update-zip",
@@ -290,6 +261,35 @@
           "format": "ZIP",
           "sha1": "3e3cf2908656adf666ddc771aceefc3496e39195",
           "md5": "dae8d4c690304c23da5d62508eeeb373"
+        }
+      ]
+    },
+    {
+      "identifier": "su20076000_00000000",
+      "url": "https://archive.org/details/su20076000_00000000",
+      "metadata_ok": true,
+      "file_count": 98,
+      "relevant_files": [
+        {
+          "name": "16525/su20076000_00000000.bin",
+          "size": "11751424",
+          "format": "Unknown",
+          "sha1": "f391b64cb1640066e5f211f2e7ca2888c5f1d53a",
+          "md5": "ba9080c3bf68cede0f69d4412adde38c"
+        },
+        {
+          "name": "17335/su20076000_00000000.bin",
+          "size": "11784192",
+          "format": "Unknown",
+          "sha1": "1c5e09ca4359282317d187f73562430c895c5e74",
+          "md5": "8dff16489569e123ca0ee86e240f8c1a"
+        },
+        {
+          "name": "17559/su20076000_00000000",
+          "size": "11862016",
+          "format": "Unknown",
+          "sha1": "dab521dfed2cb3d374b6feada4bcc8bfc74f093b",
+          "md5": "74f62f4174802d00e7f9933e247553fb"
         }
       ]
     },

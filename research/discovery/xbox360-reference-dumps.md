@@ -1,6 +1,6 @@
 # Xbox 360 reference dump discovery
 
-Generated: 2026-12-20T15:21:28.224275+00:00
+Generated: 2026-12-21T19:14:49.372659+00:00
 
 ## Summary
 
@@ -16,15 +16,6 @@ Generated: 2026-12-20T15:21:28.224275+00:00
 
 ## Results
 
-### Xbox 360 - System Updates - su20076000_00000000
-- Website: Internet Archive (archive.org)
-- Search query: Xbox 360 17559 system update PIRS files
-- URL: https://archive.org/details/su20076000_00000000
-- Description: All known Xbox 360 System Update files (su20076000_00000000, signed for retail consoles). Obtained from Xbox Live, Online PC downloads, Game Discs, Microsoft CDN, Dashboard Betas, and more. When there are two variants, this repo stores the PIRS-signed variant of the SU (but stores LIVE-signed files if they are the only build available). For the LIVE-signed variants, see https://archive.org/details/xbox-360-system-update-live-files WANTED: 2808, 2857 build size crc32 md5 sha1 2241 1675264 e13ca65
-- Archive identifier: su20076000_00000000
-- Media type: data
-- Payload downloaded: no
-
 ### Xbox 360 - System Update ZIPs
 - Website: Internet Archive (archive.org)
 - Search query: Xbox 360 17559 system update PIRS files
@@ -32,6 +23,15 @@ Generated: 2026-12-20T15:21:28.224275+00:00
 - Description: PIRS-format system update files for Xbox 360 distributed by Microsoft for running from a USB. The below URLs (some are still live) are the origin of these files: http://download.microsoft.com/download/8/f/4/8f456817-e264-4207-9b95-6efc990fee98/SystemUpdate_17559_USB.zip http://download.microsoft.com/download/2/e/4/2e457a41-d7d5-4403-888e-07d9a3a914aa/SystemUpdate_17544_USB.zip http://download.microsoft.com/download/F/F/4/FF41F147-CE31-4665-A71B-83F00C0940B8/SystemUpdate_17526_USB.zip http://down
 - Archive identifier: xbox-360-system-update-zip
 - Media type: software
+- Payload downloaded: no
+
+### Xbox 360 - System Updates - su20076000_00000000
+- Website: Internet Archive (archive.org)
+- Search query: Xbox 360 17559 system update PIRS files
+- URL: https://archive.org/details/su20076000_00000000
+- Description: All known Xbox 360 System Update files (su20076000_00000000, signed for retail consoles). Obtained from Xbox Live, Online PC downloads, Game Discs, Microsoft CDN, Dashboard Betas, and more. When there are two variants, this repo stores the PIRS-signed variant of the SU (but stores LIVE-signed files if they are the only build available). For the LIVE-signed variants, see https://archive.org/details/xbox-360-system-update-live-files WANTED: 2808, 2857 build size crc32 md5 sha1 2241 1675264 e13ca65
+- Archive identifier: su20076000_00000000
+- Media type: data
 - Payload downloaded: no
 
 ### Xbox 360 - System Update CDs
@@ -53,14 +53,6 @@ Generated: 2026-12-20T15:21:28.224275+00:00
 - Payload downloaded: no
 
 ## Archive file inventories
-
-### su20076000_00000000
-- URL: https://archive.org/details/su20076000_00000000
-- Metadata retrieved: yes
-- Archive file count: 98
-- 16525/su20076000_00000000.bin (size=11751424, format=Unknown, sha1=f391b64cb1640066e5f211f2e7ca2888c5f1d53a)
-- 17335/su20076000_00000000.bin (size=11784192, format=Unknown, sha1=1c5e09ca4359282317d187f73562430c895c5e74)
-- 17559/su20076000_00000000 (size=11862016, format=Unknown, sha1=dab521dfed2cb3d374b6feada4bcc8bfc74f093b)
 
 ### xbox-360-system-update-zip
 - URL: https://archive.org/details/xbox-360-system-update-zip
@@ -92,6 +84,14 @@ Generated: 2026-12-20T15:21:28.224275+00:00
 - SystemUpdate_17526_USB.zip (size=115982292, format=ZIP, sha1=09daa2b72bbb4ecaa11729e0f753ba36df02a74e)
 - SystemUpdate_17544_USB.zip (size=115990692, format=ZIP, sha1=b3d4ce5ed4a474df79075cf9ba3780afa1c4204c)
 - SystemUpdate_17559_USB.zip (size=115992188, format=ZIP, sha1=3e3cf2908656adf666ddc771aceefc3496e39195)
+
+### su20076000_00000000
+- URL: https://archive.org/details/su20076000_00000000
+- Metadata retrieved: yes
+- Archive file count: 98
+- 16525/su20076000_00000000.bin (size=11751424, format=Unknown, sha1=f391b64cb1640066e5f211f2e7ca2888c5f1d53a)
+- 17335/su20076000_00000000.bin (size=11784192, format=Unknown, sha1=1c5e09ca4359282317d187f73562430c895c5e74)
+- 17559/su20076000_00000000 (size=11862016, format=Unknown, sha1=dab521dfed2cb3d374b6feada4bcc8bfc74f093b)
 
 ### xbox-360-system-update-cd
 - URL: https://archive.org/details/xbox-360-system-update-cd
