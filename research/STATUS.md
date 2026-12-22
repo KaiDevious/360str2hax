@@ -175,3 +175,14 @@ Report 70 closes an important transport gap. The retail XAM `NetDll_XmlDownloadS
 No DNS-only exploit, parser flaw, or code execution is demonstrated. Do not redirect production Marketplace endpoints or inject malformed responses.
 
 See [70 — XAM XML download HTTP callback and continuation data flow](70-xam-xml-http-callback-dataflow.md).
+
+
+## New MP.Core/XAM boundary result (2026-12-21)
+
+Report 71 checks the full 100-entry XAM import subset for the pinned MP.Core binary. It imports `NetDll_WSAStartup` and `NetDll_WSACleanup`, but does not import XAM XmlDownload ordinals `0x0097–0x009B` or the XHTTP APIs used by the XAM response path in Report 70.
+
+**Interpretation:** Report 70 proves a generic XAM XML-download/XHTTP transport path, not the Marketplace transport. The ordinary imported-thunk path from MP.Core into that API family is absent. Dynamic resolution, wrappers, shared services, or another dashboard module remain possible but unproven.
+
+MP.Core's catalog strings, HTTP method table, and `xParseXml` table association remain the strongest next static targets. Trace the MP.Core method dispatch/request builder, its `NetDll_WSAStartup` caller at `0x9EC24F60`, and the adjacent `xParseXml` function pointer. No DNS-only exploit or parser flaw is demonstrated.
+
+See [71 — MP.Core XAM import boundary](71-mpcore-xam-import-boundary.md).
