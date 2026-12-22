@@ -1020,3 +1020,12 @@ This is a meaningful negative boundary: the Report 70 XAM XML-download response 
 MP.Core still contains catalog route strings, `HttpGet`/`HttpPost` method-table entries, and an `xParseXml`-adjacent function-pointer entry. Those clues point to a separate MP.Core-owned transport/parser trace. The next targets are the method-table dispatch and request-builder functions, the `NetDll_WSAStartup` caller at `0x9EC24F60`, and the `xParseXml` table entry at `0x9EC4CEE4/0x9EC4CEE8`.
 
 See [71 — MP.Core XAM import boundary](71-mpcore-xam-import-boundary.md). No direct Marketplace-to-XAM-XmlDownload link, parser flaw, or DNS-only code execution is established.
+
+
+## 23. MP.Core xParseXml-adjacent function traced (Report 72)
+
+The pointer-context artifact places the `xParseXml` string at `0x9EC4CEE4` and an adjacent PDATA function pointer `0x9EC19DC0` at `0x9EC4CEE8`. The 192-byte function body calls generic dashboard property/object helpers, constructs an object through `0x9EC19D28`, configures it through `0x9EC1A7A0`, and passes it to another helper. The constructor allocates `0x28E0` bytes, initializes it, and performs an indirect virtual call.
+
+This is a stronger, concrete function-level lead than table adjacency alone, but the semantic label remains unconfirmed: the function is not yet proven to be an XML parser, and the object is not proven to contain live Marketplace response bytes. It does not directly call the XAM XmlDownload/XHTTP API family. The next task is resolving the exact dashboard helper exports, finding table lookup/registration references, and tracing the catalog response into or away from this object.
+
+See [72 — MP.Core xParseXml-adjacent function and object-construction path](72-mpcore-xparsexml-adjacent-object-path.md).
