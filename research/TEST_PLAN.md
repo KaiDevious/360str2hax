@@ -95,3 +95,17 @@ This is a normal UI observation only. Do not inject malformed XML, substitute ar
 **What it does not establish:** the exact HTTP method/path, response format received by the console, which retail module consumes the response, whether the response is parsed by the candidate XML code, or any parser flaw/code execution. A DNS query/deny effect is not proof of attacker-controlled response delivery.
 
 **Safety:** the deny rule was removed. Do not redirect this production hostname or inject malformed content. Continue static tracing until the request, response, and parser boundary are established.
+
+
+## Phase 10 — MP.Core versus XAM XML-download import boundary (static, 2026-12-21)
+
+- [x] Inspect all 100 XAM imports in the pinned MP.Core import table.
+- [x] Check for XAM XmlDownload ordinals `0x0097–0x009B`.
+- [x] Check for the XHTTP APIs used by the Report 70 XAM response path.
+- [ ] Trace MP.Core's internal HTTP method table and catalog request builder.
+- [ ] Trace the `NetDll_WSAStartup` caller at `0x9EC24F60`.
+- [ ] Resolve the `xParseXml` table association and its callers.
+
+**Result:** MP.Core imports `NetDll_WSAStartup` and `NetDll_WSACleanup`, but no XAM XmlDownload or XHTTP APIs. This rules out a direct ordinary imported-thunk call from MP.Core to the Report 70 API family. It does not rule out dynamic resolution, wrappers, shared services, or another module. Report 70 must not be treated as proof of Marketplace transport.
+
+**Safety:** offline static analysis only. No DNS change, production endpoint rewrite, malformed response, or console test was performed. See [Report 71](71-mpcore-xam-import-boundary.md).
