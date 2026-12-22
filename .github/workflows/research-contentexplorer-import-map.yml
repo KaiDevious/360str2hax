@@ -19,6 +19,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: 360str2hax-main-writes
+  cancel-in-progress: false
+
 jobs:
   resolve-imports:
     runs-on: ubuntu-latest
@@ -26,6 +30,12 @@ jobs:
     steps:
       - name: Check out research repository
         uses: actions/checkout@v4
+
+      - name: Start from latest main
+        shell: bash
+        run: |
+          git fetch origin main
+          git rebase origin/main
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -72,8 +82,44 @@ jobs:
           python research/tools/xam_network_dispatch_tables.py --upstream upstream --lzx build/lzx_adapter.so --output research/68-dashboard-network-imports/xam-network-dispatch-tables.json
           python research/tools/xam_xml_object_callgraph.py --upstream upstream --lzx build/lzx_adapter.so --output research/68-dashboard-network-imports/xam-xml-object-callgraph.json
 
+      - name: Commit verified report
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin main
+          git rebase origin/main
+          git add research/59-contentexplorer-import-map.json research/59-contentexplorer-import-map.md research/60-dashboard-import-targets.json research/60-dashboard-import-targets.md research/62-mp-core/ research/63-mp-core-xrefs/ research/68-dashboard-network-imports/
+          if git diff --cached --quiet; then
+            echo "No report changes."
+            exit 0
+          fi
+          git commit -m "Cross-reference retail 17559 Marketplace core strings"
+          for attempt in 1 2 3 4 5; do
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            git fetch origin main
+            git rebase origin/main
+            python research/tools/contentexplorer_import_map.py --upstream upstream --lzx build/lzx_adapter.so --output research/59-contentexplorer-import-map.json
+            python research/tools/disassemble_dashboard_import_targets.py --upstream upstream --lzx build/lzx_adapter.so --output research/60-dashboard-import-targets.json
+            python research/tools/analyze_mp_core.py --upstream upstream --lzx build/lzx_adapter.so --kernel-table build/reference/xboxkrnl_table.inc --xam-table build/reference/xam_table.inc --output research/62-mp-core
+            python research/tools/mp_core_string_xrefs.py --upstream upstream --lzx build/lzx_adapter.so --output research/63-mp-core-xrefs
+            python research/tools/dashboard_network_imports.py --upstream upstream --lzx build/lzx_adapter.so --output research/68-dashboard-network-imports/dashboard-network-imports.json
+            python research/tools/dashboard_network_wrapper_callers.py --upstream upstream --lzx build/lzx_adapter.so --output research/68-dashboard-network-imports/xhttp-wrapper-callers.json
+            python research/tools/xam_network_api_trace.py --upstream upstream --lzx build/lzx_adapter.so --output research/68-dashboard-network-imports/xam-network-api-trace.json
+            python research/tools/xam_network_dispatch_tables.py --upstream upstream --lzx build/lzx_adapter.so --output research/68-dashboard-network-imports/xam-network-dispatch-tables.json
+            python research/tools/xam_xml_object_callgraph.py --upstream upstream --lzx build/lzx_adapter.so --output research/68-dashboard-network-imports/xam-xml-object-callgraph.json
+            git add research/59-contentexplorer-import-map.json research/59-contentexplorer-import-map.md research/60-dashboard-import-targets.json research/60-dashboard-import-targets.md research/62-mp-core/ research/63-mp-core-xrefs/ research/68-dashboard-network-imports/
+            git commit --amend --no-edit
+          done
+          echo "Failed to push verified report after five attempts." >&2
+          exit 1
+
       - name: Upload machine-readable result
         uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: contentexplorer-import-map-17559
           path: |
@@ -85,17 +131,3 @@ jobs:
             research/63-mp-core-xrefs/
             research/68-dashboard-network-imports/
           retention-days: 30
-
-      - name: Commit verified report
-        shell: bash
-        run: |
-          set -euo pipefail
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add research/59-contentexplorer-import-map.json research/59-contentexplorer-import-map.md research/60-dashboard-import-targets.json research/60-dashboard-import-targets.md research/62-mp-core/ research/63-mp-core-xrefs/ research/68-dashboard-network-imports/
-          if git diff --cached --quiet; then
-            echo "No report changes."
-            exit 0
-          fi
-          git commit -m "Cross-reference retail 17559 Marketplace core strings"
-          git push origin HEAD:main

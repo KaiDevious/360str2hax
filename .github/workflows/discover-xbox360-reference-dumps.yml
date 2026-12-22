@@ -18,6 +18,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: 360str2hax-main-writes
+  cancel-in-progress: false
+
 jobs:
   discover:
     runs-on: ubuntu-latest
@@ -25,6 +29,12 @@ jobs:
     steps:
       - name: Check out research repository
         uses: actions/checkout@v4
+
+      - name: Start from latest main
+        shell: bash
+        run: |
+          git fetch origin main
+          git rebase origin/main
 
       - name: Start up Python
         uses: actions/setup-python@v5
@@ -36,15 +46,10 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python research/tools/discover_xbox360_reference_dumps.py
 
-      - name: Upload discovery report
-        uses: actions/upload-artifact@v4
-        with:
-          name: xbox360-reference-dump-discovery
-          path: research/discovery/
-          retention-days: 30
-
       - name: Commit updated discovery summary
         shell: bash
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
@@ -55,4 +60,23 @@ jobs:
             exit 0
           fi
           git commit -m "Refresh Xbox 360 reference dump discovery"
-          git push origin HEAD:main
+          for attempt in 1 2 3 4 5; do
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            git fetch origin main
+            git rebase origin/main
+            python research/tools/discover_xbox360_reference_dumps.py
+            git add research/discovery/xbox360-reference-dumps.json research/discovery/xbox360-reference-dumps.md
+            git commit --amend --no-edit
+          done
+          echo "Failed to push discovery summary after five attempts." >&2
+          exit 1
+
+      - name: Upload discovery report
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: xbox360-reference-dump-discovery
+          path: research/discovery/
+          retention-days: 30
