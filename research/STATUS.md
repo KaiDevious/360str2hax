@@ -186,3 +186,10 @@ Report 71 checks the full 100-entry XAM import subset for the pinned MP.Core bin
 MP.Core's catalog strings, HTTP method table, and `xParseXml` table association remain the strongest next static targets. Trace the MP.Core method dispatch/request builder, its `NetDll_WSAStartup` caller at `0x9EC24F60`, and the adjacent `xParseXml` function pointer. No DNS-only exploit or parser flaw is demonstrated.
 
 See [71 — MP.Core XAM import boundary](71-mpcore-xam-import-boundary.md).
+
+
+## MP.Core xParseXml-adjacent function trace (Report 72)
+
+The `xParseXml` string pointer at `0x9EC4CEE4` is followed by a function pointer at `0x9EC4CEE8` targeting PDATA function `0x9EC19DC0`. Its body creates/configures a `0x28E0`-byte structured object via `0x9EC19D28` and `0x9EC1A7A0`, then passes the object to a dashboard helper. The object constructor includes indirect virtual dispatch.
+
+This is a concrete function-level lead, but it is not yet proven to be an XML parser or to consume Marketplace response bytes. Resolve the dashboard helper exports and trace the table's lookup/registration path and catalog response flow. See [Report 72](72-mpcore-xparsexml-adjacent-object-path.md).
