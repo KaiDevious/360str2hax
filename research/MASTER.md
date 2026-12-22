@@ -1009,3 +1009,14 @@ This establishes a static XHTTP response-data path for the XAM XML-download API.
 Next: trace callers of `NetDll_XmlDownloadStart` across dashboard modules, identify the consumer of the continuation buffer, connect or separate this API from MP.Core's parser, and continue auditing buffer ownership/state transitions.
 
 See [70 — XAM XML download HTTP callback and continuation data flow](70-xam-xml-http-callback-dataflow.md).
+
+
+## 22. MP.Core does not directly import XAM XmlDownload/XHTTP (Report 71)
+
+Inspection of the complete 100-entry XAM import subset for the pinned retail MP.Core image found `NetDll_WSAStartup` and `NetDll_WSACleanup`, but no imports for XAM XmlDownload ordinals `0x0097–0x009B` or the XHTTP session/request/read APIs used by Report 70.
+
+This is a meaningful negative boundary: the Report 70 XAM XML-download response path must not be presented as the Marketplace transport path. The absence of direct imports does not exclude dynamic resolution, a dashboard wrapper, a shared service, or another module, but none is currently proven.
+
+MP.Core still contains catalog route strings, `HttpGet`/`HttpPost` method-table entries, and an `xParseXml`-adjacent function-pointer entry. Those clues point to a separate MP.Core-owned transport/parser trace. The next targets are the method-table dispatch and request-builder functions, the `NetDll_WSAStartup` caller at `0x9EC24F60`, and the `xParseXml` table entry at `0x9EC4CEE4/0x9EC4CEE8`.
+
+See [71 — MP.Core XAM import boundary](71-mpcore-xam-import-boundary.md). No direct Marketplace-to-XAM-XmlDownload link, parser flaw, or DNS-only code execution is established.
