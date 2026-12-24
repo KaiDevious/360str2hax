@@ -1,6 +1,6 @@
 # Xbox 360 reference dump discovery
 
-Generated: 2026-12-23T16:45:05.939154+00:00
+Generated: 2026-12-24T16:39:04.296900+00:00
 
 ## Summary
 
@@ -16,13 +16,13 @@ Generated: 2026-12-23T16:45:05.939154+00:00
 
 ## Results
 
-### Xbox 360 - System Update ZIPs
+### Xbox 360 - System Updates - su20076000_00000000
 - Website: Internet Archive (archive.org)
 - Search query: Xbox 360 17559 system update PIRS files
-- URL: https://archive.org/details/xbox-360-system-update-zip
-- Description: PIRS-format system update files for Xbox 360 distributed by Microsoft for running from a USB. The below URLs (some are still live) are the origin of these files: http://download.microsoft.com/download/8/f/4/8f456817-e264-4207-9b95-6efc990fee98/SystemUpdate_17559_USB.zip http://download.microsoft.com/download/2/e/4/2e457a41-d7d5-4403-888e-07d9a3a914aa/SystemUpdate_17544_USB.zip http://download.microsoft.com/download/F/F/4/FF41F147-CE31-4665-A71B-83F00C0940B8/SystemUpdate_17526_USB.zip http://down
-- Archive identifier: xbox-360-system-update-zip
-- Media type: software
+- URL: https://archive.org/details/su20076000_00000000
+- Description: All known Xbox 360 System Update files (su20076000_00000000, signed for retail consoles). Obtained from Xbox Live, Online PC downloads, Game Discs, Microsoft CDN, Dashboard Betas, and more. When there are two variants, this repo stores the PIRS-signed variant of the SU (but stores LIVE-signed files if they are the only build available). For the LIVE-signed variants, see https://archive.org/details/xbox-360-system-update-live-files WANTED: 2808, 2857 build size crc32 md5 sha1 2241 1675264 e13ca65
+- Archive identifier: su20076000_00000000
+- Media type: data
 - Payload downloaded: no
 
 ### Xbox 360 - System Update CDs
@@ -34,13 +34,13 @@ Generated: 2026-12-23T16:45:05.939154+00:00
 - Media type: software
 - Payload downloaded: no
 
-### Xbox 360 - System Updates - su20076000_00000000
+### Xbox 360 - System Update ZIPs
 - Website: Internet Archive (archive.org)
 - Search query: Xbox 360 17559 system update PIRS files
-- URL: https://archive.org/details/su20076000_00000000
-- Description: All known Xbox 360 System Update files (su20076000_00000000, signed for retail consoles). Obtained from Xbox Live, Online PC downloads, Game Discs, Microsoft CDN, Dashboard Betas, and more. When there are two variants, this repo stores the PIRS-signed variant of the SU (but stores LIVE-signed files if they are the only build available). For the LIVE-signed variants, see https://archive.org/details/xbox-360-system-update-live-files WANTED: 2808, 2857 build size crc32 md5 sha1 2241 1675264 e13ca65
-- Archive identifier: su20076000_00000000
-- Media type: data
+- URL: https://archive.org/details/xbox-360-system-update-zip
+- Description: PIRS-format system update files for Xbox 360 distributed by Microsoft for running from a USB. The below URLs (some are still live) are the origin of these files: http://download.microsoft.com/download/8/f/4/8f456817-e264-4207-9b95-6efc990fee98/SystemUpdate_17559_USB.zip http://download.microsoft.com/download/2/e/4/2e457a41-d7d5-4403-888e-07d9a3a914aa/SystemUpdate_17544_USB.zip http://download.microsoft.com/download/F/F/4/FF41F147-CE31-4665-A71B-83F00C0940B8/SystemUpdate_17526_USB.zip http://down
+- Archive identifier: xbox-360-system-update-zip
+- Media type: software
 - Payload downloaded: no
 
 ### github.com-SpeedBreakerProject-speedbreaker_-_2026-10-18_05-25-42
@@ -54,36 +54,13 @@ Generated: 2026-12-23T16:45:05.939154+00:00
 
 ## Archive file inventories
 
-### xbox-360-system-update-zip
-- URL: https://archive.org/details/xbox-360-system-update-zip
+### su20076000_00000000
+- URL: https://archive.org/details/su20076000_00000000
 - Metadata retrieved: yes
-- Archive file count: 30
-- SystemUpdate12611.zip (size=99289451, format=ZIP, sha1=d054377ddfa64ba58a513e0e71b1e80de1961e44)
-- SystemUpdate13604USB.zip (size=100449166, format=ZIP, sha1=79e8b0f35b0e3e805e3f5977cae1e6ccaa8a3513)
-- SystemUpdate_12625_USB.zip (size=99305805, format=ZIP, sha1=3804e1498cd18fc818dfd37c39e76686984b3d15)
-- SystemUpdate_13146_USB.zip (size=99955523, format=ZIP, sha1=96dccba09c5db1afe57184f4db1ffaa1b4272a8e)
-- SystemUpdate_13599_USB.zip (size=100444949, format=ZIP, sha1=63d49b9d6862ea9d4a386ed726c3c522db7b2686)
-- SystemUpdate_14699_USB.zip (size=93841886, format=ZIP, sha1=071953eaafa1076c7962aca2cdf1e4e61caa82e5)
-- SystemUpdate_14717_USB.zip (size=93887319, format=ZIP, sha1=d4a6eae3ce52fb76a4cdaba6ae4817cea2da2072)
-- SystemUpdate_14719_USB.zip (size=93885230, format=ZIP, sha1=c948cbb8e7ba6337229a49b2e9410f1b0228a088)
-- SystemUpdate_15574_USB.zip (size=93905646, format=ZIP, sha1=682f1cfc9c38ab64dc393ea3833e265f790d6610)
-- SystemUpdate_16197_USB.zip (size=113026644, format=ZIP, sha1=bf5adc21cad517545218a03f232886c2b4396a03)
-- SystemUpdate_16202_USB.zip (size=113030954, format=ZIP, sha1=aecb1b9bbaec6ce5d9e7ac24d75b3124a9d2b8fe)
-- SystemUpdate_16203_USB.zip (size=113028851, format=ZIP, sha1=bdf6c9deec9c2c2008ab14fd76e510dc801d3172)
-- SystemUpdate_16537_USB.zip (size=113152227, format=ZIP, sha1=5513adc7077ee757e04eb59910d48f5c2f9beb11)
-- SystemUpdate_16547_USB.zip (size=113161740, format=ZIP, sha1=ee581dd3763853f893c851a55ddf24f0385e8abf)
-- SystemUpdate_16747_USB.zip (size=115039515, format=ZIP, sha1=63d459a0003a98de38331740ef726f8375fa3916)
-- SystemUpdate_16756_USB.zip (size=115038272, format=ZIP, sha1=4a0e79c96bed5dd2638cfc576064601c4ed167b3)
-- SystemUpdate_16767_USB.zip (size=115061571, format=ZIP, sha1=d7a20f01fba54555397e04c6b500f31e675a7c5c)
-- SystemUpdate_17148_USB.zip (size=115062036, format=ZIP, sha1=916400015b7d705009dba3bf701c42b005862b7c)
-- SystemUpdate_17150_USB.zip (size=115061262, format=ZIP, sha1=88c837e225d2e7d2b61806154982965f2ec7d1b9)
-- SystemUpdate_17349_USB.zip (size=115137784, format=ZIP, sha1=1321a0927e7dcab5f5786b2aed1910b7f9ee88d2)
-- SystemUpdate_17489_USB.zip (size=115987335, format=ZIP, sha1=8970ca1c9ceb6c0e2af64eeec14f96f230c1df32)
-- SystemUpdate_17502_USB.zip (size=115987037, format=ZIP, sha1=819981d5c01f93b539ac257e7ba00a17d49fcfa4)
-- SystemUpdate_17511_USB.zip (size=115984086, format=ZIP, sha1=7dae8ac20ef560ddc3bc423068210dbad872ba1d)
-- SystemUpdate_17526_USB.zip (size=115982292, format=ZIP, sha1=09daa2b72bbb4ecaa11729e0f753ba36df02a74e)
-- SystemUpdate_17544_USB.zip (size=115990692, format=ZIP, sha1=b3d4ce5ed4a474df79075cf9ba3780afa1c4204c)
-- SystemUpdate_17559_USB.zip (size=115992188, format=ZIP, sha1=3e3cf2908656adf666ddc771aceefc3496e39195)
+- Archive file count: 98
+- 16525/su20076000_00000000.bin (size=11751424, format=Unknown, sha1=f391b64cb1640066e5f211f2e7ca2888c5f1d53a)
+- 17335/su20076000_00000000.bin (size=11784192, format=Unknown, sha1=1c5e09ca4359282317d187f73562430c895c5e74)
+- 17559/su20076000_00000000 (size=11862016, format=Unknown, sha1=dab521dfed2cb3d374b6feada4bcc8bfc74f093b)
 
 ### xbox-360-system-update-cd
 - URL: https://archive.org/details/xbox-360-system-update-cd
@@ -121,11 +98,34 @@ Generated: 2026-12-23T16:45:05.939154+00:00
 - SystemUpdate_17559_CD.zip (size=116485962, format=ZIP, sha1=02da5078af44b5e78feca108a439c36ab6af1270)
 - systemupdate.zip (size=99783223, format=ZIP, sha1=8370a9d51d2eb59fc943969ba047e7c48a8a64cf)
 
-### su20076000_00000000
-- URL: https://archive.org/details/su20076000_00000000
+### xbox-360-system-update-zip
+- URL: https://archive.org/details/xbox-360-system-update-zip
 - Metadata retrieved: yes
-- Archive file count: 98
-- 16525/su20076000_00000000.bin (size=11751424, format=Unknown, sha1=f391b64cb1640066e5f211f2e7ca2888c5f1d53a)
-- 17335/su20076000_00000000.bin (size=11784192, format=Unknown, sha1=1c5e09ca4359282317d187f73562430c895c5e74)
-- 17559/su20076000_00000000 (size=11862016, format=Unknown, sha1=dab521dfed2cb3d374b6feada4bcc8bfc74f093b)
+- Archive file count: 30
+- SystemUpdate12611.zip (size=99289451, format=ZIP, sha1=d054377ddfa64ba58a513e0e71b1e80de1961e44)
+- SystemUpdate13604USB.zip (size=100449166, format=ZIP, sha1=79e8b0f35b0e3e805e3f5977cae1e6ccaa8a3513)
+- SystemUpdate_12625_USB.zip (size=99305805, format=ZIP, sha1=3804e1498cd18fc818dfd37c39e76686984b3d15)
+- SystemUpdate_13146_USB.zip (size=99955523, format=ZIP, sha1=96dccba09c5db1afe57184f4db1ffaa1b4272a8e)
+- SystemUpdate_13599_USB.zip (size=100444949, format=ZIP, sha1=63d49b9d6862ea9d4a386ed726c3c522db7b2686)
+- SystemUpdate_14699_USB.zip (size=93841886, format=ZIP, sha1=071953eaafa1076c7962aca2cdf1e4e61caa82e5)
+- SystemUpdate_14717_USB.zip (size=93887319, format=ZIP, sha1=d4a6eae3ce52fb76a4cdaba6ae4817cea2da2072)
+- SystemUpdate_14719_USB.zip (size=93885230, format=ZIP, sha1=c948cbb8e7ba6337229a49b2e9410f1b0228a088)
+- SystemUpdate_15574_USB.zip (size=93905646, format=ZIP, sha1=682f1cfc9c38ab64dc393ea3833e265f790d6610)
+- SystemUpdate_16197_USB.zip (size=113026644, format=ZIP, sha1=bf5adc21cad517545218a03f232886c2b4396a03)
+- SystemUpdate_16202_USB.zip (size=113030954, format=ZIP, sha1=aecb1b9bbaec6ce5d9e7ac24d75b3124a9d2b8fe)
+- SystemUpdate_16203_USB.zip (size=113028851, format=ZIP, sha1=bdf6c9deec9c2c2008ab14fd76e510dc801d3172)
+- SystemUpdate_16537_USB.zip (size=113152227, format=ZIP, sha1=5513adc7077ee757e04eb59910d48f5c2f9beb11)
+- SystemUpdate_16547_USB.zip (size=113161740, format=ZIP, sha1=ee581dd3763853f893c851a55ddf24f0385e8abf)
+- SystemUpdate_16747_USB.zip (size=115039515, format=ZIP, sha1=63d459a0003a98de38331740ef726f8375fa3916)
+- SystemUpdate_16756_USB.zip (size=115038272, format=ZIP, sha1=4a0e79c96bed5dd2638cfc576064601c4ed167b3)
+- SystemUpdate_16767_USB.zip (size=115061571, format=ZIP, sha1=d7a20f01fba54555397e04c6b500f31e675a7c5c)
+- SystemUpdate_17148_USB.zip (size=115062036, format=ZIP, sha1=916400015b7d705009dba3bf701c42b005862b7c)
+- SystemUpdate_17150_USB.zip (size=115061262, format=ZIP, sha1=88c837e225d2e7d2b61806154982965f2ec7d1b9)
+- SystemUpdate_17349_USB.zip (size=115137784, format=ZIP, sha1=1321a0927e7dcab5f5786b2aed1910b7f9ee88d2)
+- SystemUpdate_17489_USB.zip (size=115987335, format=ZIP, sha1=8970ca1c9ceb6c0e2af64eeec14f96f230c1df32)
+- SystemUpdate_17502_USB.zip (size=115987037, format=ZIP, sha1=819981d5c01f93b539ac257e7ba00a17d49fcfa4)
+- SystemUpdate_17511_USB.zip (size=115984086, format=ZIP, sha1=7dae8ac20ef560ddc3bc423068210dbad872ba1d)
+- SystemUpdate_17526_USB.zip (size=115982292, format=ZIP, sha1=09daa2b72bbb4ecaa11729e0f753ba36df02a74e)
+- SystemUpdate_17544_USB.zip (size=115990692, format=ZIP, sha1=b3d4ce5ed4a474df79075cf9ba3780afa1c4204c)
+- SystemUpdate_17559_USB.zip (size=115992188, format=ZIP, sha1=3e3cf2908656adf666ddc771aceefc3496e39195)
 
