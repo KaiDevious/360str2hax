@@ -1,6 +1,6 @@
 # Xbox 360 reference dump discovery
 
-Generated: 2026-12-25T16:42:52.485039+00:00
+Generated: 2026-12-26T15:46:32.458169+00:00
 
 ## Summary
 
@@ -15,15 +15,6 @@ Generated: 2026-12-25T16:42:52.485039+00:00
 - Important: console-specific NAND images may contain unique keys and account/device secrets. Do not upload a personal NAND or KeyVault to this repository or a public workflow.
 
 ## Results
-
-### Xbox 360 - System Updates - su20076000_00000000
-- Website: Internet Archive (archive.org)
-- Search query: Xbox 360 17559 system update PIRS files
-- URL: https://archive.org/details/su20076000_00000000
-- Description: All known Xbox 360 System Update files (su20076000_00000000, signed for retail consoles). Obtained from Xbox Live, Online PC downloads, Game Discs, Microsoft CDN, Dashboard Betas, and more. When there are two variants, this repo stores the PIRS-signed variant of the SU (but stores LIVE-signed files if they are the only build available). For the LIVE-signed variants, see https://archive.org/details/xbox-360-system-update-live-files WANTED: 2808, 2857 build size crc32 md5 sha1 2241 1675264 e13ca65
-- Archive identifier: su20076000_00000000
-- Media type: data
-- Payload downloaded: no
 
 ### Xbox 360 - System Update CDs
 - Website: Internet Archive (archive.org)
@@ -43,6 +34,15 @@ Generated: 2026-12-25T16:42:52.485039+00:00
 - Media type: software
 - Payload downloaded: no
 
+### Xbox 360 - System Updates - su20076000_00000000
+- Website: Internet Archive (archive.org)
+- Search query: Xbox 360 17559 system update PIRS files
+- URL: https://archive.org/details/su20076000_00000000
+- Description: All known Xbox 360 System Update files (su20076000_00000000, signed for retail consoles). Obtained from Xbox Live, Online PC downloads, Game Discs, Microsoft CDN, Dashboard Betas, and more. When there are two variants, this repo stores the PIRS-signed variant of the SU (but stores LIVE-signed files if they are the only build available). For the LIVE-signed variants, see https://archive.org/details/xbox-360-system-update-live-files WANTED: 2808, 2857 build size crc32 md5 sha1 2241 1675264 e13ca65
+- Archive identifier: su20076000_00000000
+- Media type: data
+- Payload downloaded: no
+
 ### github.com-SpeedBreakerProject-speedbreaker_-_2026-10-18_05-25-42
 - Website: Internet Archive (archive.org)
 - Search query: Xbox 360 kernel XAM source headers
@@ -53,14 +53,6 @@ Generated: 2026-12-25T16:42:52.485039+00:00
 - Payload downloaded: no
 
 ## Archive file inventories
-
-### su20076000_00000000
-- URL: https://archive.org/details/su20076000_00000000
-- Metadata retrieved: yes
-- Archive file count: 98
-- 16525/su20076000_00000000.bin (size=11751424, format=Unknown, sha1=f391b64cb1640066e5f211f2e7ca2888c5f1d53a)
-- 17335/su20076000_00000000.bin (size=11784192, format=Unknown, sha1=1c5e09ca4359282317d187f73562430c895c5e74)
-- 17559/su20076000_00000000 (size=11862016, format=Unknown, sha1=dab521dfed2cb3d374b6feada4bcc8bfc74f093b)
 
 ### xbox-360-system-update-cd
 - URL: https://archive.org/details/xbox-360-system-update-cd
@@ -128,4 +120,12 @@ Generated: 2026-12-25T16:42:52.485039+00:00
 - SystemUpdate_17526_USB.zip (size=115982292, format=ZIP, sha1=09daa2b72bbb4ecaa11729e0f753ba36df02a74e)
 - SystemUpdate_17544_USB.zip (size=115990692, format=ZIP, sha1=b3d4ce5ed4a474df79075cf9ba3780afa1c4204c)
 - SystemUpdate_17559_USB.zip (size=115992188, format=ZIP, sha1=3e3cf2908656adf666ddc771aceefc3496e39195)
+
+### su20076000_00000000
+- URL: https://archive.org/details/su20076000_00000000
+- Metadata retrieved: yes
+- Archive file count: 98
+- 16525/su20076000_00000000.bin (size=11751424, format=Unknown, sha1=f391b64cb1640066e5f211f2e7ca2888c5f1d53a)
+- 17335/su20076000_00000000.bin (size=11784192, format=Unknown, sha1=1c5e09ca4359282317d187f73562430c895c5e74)
+- 17559/su20076000_00000000 (size=11862016, format=Unknown, sha1=dab521dfed2cb3d374b6feada4bcc8bfc74f093b)
 

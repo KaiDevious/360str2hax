@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-25T16:42:52.485349+00:00",
+  "generated_utc": "2026-12-26T15:46:32.458698+00:00",
   "queries": [
     "Xbox 360 17559 retail XAM XEX",
     "Xbox 360 17559 default.xex dashboard dump",
@@ -32,17 +32,6 @@
       "query": "Xbox 360 17559 system update PIRS files",
       "site": "Internet Archive",
       "domain": "archive.org",
-      "title": "Xbox 360 - System Updates - su20076000_00000000",
-      "identifier": "su20076000_00000000",
-      "url": "https://archive.org/details/su20076000_00000000",
-      "description": "All known Xbox 360 System Update files (su20076000_00000000, signed for retail consoles). Obtained from Xbox Live, Online PC downloads, Game Discs, Microsoft CDN, Dashboard Betas, and more. When there are two variants, this repo stores the PIRS-signed variant of the SU (but stores LIVE-signed files if they are the only build available). For the LIVE-signed variants, see\u00a0https://archive.org/details/xbox-360-system-update-live-files WANTED: 2808, 2857 build size crc32 md5 sha1 2241 1675264 e13ca65",
-      "media_type": "data",
-      "payload_downloaded": false
-    },
-    {
-      "query": "Xbox 360 17559 system update PIRS files",
-      "site": "Internet Archive",
-      "domain": "archive.org",
       "title": "Xbox 360 - System Update CDs",
       "identifier": "xbox-360-system-update-cd",
       "url": "https://archive.org/details/xbox-360-system-update-cd",
@@ -62,6 +51,17 @@
       "payload_downloaded": false
     },
     {
+      "query": "Xbox 360 17559 system update PIRS files",
+      "site": "Internet Archive",
+      "domain": "archive.org",
+      "title": "Xbox 360 - System Updates - su20076000_00000000",
+      "identifier": "su20076000_00000000",
+      "url": "https://archive.org/details/su20076000_00000000",
+      "description": "All known Xbox 360 System Update files (su20076000_00000000, signed for retail consoles). Obtained from Xbox Live, Online PC downloads, Game Discs, Microsoft CDN, Dashboard Betas, and more. When there are two variants, this repo stores the PIRS-signed variant of the SU (but stores LIVE-signed files if they are the only build available). For the LIVE-signed variants, see\u00a0https://archive.org/details/xbox-360-system-update-live-files WANTED: 2808, 2857 build size crc32 md5 sha1 2241 1675264 e13ca65",
+      "media_type": "data",
+      "payload_downloaded": false
+    },
+    {
       "query": "Xbox 360 kernel XAM source headers",
       "site": "Internet Archive",
       "domain": "archive.org",
@@ -74,35 +74,6 @@
     }
   ],
   "archive_inventories": [
-    {
-      "identifier": "su20076000_00000000",
-      "url": "https://archive.org/details/su20076000_00000000",
-      "metadata_ok": true,
-      "file_count": 98,
-      "relevant_files": [
-        {
-          "name": "16525/su20076000_00000000.bin",
-          "size": "11751424",
-          "format": "Unknown",
-          "sha1": "f391b64cb1640066e5f211f2e7ca2888c5f1d53a",
-          "md5": "ba9080c3bf68cede0f69d4412adde38c"
-        },
-        {
-          "name": "17335/su20076000_00000000.bin",
-          "size": "11784192",
-          "format": "Unknown",
-          "sha1": "1c5e09ca4359282317d187f73562430c895c5e74",
-          "md5": "8dff16489569e123ca0ee86e240f8c1a"
-        },
-        {
-          "name": "17559/su20076000_00000000",
-          "size": "11862016",
-          "format": "Unknown",
-          "sha1": "dab521dfed2cb3d374b6feada4bcc8bfc74f093b",
-          "md5": "74f62f4174802d00e7f9933e247553fb"
-        }
-      ]
-    },
     {
       "identifier": "xbox-360-system-update-cd",
       "url": "https://archive.org/details/xbox-360-system-update-cd",
@@ -515,6 +486,35 @@
           "format": "ZIP",
           "sha1": "3e3cf2908656adf666ddc771aceefc3496e39195",
           "md5": "dae8d4c690304c23da5d62508eeeb373"
+        }
+      ]
+    },
+    {
+      "identifier": "su20076000_00000000",
+      "url": "https://archive.org/details/su20076000_00000000",
+      "metadata_ok": true,
+      "file_count": 98,
+      "relevant_files": [
+        {
+          "name": "16525/su20076000_00000000.bin",
+          "size": "11751424",
+          "format": "Unknown",
+          "sha1": "f391b64cb1640066e5f211f2e7ca2888c5f1d53a",
+          "md5": "ba9080c3bf68cede0f69d4412adde38c"
+        },
+        {
+          "name": "17335/su20076000_00000000.bin",
+          "size": "11784192",
+          "format": "Unknown",
+          "sha1": "1c5e09ca4359282317d187f73562430c895c5e74",
+          "md5": "8dff16489569e123ca0ee86e240f8c1a"
+        },
+        {
+          "name": "17559/su20076000_00000000",
+          "size": "11862016",
+          "format": "Unknown",
+          "sha1": "dab521dfed2cb3d374b6feada4bcc8bfc74f093b",
+          "md5": "74f62f4174802d00e7f9933e247553fb"
         }
       ]
     }
