@@ -193,3 +193,14 @@ See [71 — MP.Core XAM import boundary](71-mpcore-xam-import-boundary.md).
 The `xParseXml` string pointer at `0x9EC4CEE4` is followed by a function pointer at `0x9EC4CEE8` targeting PDATA function `0x9EC19DC0`. Its body creates/configures a `0x28E0`-byte structured object via `0x9EC19D28` and `0x9EC1A7A0`, then passes the object to a dashboard helper. The object constructor includes indirect virtual dispatch.
 
 This is a concrete function-level lead, but it is not yet proven to be an XML parser or to consume Marketplace response bytes. Resolve the dashboard helper exports and trace the table's lookup/registration path and catalog response flow. See [Report 72](72-mpcore-xparsexml-adjacent-object-path.md).
+
+
+## Kinect Adventures! executable research surface (Report 73)
+
+Kinect Adventures! is now catalogued as an additional static-analysis target. Its title ID is `4D5308ED`; known disc Media IDs include `6D571F26` and `6C5090A4`, with additional revision variants documented. Two title-update package variants are catalogued with distinct hashes. An experimental Xenia Kinect branch documents a version-specific module hash `FEF1C9FF272B3BD9` for a Rev 2 image; this is emulator compatibility evidence, not an exploit.
+
+No game executable or title-update binary has yet been acquired and analyzed in this report. No vulnerability or game-to-dashboard execution path is established. The user's exact disc revision remains unknown. Next step is to identify the disc's revision/Media ID, then compare its executable and matching title update offline if files are available.
+
+This is an additional binary research target only. The current DNS-only/no-game-trigger project constraint remains unchanged unless explicitly revised.
+
+See [73 — Kinect Adventures! disc and title-update research](73-kinect-adventures-disc-and-title-update-research.md).
