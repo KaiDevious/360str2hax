@@ -22,6 +22,25 @@ Sources:
 - https://www.scribd.com/document/489032859/id-gier-na-xbox (secondary game-verification list; XEX CRC/date)
 - https://news.microsoft.com/source/2010/07/20/new-xbox-360-kinect-sensor-and-kinect-adventures-get-all-your-controller-free-entertainment-in-one-complete-package/
 
+## Rev 1 executable availability and verification lead
+
+A third-party listing explicitly advertises both an ISO and an extracted XEX under Media ID `6D571F26`, matching the user's disc. The page identifies Title ID `4D5308ED` and labels both entries with that Media ID. This is only a discovery lead: no binary was acquired, no hashes were independently checked, and the page is not treated as an authoritative preservation source.
+
+A separate game-verification list independently records:
+- Title ID `4D5308ED`
+- Media ID `6D571F26`
+- XEX CRC-32 `032728F0`
+- Verification date `2010-11-10`
+
+The same list's later `2011-03-05` record is for Media ID `6C5090A4`, not the user's Rev 1 disc. Therefore, the earlier 2011 association must not be used to date or identify the user's disc.
+
+**Verification rule:** CRC-32 `032728F0` is a useful first-pass check for the relevant XEX file, but CRC-32 alone is not collision-resistant and does not authenticate the complete disc image. Prefer independently computed SHA-256 hashes for every acquired file and record the extraction method.
+
+Sources:
+- https://speedygamesdownloads.com/game/kinect-adventures-iso-xex-xbox-360-region-free/ (unverified third-party listing; not an endorsed acquisition source)
+- https://www.scribd.com/document/489032859/id-gier-na-xbox (secondary game-verification list)
+- https://consolemods.org/wiki/Xbox_360:List_of_Every_Xbox_360_Disc_part_1
+
 ## Title-update records
 
 The No-Intro-derived Xbox 360 title-update catalog records a Kinect Adventures update:
