@@ -222,3 +222,12 @@ A current re-read of the June 24 Hidden Palace records adds an important qualifi
 - The current pages report an Oct. 17, 2026 Xenia Canary test showing placeholder title/recommendation screens and an NUI troubleshooter prompt, while the documented retail-console test could not initialize either LSP variant. This supersedes the simpler July 2024 “reaches menu” description; it does not establish an exploit.
 - Current download links are missing; no binary or symbol file was inspected.
 - Sources: https://hiddenpalace.org/Kinect_Adventures!_(Jun_24,_2010_River_Rush_prototype), https://hiddenpalace.org/Kinect_Adventures!_(Jun_24,_2010_Reflex_Ridge_prototype).
+
+
+## Kinect prototype record refinement (2026-12-27)
+
+- The September 3, 2010 Springfield Beta is a particularly useful late-stage comparison target: Hidden Palace describes it as a Games on Demand build with almost every final-game level, incomplete Adventure Mode, and the first beta playable on a real console. It reportedly weighs about half the final game. Its download file is currently missing.
+- June 24 Rally Ball/River Rush records list PDB/XDB build names including `SpringfieldGame-XeReleaseLTCG-DebugCon`, `SpringfieldGame-XeReleaseTest`, and `SpringfieldGame-XeDebug`; the present XEX is associated with the LTCG Debug Console symbols. This is build metadata, not an executable hash.
+- Keep prototype test results scoped to their individual pages/variants. River Rush has a Dec. 21, 2026 report of booting to a menu on a retail console only with DashLaunch plugins `xbdm.xex` and `HvP2.xex`; its keyboard tilde dev console is a dev/test affordance, not a stock retail DNS route. Do not generalize that result to other minigame builds.
+- The June 24 pages describe files spanning June 23–September 9. Current download links remain missing; no binaries were inspected.
+- Sources: https://hiddenpalace.org/Kinect_Adventures!_(Jun_24,_2010_Rally_Ball_prototype), https://hiddenpalace.org/Kinect_Adventures!_(Jun_24,_2010_River_Rush_prototype), https://hiddenpalace.org/Kinect_Adventures!_(Jun_24,_2010_Reflex_Ridge_prototype), https://hiddenpalace.org/Kinect_Adventures!_(Sep_3,_2010_prototype).
