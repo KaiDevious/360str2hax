@@ -160,3 +160,20 @@ A fresh read of the current Hidden Palace River Rush and Reflex Ridge pages expo
 Sources:
 - https://hiddenpalace.org/Kinect_Adventures!_(Jun_24,_2010_River_Rush_prototype)
 - https://hiddenpalace.org/Kinect_Adventures!_(Jun_24,_2010_Reflex_Ridge_prototype)
+
+
+## Follow-up correction and late-beta comparison target (2026-12-27)
+
+A direct reread of the current Hidden Palace pages refines the prototype picture:
+
+- The June 24 preservation set contains three game-mode demos (Rally Ball, Reflex Ridge, River Rush). The Rally Ball and River Rush pages explicitly list four associated PDBs and seven XDBs; filenames include `Default`, `Default-DebugConsoleTest`, `SpringfieldGame-XeDebug`, `SpringfieldGame-XeDebugTest`, `SpringfieldGame-XeRelease`, `SpringfieldGame-XeReleaseLTCG-DebugCon`, and `SpringfieldGame-XeReleaseTest`. The present XEX is associated with the `SpringfieldGame-XeReleaseLTCG-DebugCon` PDB/XDB. These are useful build-configuration identifiers, not executable hashes or proof of source availability.
+- The files in the June 24 set reportedly span June 23 through September 9. Do not treat the archive as a single-date build.
+- **Test results are variant/page-specific.** Rally Ball's current page lists the July 15, 2024 Xenia Canary test (menu reached) and October 17, 2026 Xenia Canary test (placeholder splash/title and NUI troubleshooter prompt), plus a real-console test where neither LSP nor NO-LSP variant initializes. River Rush's current page lists those same tests and additionally a December 21, 2026 Xenia test where tilde opens a dev console; its December 21 retail-console test says both variants boot to a menu when DashLaunch plugins `xbdm.xex` and `HvP2.xex` are used, and tilde opens the dev console with a keyboard. These are prototype/dev-environment observations, not a DNS-only path or a retail exploit. Do not generalize River Rush's December results to Rally Ball or Reflex Ridge.
+- The September 3, 2010 **Springfield Beta** page says it is a Games on Demand package, contains almost every final-game level, has an incomplete Adventure Mode (missing voices and possibly cutscenes), and is the first playable beta on a real console. It reportedly weighs about half as much as the final game. The page notes an apparent one-day discrepancy between its September 3 build date and the final game's listed build date. Its download file currently reports missing.
+- All cited prototype download links remain missing in the current page records; no executable or symbol file was acquired or inspected.
+
+Sources:
+- https://hiddenpalace.org/Kinect_Adventures!_(Jun_24,_2010_Rally_Ball_prototype)
+- https://hiddenpalace.org/Kinect_Adventures!_(Jun_24,_2010_River_Rush_prototype)
+- https://hiddenpalace.org/Kinect_Adventures!_(Jun_24,_2010_Reflex_Ridge_prototype)
+- https://hiddenpalace.org/Kinect_Adventures!_(Sep_3,_2010_prototype)
