@@ -195,6 +195,13 @@ The `xParseXml` string pointer at `0x9EC4CEE4` is followed by a function pointer
 This is a concrete function-level lead, but it is not yet proven to be an XML parser or to consume Marketplace response bytes. Resolve the dashboard helper exports and trace the table's lookup/registration path and catalog response flow. See [Report 72](72-mpcore-xparsexml-adjacent-object-path.md).
 
 
+## Kinect Adventures! prototype and engine evidence (2026-12-27)
+
+- Hidden Palace records multiple prototypes: Mar 31 “Takehome Beta”/“Avateers” (private retail Xbox Live beta), Apr 2 PartnerNET build, Jun 24 E3-era minigame builds, and Sep 3 “Springfield Beta” (Games on Demand). Several page download links currently report missing files; no prototype binary was inspected. The Mar 31 archive has a separate 692.96 MB file record and external mirror listing, which remains unverified as an accessible/complete file.
+- Xenia's compatibility issue #1559 labels Title ID `4D5308ED` as Unreal Engine, Kinect-required, and menu-functional before gameplay. The tested emulator build reaches Kinect setup but cannot complete the game due to missing Kinect support. This is emulator compatibility context, not retail exploit evidence.
+- If a verified prototype binary becomes available, it may provide a code/asset comparison point, but findings must be revalidated against the user's Rev 1 retail build. No exploit or vulnerability is demonstrated.
+- Sources: https://hiddenpalace.org/Kinect_Adventures!_(Mar_31,_2010_prototype), https://hiddenpalace.org/Kinect_Adventures!_(Apr_2,_2010_prototype), https://hiddenpalace.org/Kinect_Adventures!_(Jun_24,_2010_River_Rush_prototype), https://hiddenpalace.org/Kinect_Adventures!_(Sep_3,_2010_prototype), https://github.com/xenia-project/game-compatibility/issues/1559.
+
 ## Kinect Adventures! executable research surface (Report 73)
 
 Kinect Adventures! is now catalogued as an additional static-analysis target. Its title ID is `4D5308ED`; known disc Media IDs include `6D571F26` and `6C5090A4`, with additional revision variants documented. Two title-update package variants are catalogued with distinct hashes. An experimental Xenia Kinect branch documents a version-specific module hash `FEF1C9FF272B3BD9` for a Rev 2 image; this is emulator compatibility evidence, not an exploit.
