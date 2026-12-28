@@ -211,3 +211,14 @@ The user has identified their physical disc as Media ID `6D571F26` (Rev 1), with
 This is an additional binary research target only. The current DNS-only/no-game-trigger project constraint remains unchanged unless explicitly revised.
 
 See [73 — Kinect Adventures! disc and title-update research](73-kinect-adventures-disc-and-title-update-research.md).
+
+
+## Kinect prototype follow-up (2026-12-27)
+
+A current re-read of the June 24 Hidden Palace records adds an important qualification to Report 73:
+- The E3-era preservation set contains three minigame demos (Rally Ball, Reflex Ridge, River Rush). River Rush/Reflex Ridge records describe LSP and NO-LSP variants selected by `override.txt`.
+- Associated symbol metadata names `SpringfieldGame-XeReleaseLTCG-DebugCon`, `SpringfieldGame-XeReleaseTest`, `SpringfieldGame-XeDebug`, and `SpringfieldGame-XeRelease` PDB/XDB files. The River Rush record says its XEX is associated with the LTCG Debug Console PDB/XDB. This is build-identification metadata only.
+- River Rush files reportedly span June 23–September 9, so the set contains mixed file dates despite its June 24 label.
+- The current pages report an Oct. 17, 2026 Xenia Canary test showing placeholder title/recommendation screens and an NUI troubleshooter prompt, while the documented retail-console test could not initialize either LSP variant. This supersedes the simpler July 2024 “reaches menu” description; it does not establish an exploit.
+- Current download links are missing; no binary or symbol file was inspected.
+- Sources: https://hiddenpalace.org/Kinect_Adventures!_(Jun_24,_2010_River_Rush_prototype), https://hiddenpalace.org/Kinect_Adventures!_(Jun_24,_2010_Reflex_Ridge_prototype).
