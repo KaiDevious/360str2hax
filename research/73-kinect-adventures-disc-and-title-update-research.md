@@ -10,6 +10,7 @@ Kinect Adventures! is a 2010 Xbox 360 title developed by Good Science Studio and
 - Title ID: `4D5308ED`.
 - **User-identified physical disc:** Media ID `6D571F26` (Rev 1), read from the inner-ring marking `6D571F26-L1 1N`; the user separately corrected the mould/stamper marking to `IFPK 4K48`.
 - The disc database maps `6D571F26` to mastering code `MS228502W0X11` and labels it Kinect Adventures! (Rev 1). The database entry lists the Rev 1 regional variants; the Media ID is the decisive match here.
+- A game-verification list independently associates Title ID `4D5308ED` + Media ID `6D571F26` with XEX CRC-32 `032728F0` and verification date `2010-11-10`. The same list separately associates `6C5090A4` with CRC `AF31C4DB` and date `2011-03-05`; this confirms the earlier 2011 date must not be attributed to the user's Rev 1 Media ID. Treat the verification-list CRC/date as secondary catalog evidence, not a cryptographic identity for the entire disc image.
 - Other known disc Media IDs include `6C5090A4` (base/original), `07D0D54E` (Rev 2), `1353A8A0` (Rev 3), `6F0C4542` and `35400105` (Rev 4 regional variants).
 - The disc catalog lists additional revisions with media IDs `07D0D54E`, `1353A8A0`, `6F0C4542`, and `35400105` across regional/revision variants.
 - The game requires the Kinect sensor for normal gameplay and uses full-body motion/voice interaction.
@@ -18,6 +19,7 @@ Kinect Adventures! is a 2010 Xbox 360 title developed by Good Science Studio and
 Sources:
 - https://consolemods.org/wiki/Xbox_360:List_of_Every_Xbox_360_Title_ID
 - https://consolemods.org/wiki/Xbox_360:List_of_Every_Xbox_360_Disc_part_1
+- https://www.scribd.com/document/489032859/id-gier-na-xbox (secondary game-verification list; XEX CRC/date)
 - https://news.microsoft.com/source/2010/07/20/new-xbox-360-kinect-sensor-and-kinect-adventures-get-all-your-controller-free-entertainment-in-one-complete-package/
 
 ## Title-update records
