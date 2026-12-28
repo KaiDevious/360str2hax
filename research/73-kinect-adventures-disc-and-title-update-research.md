@@ -96,6 +96,27 @@ Sources:
 - https://hiddenpalace.org/Kinect_Adventures!_(Jun_24,_2010_Reflex_Ridge_prototype)
 - https://hiddenpalace.org/Kinect_Adventures!_(Jun_24,_2010_River_Rush_prototype)
 
+## Prototype and engine research update
+
+Additional public records identify several pre-release builds that could serve as comparison targets if their files and hashes become independently available:
+
+- **March 31, 2010 — “Takehome Beta” / “Avateers”:** Hidden Palace identifies this as a private retail Xbox Live beta. Its page reports the primary download file missing, while an external mirror link is listed; a separate file page records a 692.96 MB 7z archive. No archive was acquired or inspected in this research pass.
+- **April 2, 2010:** Hidden Palace records a PartnerNET-origin prototype, released July 8, 2022, with an identifier string shown as `956AE27F8948AEE094891E64D9A44A49A27A1D214D`. The page says the download file is missing. It notes that the build can reach the main menu in a February 7, 2025 Xenia Canary build.
+- **June 24, 2010 E3-era minigame prototypes:** Separate Rally Ball, Reflex Ridge, and River Rush builds are catalogued. The River Rush page describes two build folders differing by `override.txt` content (`-RoadShowOC` vs `-RoadShowOC -nolsp`) and reports two XEX files that reach the menu in Xenia Canary tests; the page's download file is currently missing.
+- **September 3, 2010 — “Springfield Beta”:** Hidden Palace records a late prototype originating as an Xbox 360 Games on Demand package. Its page lists the download file as missing.
+
+A Xenia game-compatibility issue for Title ID `4D5308ED` labels the game as using **Unreal Engine**, requiring Kinect, and having functional menus before gameplay. The report says the tested Xenia build reaches the Kinect setup screen but cannot complete it without Kinect support. This is useful engine/compatibility context only; it is not evidence of a retail-console vulnerability or of a parser flaw.
+
+Research implication: if prototype binaries are legitimately obtained and their identities verified, compare their XEX imports, module versions, asset/package formats, and parser code against the retail Rev 1 executable. Do not assume a prototype bug survives into Rev 1, and do not substitute a prototype or Rev 2 hash for the user's disc.
+
+Sources:
+- https://hiddenpalace.org/Kinect_Adventures!_(Mar_31,_2010_prototype)
+- https://hiddenpalace.org/File:Kinect_Adventures!_(Mar_31,_2010_prototype).7z
+- https://hiddenpalace.org/Kinect_Adventures!_(Apr_2,_2010_prototype)
+- https://hiddenpalace.org/Kinect_Adventures!_(Jun_24,_2010_River_Rush_prototype)
+- https://hiddenpalace.org/Kinect_Adventures!_(Sep_3,_2010_prototype)
+- https://github.com/xenia-project/game-compatibility/issues/1559
+
 ## Security-research assessment
 
 ### Confirmed
