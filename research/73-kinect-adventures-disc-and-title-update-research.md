@@ -145,3 +145,18 @@ Sources:
 This report treats Kinect Adventures! as an additional executable/revision research target. It does not silently change the existing 360str2hax constraint of a DNS-only entry path with no game/save trigger. If the project scope is intentionally changing to allow a game-based entry route, record that as a separate explicit scope revision before testing.
 
 **Verdict:** useful additional binary and update research surface; no exploit or vulnerability confirmed.
+
+
+## Follow-up: June 24 prototype record details and test correction (2026-12-27)
+
+A fresh read of the current Hidden Palace River Rush and Reflex Ridge pages exposes more detail than the earlier summary:
+
+- The June 24 E3-era preservation set is described as containing **three minigame builds** (Rally Ball, Reflex Ridge, River Rush), each with its corresponding demo. The River Rush and Reflex Ridge pages describe LSP and NO-LSP sub-variants distinguished by `override.txt` (`-RoadShowOC` vs `-RoadShowOC -nolsp`).
+- The pages list four associated PDB files and seven XDB files. The named symbols include `SpringfieldGame-XeReleaseLTCG-DebugCon`, `SpringfieldGame-XeReleaseTest`, `SpringfieldGame-XeDebug`, and `SpringfieldGame-XeRelease`. The River Rush page says the present XEX is associated with `SpringfieldGame-XeReleaseLTCG-DebugCon` PDB/XDB metadata. These are useful symbol/build-configuration clues, not proof of a particular source-code version or vulnerability.
+- The current River Rush page says its files span dates June 23 through September 9, despite the prototype's June 24 build label. This makes the set a mixed-date preservation target; do not assume every contained file was built on June 24.
+- **Important test correction:** the current River Rush and Reflex Ridge pages now report October 17, 2026 Xenia Canary behavior: title/recommendation splash screens, placeholder “MGSFPP09 Title” / “GAME TITLE” presentation, a controller-X NUI troubleshooter prompt, and no normal gameplay. The same pages report that neither LSP nor NO-LSP variant initializes on a real console in the documented test. This supersedes the earlier simplified statement that these builds merely reach a menu in Xenia. The earlier July 15, 2024 Xenia test did reach a menu, but the later test is materially different. Neither result is evidence of exploitability.
+- The pages' download links currently resolve to missing files. No binaries or PDB/XDB files were acquired or inspected.
+
+Sources:
+- https://hiddenpalace.org/Kinect_Adventures!_(Jun_24,_2010_River_Rush_prototype)
+- https://hiddenpalace.org/Kinect_Adventures!_(Jun_24,_2010_Reflex_Ridge_prototype)
