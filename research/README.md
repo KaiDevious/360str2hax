@@ -10,6 +10,8 @@ This folder is the consolidated research archive for the **360str2hax** project.
 
 ## Latest focused reports
 
+- [73 — Kinect Adventures! disc and title-update research](73-kinect-adventures-disc-and-title-update-research.md)
+
 - [72 — MP.Core xParseXml-adjacent function and object-construction path](72-mpcore-xparsexml-adjacent-object-path.md)
 - [71 — MP.Core XAM import boundary for XML-download linkage](71-mpcore-xam-import-boundary.md)
 
