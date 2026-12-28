@@ -8,7 +8,9 @@
 Kinect Adventures! is a 2010 Xbox 360 title developed by Good Science Studio and published by Microsoft Game Studios.
 
 - Title ID: `4D5308ED`.
-- Known disc Media IDs include `6D571F26` and `6C5090A4`.
+- **User-identified physical disc:** Media ID `6D571F26` (Rev 1), read from the inner-ring marking `6D571F26-L1 1N`; the user separately corrected the mould/stamper marking to `IFPK 4K48`.
+- The disc database maps `6D571F26` to mastering code `MS228502W0X11` and labels it Kinect Adventures! (Rev 1). The database entry lists the Rev 1 regional variants; the Media ID is the decisive match here.
+- Other known disc Media IDs include `6C5090A4` (base/original), `07D0D54E` (Rev 2), `1353A8A0` (Rev 3), `6F0C4542` and `35400105` (Rev 4 regional variants).
 - The disc catalog lists additional revisions with media IDs `07D0D54E`, `1353A8A0`, `6F0C4542`, and `35400105` across regional/revision variants.
 - The game requires the Kinect sensor for normal gameplay and uses full-body motion/voice interaction.
 - Microsoft described the game as containing 20 activities and supporting Kinect body tracking, voice response, and multiplayer.
@@ -82,12 +84,12 @@ Sources:
 - No proof that a game save, Kinect frame, voice input, Photo Moment, or network feature can produce code execution.
 - No proof that any game-side issue would transfer to the dashboard or persist after the game exits.
 - No title-update package has been downloaded and statically analyzed in this report.
-- The user's physical disc revision and Media ID are unknown.
+- The user's physical disc is identified as Media ID `6D571F26` (Rev 1), based on the user-reported inner-ring marking `6D571F26-L1 1N`. The user also reported the separate mould/stamper marking `IFPK 4K48`. The catalog associates this Media ID with mastering code `MS228502W0X11`.
 
 ### Next offline-analysis targets
-1. Identify the user's exact disc revision/Media ID from the physical disc's printed inner-ring mastering code or a legitimate console title-information display.
-2. Obtain an authorized local file image or legally accessible metadata for that exact revision; do not assume the Rev 2 hash matches other revisions.
-3. Compare the game's default executable and title-update patch at function level once the exact files are available.
+1. Match the user's Rev 1 Media ID `6D571F26` to its exact default executable and disc metadata; do not substitute the Rev 2 Xenia hash.
+2. Obtain an authorized local file image or legally accessible metadata for that exact revision and verify its hashes.
+3. Compare the Rev 1 default executable with the catalogued matching title-update package at function level once the files are available.
 4. Inventory parsers and externally influenced inputs: save/profile data, Kinect sensor protocol/input handling, network/photo-sharing features, and title-update-patched routines.
 5. Trace any candidate issue to a concrete memory-safety boundary and determine whether it affects only the game process or a privileged system component.
 
