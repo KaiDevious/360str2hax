@@ -1,0 +1,98 @@
+# 73 — Kinect Adventures! disc and title-update research
+
+**Target:** retail Xbox 360 Slim Trinity, dashboard 17559  
+**Research mode:** public metadata and preserved build records; no console modification or payload execution.
+
+## Identity
+
+Kinect Adventures! is a 2010 Xbox 360 title developed by Good Science Studio and published by Microsoft Game Studios.
+
+- Title ID: `4D5308ED`.
+- Known disc Media IDs include `6D571F26` and `6C5090A4`.
+- The disc catalog lists additional revisions with media IDs `07D0D54E`, `1353A8A0`, `6F0C4542`, and `35400105` across regional/revision variants.
+- The game requires the Kinect sensor for normal gameplay and uses full-body motion/voice interaction.
+- Microsoft described the game as containing 20 activities and supporting Kinect body tracking, voice response, and multiplayer.
+
+Sources:
+- https://consolemods.org/wiki/Xbox_360:List_of_Every_Xbox_360_Title_ID
+- https://consolemods.org/wiki/Xbox_360:List_of_Every_Xbox_360_Disc_part_1
+- https://news.microsoft.com/source/2010/07/20/new-xbox-360-kinect-sensor-and-kinect-adventures-get-all-your-controller-free-entertainment-in-one-complete-package/
+
+## Title-update records
+
+The No-Intro-derived Xbox 360 title-update catalog records a Kinect Adventures update:
+
+- Package path/name: `6D571F26/TU_16L627D_000000C000000.0000000000083`
+- Size: 1,679,360 bytes
+- CRC-32: `2f6d01c9`
+- SHA-1: `978859026d2f64960f0a6bdfae0f91350e270365`
+- MD5: `18ebfc40db3117e3c66b5e9f6254012f`
+
+An alternate record exists:
+- `71E80269/TU_16L627D_000000G000000.0000000000084`
+- Size: 1,679,360 bytes
+- SHA-1: `5a6641ad57bc597eb334c1c96364eb9ef08e97c4`
+- MD5: `8f97a0004eee7e8db6e33a3d3ed68a35`
+
+These records establish that at least two title-update package variants are catalogued. They do not establish that either update is installed on the user's disc/console, nor that the update contains a vulnerability.
+
+Sources:
+- https://data.spludlow.co.uk/no-intro/unofficial/Unofficial%20-%20Microsoft%20-%20Xbox%20360%20%28Title%20Updates%29/Kinect%20Adventures%20%28World%29%20%28v1%29
+- https://data.spludlow.co.uk/no-intro/unofficial/Unofficial%20-%20Microsoft%20-%20Xbox%20360%20%28Title%20Updates%29/Kinect%20Adventures%20%28World%29%20%28v1%29%20%28Alt%29
+
+## Executable-version evidence
+
+An experimental Xenia Canary Kinect branch documents a patch specifically for:
+- Title ID `4D5308ED`
+- A Rev 2 image whose module hash is `FEF1C9FF272B3BD9`
+
+The same documentation reports that one tester completed all five activities on this title, while a separate version-matched patch can work around a Reflex Ridge loading issue. This is emulator compatibility evidence only; the patch is not a retail-console exploit and the hash is not yet matched to the user's physical disc.
+
+Source:
+- https://github.com/ryantimjohn/xenia-canary/blob/kinect/docs/kinect-setup.md
+
+## Preserved prototype material
+
+Hidden Palace lists several Kinect Adventures prototypes, including:
+- March 31, 2010 prototype (then titled “Avateers”)
+- April 2, 2010 prototype
+- June 24, 2010 E3-era minigame builds for Rally Ball, Reflex Ridge, and River Rush
+- September 3, 2010 prototype
+
+These builds may be useful for version-diff research if their actual files and hashes become available. The April 2 page currently reports a missing download file, so no prototype binary was inspected in this pass.
+
+Sources:
+- https://hiddenpalace.org/Kinect_Adventures!_(Mar_31,_2010_prototype)
+- https://hiddenpalace.org/Kinect_Adventures!_(Apr_2,_2010_prototype)
+- https://hiddenpalace.org/Kinect_Adventures!_(Jun_24,_2010_Rally_Ball_prototype)
+- https://hiddenpalace.org/Kinect_Adventures!_(Jun_24,_2010_Reflex_Ridge_prototype)
+- https://hiddenpalace.org/Kinect_Adventures!_(Jun_24,_2010_River_Rush_prototype)
+
+## Security-research assessment
+
+### Confirmed
+- The game has a stable title ID and multiple known disc Media IDs/revisions.
+- At least two title-update variants are catalogued with distinct hashes.
+- A version-specific executable/module hash is documented for an emulator compatibility patch.
+- The title uses Kinect motion and voice input; Microsoft also advertised Photo Moments and Living Statues features.
+
+### Not demonstrated
+- No vulnerability in the retail game executable or title update has been identified.
+- No proof that the game accepts attacker-controlled network data into a vulnerable parser.
+- No proof that a game save, Kinect frame, voice input, Photo Moment, or network feature can produce code execution.
+- No proof that any game-side issue would transfer to the dashboard or persist after the game exits.
+- No title-update package has been downloaded and statically analyzed in this report.
+- The user's physical disc revision and Media ID are unknown.
+
+### Next offline-analysis targets
+1. Identify the user's exact disc revision/Media ID from the physical disc's printed inner-ring mastering code or a legitimate console title-information display.
+2. Obtain an authorized local file image or legally accessible metadata for that exact revision; do not assume the Rev 2 hash matches other revisions.
+3. Compare the game's default executable and title-update patch at function level once the exact files are available.
+4. Inventory parsers and externally influenced inputs: save/profile data, Kinect sensor protocol/input handling, network/photo-sharing features, and title-update-patched routines.
+5. Trace any candidate issue to a concrete memory-safety boundary and determine whether it affects only the game process or a privileged system component.
+
+## Project-scope note
+
+This report treats Kinect Adventures! as an additional executable/revision research target. It does not silently change the existing 360str2hax constraint of a DNS-only entry path with no game/save trigger. If the project scope is intentionally changing to allow a game-based entry route, record that as a separate explicit scope revision before testing.
+
+**Verdict:** useful additional binary and update research surface; no exploit or vulnerability confirmed.
